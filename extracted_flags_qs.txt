@@ -1,0 +1,368 @@
+[0] Flags in Java
+[1] 1. Introduction
+[2] In programming, we often need to check whether a particular condition has occurred.
+[3] For example:
+[4] Is an element present in an array?
+[5] Is a number prime?
+[6] Does a string contain a vowel?
+[7] Are all elements positive?
+[8] Instead of checking the same condition repeatedly, we use a Flag.
+[9] A flag remembers whether something has happened during program execution.
+[10] 2. What is a Flag?
+[11] Definition
+[12] A Flag is a variable used to indicate whether a condition is true or false.
+[13] A flag is usually a:
+[14] boolean
+[15] int (0 or 1)
+[16] Most Java programs use a boolean flag.
+[17] 3. Why Do We Use Flags?
+[18] Flags help us:
+[19] Search efficiently
+[20] Validate conditions
+[21] Reduce unnecessary comparisons
+[22] Exit loops early using break
+[23] Improve program readability
+[24] 4. How Does a Flag Work?
+[25] Basic Flow
+[26] Start
+[27] ↓
+[28] Initialize Flag
+[29] ↓
+[30] Check Condition
+[31] ↓
+[32] Condition True?
+[33] ↓
+[34] Yes → Flag = true
+[35] ↓
+[36] Break Loop
+[37] ↓
+[38] Print Result
+[39] 5. Basic Syntax
+[40] boolean found = false;
+[41] for(...) {
+[42]     if(condition) {
+[43]         found = true;
+[44]         break;
+[45]     }
+[46] }
+[47] if(found)
+[48]     System.out.println("Condition Found");
+[49] else
+[50]     System.out.println("Condition Not Found");
+[51] Example 1: Check Whether an Array Contains an Element
+[52] Problem
+[53] Check whether a given number exists in an array.
+[54] Code
+[55] public class FindElement {
+[56]     public static void main(String[] args) {
+[57]         int[] arr = {10, 20, 30, 40, 50};
+[58]         int target = 30;
+[59]         boolean found = false;
+[60]         for (int num : arr) {
+[61]             if (num == target) {
+[62]                 found = true;
+[63]                 break;
+[64]             }
+[65]         }
+[66]         if (found)
+[67]             System.out.println("Element Found");
+[68]         else
+[69]             System.out.println("Element Not Found");
+[70]     }
+[71] }
+[72] Output
+[73] Element Found
+[74] Explanation
+[75] Initially found = false.
+[76] Each element is compared with the target.
+[77] If found, the flag becomes true.
+[78] break exits the loop immediately.
+[79] Finally, the flag decides the output.
+[80] Example 2: Check Whether a Number is Prime
+[81] Code
+[82] public class PrimeNumber {
+[83]     public static void main(String[] args) {
+[84]         int n = 29;
+[85]         boolean isPrime = true;
+[86]         if (n <= 1)
+[87]             isPrime = false;
+[88]         for (int i = 2; i <= n / 2; i++) {
+[89]             if (n % i == 0) {
+[90]                 isPrime = false;
+[91]                 break;
+[92]             }
+[93]         }
+[94]         if (isPrime)
+[95]             System.out.println(n + " is Prime");
+[96]         else
+[97]             System.out.println(n + " is Not Prime");
+[98]     }
+[99] }
+[100] Output
+[101] 29 is Prime
+[102] Explanation
+[103] Assume the number is prime.
+[104] Check whether any number divides it.
+[105] If divisible, change the flag to false.
+[106] Stop checking further using break.
+[107] Example 3: Check Duplicate Elements in an Array
+[108] Code
+[109] public class DuplicateCheck {
+[110]     public static void main(String[] args) {
+[111]         int[] arr = {5, 2, 8, 2, 9};
+[112]         boolean duplicate = false;
+[113]         for (int i = 0; i < arr.length; i++) {
+[114]             for (int j = i + 1; j < arr.length; j++) {
+[115]                 if (arr[i] == arr[j]) {
+[116]                     duplicate = true;
+[117]                     break;
+[118]                 }
+[119]             }
+[120]             if (duplicate)
+[121]                 break;
+[122]         }
+[123]         if (duplicate)
+[124]             System.out.println("Duplicate Found");
+[125]         else
+[126]             System.out.println("No Duplicate");
+[127]     }
+[128] }
+[129] Output
+[130] Duplicate Found
+[131] Explanation
+[132] Compare every element with the remaining elements.
+[133] If two elements are equal, the flag becomes true.
+[134] Exit both loops using break.
+[135] Example 4: Check Whether a String is Palindrome
+[136] Code
+[137] public class PalindromeString {
+[138]     public static void main(String[] args) {
+[139]         String str = "madam";
+[140]         boolean palindrome = true;
+[141]         for (int i = 0; i < str.length() / 2; i++) {
+[142]             if (str.charAt(i) != str.charAt(str.length() - 1 - i)) {
+[143]                 palindrome = false;
+[144]                 break;
+[145]             }
+[146]         }
+[147]         if (palindrome)
+[148]             System.out.println("Palindrome");
+[149]         else
+[150]             System.out.println("Not Palindrome");
+[151]     }
+[152] }
+[153] Output
+[154] Palindrome
+[155] Explanation
+[156] Compare characters from both ends.
+[157] If any pair is different, the string is not a palindrome.
+[158] Example 5: Check Whether All Elements are Positive
+[159] Code
+[160] public class PositiveCheck {
+[161]     public static void main(String[] args) {
+[162]         int[] arr = {5, 8, 10, 3, 7};
+[163]         boolean allPositive = true;
+[164]         for (int num : arr) {
+[165]             if (num < 0) {
+[166]                 allPositive = false;
+[167]                 break;
+[168]             }
+[169]         }
+[170]         if (allPositive)
+[171]             System.out.println("All Numbers are Positive");
+[172]         else
+[173]             System.out.println("Negative Number Exists");
+[174]     }
+[175] }
+[176] Output
+[177] All Numbers are Positive
+[178] Example 6: Check Whether a Character Exists in a String
+[179] Code
+[180] public class CharacterSearch {
+[181]     public static void main(String[] args) {
+[182]         String str = "Java Programming";
+[183]         char ch = 'g';
+[184]         boolean found = false;
+[185]         for (int i = 0; i < str.length(); i++) {
+[186]             if (str.charAt(i) == ch) {
+[187]                 found = true;
+[188]                 break;
+[189]             }
+[190]         }
+[191]         if (found)
+[192]             System.out.println("Character Found");
+[193]         else
+[194]             System.out.println("Character Not Found");
+[195]     }
+[196] }
+[197] Output
+[198] Character Found
+[199] Example 7: Check Whether an Array is Sorted
+[200] Code
+[201] public class SortedArray {
+[202]     public static void main(String[] args) {
+[203]         int[] arr = {2, 4, 6, 8, 10};
+[204]         boolean sorted = true;
+[205]         for (int i = 0; i < arr.length - 1; i++) {
+[206]             if (arr[i] > arr[i + 1]) {
+[207]                 sorted = false;
+[208]                 break;
+[209]             }
+[210]         }
+[211]         if (sorted)
+[212]             System.out.println("Array is Sorted");
+[213]         else
+[214]             System.out.println("Array is Not Sorted");
+[215]     }
+[216] }
+[217] Output
+[218] Array is Sorted
+[219] Example 8: Check Whether a String Contains a Vowel
+[220] Code
+[221] public class VowelCheck {
+[222]     public static void main(String[] args) {
+[223]         String str = "Sky";
+[224]         boolean vowelFound = false;
+[225]         str = str.toLowerCase();
+[226]         for (int i = 0; i < str.length(); i++) {
+[227]             char ch = str.charAt(i);
+[228]             if (ch == 'a' || ch == 'e' || ch == 'i'
+[229]                     || ch == 'o' || ch == 'u') {
+[230]                 vowelFound = true;
+[231]                 break;
+[232]             }
+[233]         }
+[234]         if (vowelFound)
+[235]             System.out.println("Vowel Found");
+[236]         else
+[237]             System.out.println("No Vowel");
+[238]     }
+[239] }
+[240] Output
+[241] No Vowel
+[242] Example 9: Check Whether Two Arrays are Equal
+[243] Code
+[244] public class ArrayEqual {
+[245]     public static void main(String[] args) {
+[246]         int[] arr1 = {1, 2, 3};
+[247]         int[] arr2 = {1, 2, 3};
+[248]         boolean equal = true;
+[249]         if (arr1.length != arr2.length) {
+[250]             equal = false;
+[251]         } else {
+[252]             for (int i = 0; i < arr1.length; i++) {
+[253]                 if (arr1[i] != arr2[i]) {
+[254]                     equal = false;
+[255]                     break;
+[256]                 }
+[257]             }
+[258]         }
+[259]         if (equal)
+[260]             System.out.println("Arrays are Equal");
+[261]         else
+[262]             System.out.println("Arrays are Not Equal");
+[263]     }
+[264] }
+[265] Output
+[266] Arrays are Equal
+[267] Example 10: Check Whether a Password Contains at Least One Digit
+[268] Code
+[269] public class PasswordCheck {
+[270]     public static void main(String[] args) {
+[271]         String password = "Java123";
+[272]         boolean hasDigit = false;
+[273]         for (int i = 0; i < password.length(); i++) {
+[274]             if (Character.isDigit(password.charAt(i))) {
+[275]                 hasDigit = true;
+[276]                 break;
+[277]             }
+[278]         }
+[279]         if (hasDigit)
+[280]             System.out.println("Password contains a digit");
+[281]         else
+[282]             System.out.println("Password does not contain a digit");
+[283]     }
+[284] }
+[285] Output
+[286] Password contains a digit
+[287] Why Do We Use break with Flags?
+[288] When the required condition is found, there is no need to continue checking.
+[289] Example:
+[290] if(num == target){
+[291]     found = true;
+[292]     break;
+[293] }
+[294] Using break:
+[295] Saves execution time
+[296] Makes the program more efficient
+[297] Avoids unnecessary iterations
+[298] Common Uses of Flags
+[299] Flags are commonly used for:
+[300] Searching an element
+[301] Prime number checking
+[302] Palindrome checking
+[303] Duplicate detection
+[304] Input validation
+[305] Password checking
+[306] Array sorting verification
+[307] Matrix searching
+[308] String validation
+[309] Common Mistakes
+[310] Mistake 1
+[311] Not initializing the flag.
+[312] boolean found;
+[313] Always initialize it.
+[314] boolean found = false;
+[315] Mistake 2
+[316] Forgetting to update the flag.
+[317] if(num == target){
+[318]     // Missing
+[319]     found = true;
+[320] }
+[321] Mistake 3
+[322] Forgetting to use break.
+[323] Without break, the loop continues even after finding the required value.
+[324] Mistake 4
+[325] Using the wrong initial value.
+[326] Example:
+[327] boolean isPrime = false;
+[328] This makes the prime number logic incorrect.
+[329] Correct:
+[330] boolean isPrime = true;
+[331] Interview Questions
+[332] What is a Flag?
+[333] A flag is a variable used to indicate whether a condition has occurred.
+[334] Which data type is commonly used for flags?
+[335] boolean
+[336] Why is break used with flags?
+[337] To stop the loop once the required condition is found.
+[338] Can an integer be used as a flag?
+[339] Yes.
+[340] Example:
+[341] int found = 0;
+[342] found = 1;
+[343] However, boolean is preferred because it makes the code easier to read.
+[344] Practice Programs
+[345] Check whether an array contains 0.
+[346] Check whether a string contains only uppercase letters.
+[347] Check whether all numbers in an array are even.
+[348] Check whether a string contains any special character.
+[349] Check whether an array contains duplicate odd numbers.
+[350] Check whether a number is a perfect square.
+[351] Check whether a sentence contains the word "Java".
+[352] Check whether all students passed (marks ≥ 40).
+[353] Check whether a matrix contains a given number.
+[354] Check whether a string has repeated characters.
+[355] Check whether an array contains only positive numbers.
+[356] Check whether a password contains both letters and digits.
+[357] Key Points to Remember
+[358] A flag stores the result of a condition.
+[359] Most flags use the boolean data type.
+[360] Initialize the flag before using it.
+[361] Update the flag when the required condition is met.
+[362] Use break to exit the loop early.
+[363] Flags make searching and validation programs simpler and more efficient.
+[364] Chapter Summary
+[365] Flags are widely used in searching, validation, arrays, strings, matrices, and many interview problems. When combined with loops and the break statement, they make programs faster, cleaner, and easier to understand.
+[366] Golden Rule
+[367] Whenever your program needs to answer a Yes/No question, think about using a boolean flag.
