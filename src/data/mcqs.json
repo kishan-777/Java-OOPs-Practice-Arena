@@ -1,0 +1,450 @@
+[
+  {
+    "id": "mcq_1",
+    "topic": "Control Flow & Flags",
+    "question": "What is the output of the following code snippet?",
+    "code": "boolean flag = true;\nif(flag)\n{System.out.print(\"welcome\");}",
+    "options": [
+      "welcome",
+      "compilation error",
+      "run time error",
+      "none of the above"
+    ],
+    "answerIndex": 0,
+    "explanation": "The boolean variable 'flag' is true, so the if-condition succeeds and prints 'welcome'."
+  },
+  {
+    "id": "mcq_2",
+    "topic": "Strings & Methods",
+    "question": "Which method is used to get a substring from a string in Java?",
+    "code": "",
+    "options": [
+      "subString()",
+      "substring()",
+      "substr()",
+      "getSubString()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Java's String class uses camelCase method 'substring(int beginIndex, int endIndex)'."
+  },
+  {
+    "id": "mcq_3",
+    "topic": "Constructors & OOPs",
+    "question": "Is there any compiler error in the below Java program?",
+    "code": "import java.util.Scanner;\nclass Main {\n    int m_x, m_y;\n    public Main(int x, int y) {\n        m_x = x;\n        m_y = y;\n    }\n    public static void main(String[] args) {\n        Main m = new Main();\n    }\n}",
+    "options": [
+      "Code will be giving Compiler Error",
+      "Code will Run successfully but with warning",
+      "Code will run and give no output",
+      "Code will run and Print values of m_x and m_y"
+    ],
+    "answerIndex": 0,
+    "explanation": "Defining a parameterized constructor Main(int, int) suppresses the default no-argument constructor. Calling 'new Main()' causes a compiler error."
+  },
+  {
+    "id": "mcq_4",
+    "topic": "Java Architecture",
+    "question": "What is the primary function of the Java Virtual Machine (JVM)?",
+    "code": "",
+    "options": [
+      "Compile Java code into bytecode",
+      "Execute Java bytecode",
+      "Provide tools for Java development",
+      "Manage network connections in Java"
+    ],
+    "answerIndex": 1,
+    "explanation": "The JVM interprets or JIT-compiles compiled .class bytecode into target machine code and executes it."
+  },
+  {
+    "id": "mcq_5",
+    "topic": "Arrays & Indexing",
+    "question": "What will happen if you access an array index out of bounds in Java?",
+    "code": "int[] arr = new int[5];\nSystem.out.println(arr[5]);",
+    "options": [
+      "Prints 0",
+      "Prints garbage value",
+      "Throws ArrayIndexOutOfBoundsException",
+      "Compilation error"
+    ],
+    "answerIndex": 2,
+    "explanation": "Java performs automatic runtime boundary checking and throws ArrayIndexOutOfBoundsException for out-of-range indices."
+  },
+  {
+    "id": "mcq_6",
+    "topic": "Strings & Immutability",
+    "question": "Why are String objects immutable in Java?",
+    "code": "",
+    "options": [
+      "Security, String pool caching, and thread safety",
+      "To prevent subclassing",
+      "Because Java lacks pointer syntax",
+      "To improve garbage collection speed"
+    ],
+    "answerIndex": 0,
+    "explanation": "String immutability enables String Pool caching, thread-safe sharing across threads, and secure parameter handling in APIs."
+  },
+  {
+    "id": "mcq_7",
+    "topic": "Operators & Precedence",
+    "question": "What is the result of 5 + 3 * 2 in Java?",
+    "code": "int res = 5 + 3 * 2;",
+    "options": [
+      "16",
+      "11",
+      "10",
+      "15"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplication (*) has higher precedence than addition (+), so 3 * 2 = 6, and 5 + 6 = 11."
+  },
+  {
+    "id": "mcq_8",
+    "topic": "this Keyword",
+    "question": "What is the purpose of the 'this' keyword in Java constructors?",
+    "code": "public Box(double width) {\n    this.width = width;\n}",
+    "options": [
+      "To call static methods",
+      "To refer to the current object's instance variable",
+      "To create a new object",
+      "To access parent class methods"
+    ],
+    "answerIndex": 1,
+    "explanation": "'this' refers to the current instance object, disambiguating instance variables from method parameter names."
+  },
+  {
+    "id": "mcq_9",
+    "topic": "Control Flow & Flags",
+    "question": "What will be the output if the condition in a while loop evaluates to false initially?",
+    "code": "boolean done = false;\nwhile(done) {\n    System.out.print(\"Running\");\n}",
+    "options": [
+      "Prints Running once",
+      "Prints Running infinitely",
+      "Executes zero times",
+      "Compilation error"
+    ],
+    "answerIndex": 2,
+    "explanation": "A while loop tests its condition before entering the body. Since 'done' is false, the loop body never executes."
+  },
+  {
+    "id": "mcq_10",
+    "topic": "Strings & Methods",
+    "question": "Which method is used to compare two strings for content equality in Java?",
+    "code": "String a = \"test\"; String b = new String(\"test\");",
+    "options": [
+      "a == b",
+      "a.equals(b)",
+      "a.isEqual(b)",
+      "a.same(b)"
+    ],
+    "answerIndex": 1,
+    "explanation": "equals() checks character-by-character content equality, whereas '==' compares object memory references."
+  },
+  {
+    "id": "mcq_11",
+    "topic": "Constructors & OOPs",
+    "question": "Can a class have multiple constructors in Java?",
+    "code": "",
+    "options": [
+      "No, only one constructor per class",
+      "Yes, through Constructor Overloading",
+      "Yes, but only if they have different return types",
+      "Only if the class is abstract"
+    ],
+    "answerIndex": 1,
+    "explanation": "Constructor Overloading allows multiple constructors with different parameter lists within the same class."
+  },
+  {
+    "id": "mcq_12",
+    "topic": "Java Architecture",
+    "question": "What is the full form of JRE in Java?",
+    "code": "",
+    "options": [
+      "Java Runtime Engine",
+      "Java Real-time Execution",
+      "Java Runtime Environment",
+      "Java Resource Engine"
+    ],
+    "answerIndex": 2,
+    "explanation": "JRE stands for Java Runtime Environment, which provides the JVM, core libraries, and components to run Java programs."
+  },
+  {
+    "id": "mcq_13",
+    "topic": "Strings & StringBuilder",
+    "question": "What will be the result of comparing two String objects initialized with identical literal values using the '==' operator in Java?",
+    "code": "String s1 = \"Java\";\nString s2 = \"Java\";\nSystem.out.println(s1 == s2);",
+    "options": [
+      "true (due to String Constant Pool caching)",
+      "false (because they are distinct objects)",
+      "Compilation Error",
+      "Runtime Exception"
+    ],
+    "answerIndex": 0,
+    "explanation": "String literals with identical values share the exact same memory reference in the String Constant Pool, so s1 == s2 evaluates to true."
+  },
+  {
+    "id": "mcq_14",
+    "topic": "Strings & StringBuilder",
+    "question": "Which of the following methods of StringBuilder modifies the original object in-place without creating a new object instance?",
+    "code": "StringBuilder sb = new StringBuilder(\"Hello\");\nsb.append(\" World\");",
+    "options": [
+      "concat()",
+      "append()",
+      "substring()",
+      "toUpperCase()"
+    ],
+    "answerIndex": 1,
+    "explanation": "StringBuilder is mutable, so methods like append(), insert(), and reverse() modify the internal character array directly."
+  },
+  {
+    "id": "mcq_15",
+    "topic": "Strings & StringBuilder",
+    "question": "What is the output of the following Java code snippet?",
+    "code": "String s = \"Java\";\ns.concat(\" SE\");\nSystem.out.println(s);",
+    "options": [
+      "Java SE",
+      "Java",
+      "NullPointerException",
+      "Compiler error"
+    ],
+    "answerIndex": 1,
+    "explanation": "String objects in Java are immutable. s.concat(' SE') returns a new String instance, leaving original string 's' unchanged as 'Java'."
+  },
+  {
+    "id": "mcq_16",
+    "topic": "Multidimensional Arrays",
+    "question": "How is a 2D jagged array (varying row lengths) instantiated in Java?",
+    "code": "",
+    "options": [
+      "int[][] arr = new int[3][3];",
+      "int[][] arr = new int[3][];",
+      "int[][] arr = new int[][3];",
+      "int[] arr = new int[3][3];"
+    ],
+    "answerIndex": 1,
+    "explanation": "Jagged arrays specify only the row dimension during initial declaration: int[][] arr = new int[3][]; and allocate column sizes individually per row."
+  },
+  {
+    "id": "mcq_17",
+    "topic": "Packages & Access Modifiers",
+    "question": "Which access modifier permits access to a class member within the same package AND in derived subclasses located in different packages?",
+    "code": "",
+    "options": [
+      "public",
+      "protected",
+      "default (package-private)",
+      "private"
+    ],
+    "answerIndex": 1,
+    "explanation": "'protected' members are accessible within the defining package and by any subclass extending the parent class in another package."
+  },
+  {
+    "id": "mcq_18",
+    "topic": "Exceptions & Custom Exceptions",
+    "question": "Which class forms the superclass of all Exception and Error types in Java's Exception Hierarchy?",
+    "code": "",
+    "options": [
+      "java.lang.Object",
+      "java.lang.Throwable",
+      "java.lang.RuntimeException",
+      "java.lang.Exception"
+    ],
+    "answerIndex": 1,
+    "explanation": "java.lang.Throwable is the root of the Java Exception Hierarchy, directly inherited by Exception and Error."
+  },
+  {
+    "id": "mcq_19",
+    "topic": "Exceptions & Custom Exceptions",
+    "question": "What happens if a try block executes System.exit(0) before reaching the finally block?",
+    "code": "try {\n    System.exit(0);\n} finally {\n    System.out.println(\"Finally\");\n}",
+    "options": [
+      "The finally block executes normally",
+      "The finally block is skipped because JVM terminates immediately",
+      "A SecurityException is thrown",
+      "Infinite loop occurs"
+    ],
+    "answerIndex": 1,
+    "explanation": "System.exit(0) immediately terminates the running JVM process, preventing the finally block from executing."
+  },
+  {
+    "id": "mcq_20",
+    "topic": "Exceptions & Custom Exceptions",
+    "question": "What is the key difference between 'throw' and 'throws' keywords in Java?",
+    "code": "",
+    "options": [
+      "'throw' declares checked exceptions in method signatures; 'throws' raises an exception instance",
+      "'throw' explicitly throws an exception object inside code; 'throws' declares checked exceptions in method signatures",
+      "Both keywords are identical synonyms",
+      "'throw' works only with unchecked exceptions; 'throws' works only with custom exceptions"
+    ],
+    "answerIndex": 1,
+    "explanation": "'throw' raises an exception object inside a method body; 'throws' specifies checked exception types in method headers."
+  },
+  {
+    "id": "mcq_21",
+    "topic": "Wrapper Classes & Serialization",
+    "question": "What is 'Autoboxing' in Java?",
+    "code": "Integer val = 100; // int 100 to Integer object",
+    "options": [
+      "Automatic conversion of a Wrapper object to its primitive type",
+      "Automatic conversion of a primitive data type into its corresponding Wrapper class object",
+      "Casting a subclass to a parent class",
+      "Converting objects to byte arrays"
+    ],
+    "answerIndex": 1,
+    "explanation": "Autoboxing is the automatic compiler conversion of a primitive data type (like int) into its corresponding wrapper object (like Integer)."
+  },
+  {
+    "id": "mcq_22",
+    "topic": "Wrapper Classes & Serialization",
+    "question": "Which modifier prevents a non-static instance variable from being serialized during ObjectOutputStream operations?",
+    "code": "public class User implements Serializable {\n    private transient String password;\n}",
+    "options": [
+      "volatile",
+      "static",
+      "transient",
+      "final"
+    ],
+    "answerIndex": 2,
+    "explanation": "The 'transient' keyword marks a field to be ignored by Java Serialization, keeping sensitive data out of byte streams."
+  },
+  {
+    "id": "mcq_23",
+    "topic": "Collections Framework",
+    "question": "Which Collection implementation guarantees unique elements stored in natural ascending sorted order?",
+    "code": "",
+    "options": [
+      "ArrayList",
+      "HashSet",
+      "TreeSet",
+      "LinkedList"
+    ],
+    "answerIndex": 2,
+    "explanation": "TreeSet implements NavigableSet and stores unique elements in sorted order based on natural ordering or a Comparator."
+  },
+  {
+    "id": "mcq_24",
+    "topic": "Collections Framework",
+    "question": "What is the structural difference between ArrayList and LinkedList in Java?",
+    "code": "",
+    "options": [
+      "ArrayList uses a doubly-linked list; LinkedList uses a dynamic array",
+      "ArrayList uses a dynamic resizable array; LinkedList uses a doubly-linked node list",
+      "ArrayList permits duplicates while LinkedList rejects duplicates",
+      "ArrayList is synchronized while LinkedList is async"
+    ],
+    "answerIndex": 1,
+    "explanation": "ArrayList provides O(1) random index access via a contiguous array; LinkedList provides fast node insertions via doubly-linked links."
+  },
+  {
+    "id": "mcq_25",
+    "topic": "Strings & StringBuilder",
+    "question": "What is the return value of 'Apple'.compareTo('Banana') in Java?",
+    "code": "int result = \"Apple\".compareTo(\"Banana\");",
+    "options": [
+      "A negative integer",
+      "Zero",
+      "A positive integer",
+      "boolean false"
+    ],
+    "answerIndex": 0,
+    "explanation": "'Apple' comes before 'Banana' alphabetically, so compareTo() returns a negative integer (character ASCII difference)."
+  },
+  {
+    "id": "mcq_26",
+    "topic": "Exceptions & Custom Exceptions",
+    "question": "Which exception is thrown when attempting to parse non-numeric text with Integer.parseInt('123abc')?",
+    "code": "int num = Integer.parseInt(\"123abc\");",
+    "options": [
+      "NullPointerException",
+      "NumberFormatException",
+      "ClassCastException",
+      "IllegalArgumentException"
+    ],
+    "answerIndex": 1,
+    "explanation": "Integer.parseInt() throws NumberFormatException when string input contains non-digit characters."
+  },
+  {
+    "id": "mcq_27",
+    "topic": "Exceptions & Custom Exceptions",
+    "question": "Can a custom exception class extend RuntimeException directly?",
+    "code": "class InvalidAgeException extends RuntimeException {\n    public InvalidAgeException(String msg) { super(msg); }\n}",
+    "options": [
+      "Yes, creating an Unchecked custom exception",
+      "No, custom exceptions must extend Exception",
+      "Yes, but requires throws clause in constructor",
+      "No, RuntimeException is a final class"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inheriting from RuntimeException creates an Unchecked custom exception that does not require mandatory try-catch or throws declarations."
+  },
+  {
+    "id": "mcq_28",
+    "topic": "Wrapper Classes & Serialization",
+    "question": "Which stream class is designed for writing character data (text) to files efficiently in Java?",
+    "code": "",
+    "options": [
+      "FileOutputStream",
+      "PrintWriter / BufferedWriter",
+      "DataOutputStream",
+      "ObjectOutputStream"
+    ],
+    "answerIndex": 1,
+    "explanation": "PrintWriter and BufferedWriter are character-based output streams tailored for writing text lines to files."
+  },
+  {
+    "id": "mcq_29",
+    "topic": "Wrapper Classes & Serialization",
+    "question": "What interface must a Java class implement to make its objects serializable?",
+    "code": "",
+    "options": [
+      "java.io.Cloneable",
+      "java.io.Serializable",
+      "java.lang.Runnable",
+      "java.util.Comparable"
+    ],
+    "answerIndex": 1,
+    "explanation": "java.io.Serializable is a marker interface that enables JVM object serialization."
+  },
+  {
+    "id": "mcq_30",
+    "topic": "Collections Framework",
+    "question": "Which of the following Collection classes automatically rejects duplicate elements?",
+    "code": "",
+    "options": [
+      "ArrayList",
+      "LinkedList",
+      "HashSet",
+      "Vector"
+    ],
+    "answerIndex": 2,
+    "explanation": "HashSet implements the Set interface, which permits unique elements only and rejects duplicates."
+  },
+  {
+    "id": "mcq_31",
+    "topic": "Collections Framework",
+    "question": "What is the initial default capacity of an ArrayList when instantiated with no arguments?",
+    "code": "List<String> list = new ArrayList<>();",
+    "options": [
+      "0",
+      "10",
+      "16",
+      "100"
+    ],
+    "answerIndex": 1,
+    "explanation": "An ArrayList instantiated without custom initial capacity creates an internal buffer initialized to default capacity 10."
+  },
+  {
+    "id": "mcq_32",
+    "topic": "Strings & StringBuilder",
+    "question": "What is the output of System.out.println('JavaPlatform'.substring(4, 8))?",
+    "code": "System.out.println(\"JavaPlatform\".substring(4, 8));",
+    "options": [
+      "Plat",
+      "Platf",
+      "latf",
+      "Platform"
+    ],
+    "answerIndex": 0,
+    "explanation": "substring(4, 8) extracts characters from index 4 ('P') up to index 7 ('t'), yielding 'Plat'."
+  }
+]

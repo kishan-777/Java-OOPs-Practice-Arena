@@ -54,8 +54,11 @@ function normalizeOutput(str) {
 
 // Execute Java Test Suite
 app.post('/api/run', async (req, res) => {
-  const { questionId, code, mode, testcases } = req.body;
-  const question = questions.find(q => q.id === parseInt(questionId));
+  const questionId = req.body.questionId;
+  const code = req.body.code || req.body.userCode;
+  const mode = req.body.mode || 'leetcode';
+  const testcases = req.body.testcases || req.body.testCases || [];
+  const question = questions.find(q => String(q.id) === String(questionId));
 
   if (!code || !code.trim()) {
     return res.status(400).json({ error: 'No code provided' });
@@ -64,7 +67,24 @@ app.post('/api/run', async (req, res) => {
   // Construct full executable Java file content
   let fullCode = code;
   if (mode === 'leetcode' && question) {
-    fullCode = `${question.headerCode || ''}\n${code}\n${question.footerCode || ''}`;
+    if (/solve\s*\(\s*(?:java\.util\.)?Scanner/.test(code)) {
+      // Student wrote solve(Scanner sc)!
+      if (code.includes('class Solution')) {
+        fullCode = `import java.util.*;\n\npublic class Main {\n${code}\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Solution.solve(sc);\n    }\n}`;
+      } else {
+        fullCode = `import java.util.*;\n\npublic class Main {\n${code}\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        solve(sc);\n    }\n}`;
+      }
+    } else if (/public\s+static\s+void\s+main/.test(code)) {
+      // Student wrote main method!
+      fullCode = code.includes('class Main') ? code : `import java.util.*;\n\n${code}`;
+    } else {
+      // Automatically ensure inner helper classes are static to prevent 'non-static variable this cannot be referenced from static context'
+      let processedCode = code.replace(/^(\s*)class\s+([A-Za-z_]\w*)/gm, (match, indent, className) => {
+        if (className === 'Main') return match;
+        return `${indent}static class ${className}`;
+      });
+      fullCode = `${question.headerCode || ''}\n${processedCode}\n${question.footerCode || ''}`;
+    }
   }
 
   const runId = crypto.randomBytes(8).toString('hex');
@@ -88,12 +108,14 @@ app.post('/api/run', async (req, res) => {
         success: false,
         isCompileError: true,
         compileError: stderr || stdout || compileErr.message,
+        error: stderr || stdout || compileErr.message,
+        results: [],
         testResults: []
       });
     }
 
     // Step 2: Run against test cases
-    const testsToRun = testcases && testcases.length > 0 ? testcases : (question ? question.samples : []);
+    const testsToRun = testcases && testcases.length > 0 ? testcases : (question ? (question.testCases || question.samples || []) : []);
     const results = [];
     let overallPassed = true;
 

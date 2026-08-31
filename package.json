@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev": "vite --host",
     "dev:client": "vite",
     "dev:server": "node server.js",
     "build": "vite build",

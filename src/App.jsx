@@ -23,1028 +23,1185 @@ import {
   StickyNote,
   Save,
   Filter,
-  Tag
+  Tag,
+  CheckSquare,
+  Bookmark,
+  BookmarkCheck,
+  RefreshCw,
+  ExternalLink
 } from 'lucide-react';
 
+import mcqsData from './data/mcqs.json';
+
 export default function App() {
+  // Persisted Active Section ('coding' or 'mcq')
+  const [activeSection, setActiveSection] = useState(() => {
+    try {
+      return localStorage.getItem('java_oops_active_section') || 'coding';
+    } catch (e) { return 'coding'; }
+  });
+
   const [questions, setQuestions] = useState([]);
-  const [currentQIndex, setCurrentQIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState('problem'); // 'problem', 'driver', 'submissions', 'notes'
+
+  // Persisted Coding Question Index
+  const [currentQIndex, setCurrentQIndex] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_current_q_index');
+      return saved !== null ? Number(saved) : 0;
+    } catch (e) { return 0; }
+  });
+
+  // Persisted Left Panel Active Tab ('problem', 'driver', 'submissions', 'notes')
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      return localStorage.getItem('java_oops_active_tab') || 'problem';
+    } catch (e) { return 'problem'; }
+  });
+
   const [selectedTopic, setSelectedTopic] = useState('ALL');
-  const [mode, setMode] = useState('leetcode'); // 'leetcode' or 'standard'
+  const [mode, setMode] = useState('leetcode');
   const [code, setCode] = useState('');
   const [isRunning, setIsRunning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [testResults, setTestResults] = useState(null);
   const [selectedTestCaseIdx, setSelectedTestCaseIdx] = useState(0);
-  const [showModal, setShowModal] = useState(false);
+  const [submissionModal, setSubmissionModal] = useState(null); // null or result obj
   
-  // Personal Notes state per question ID (persisted in localStorage)
+  // MCQ Exam State with Persistence
+  const [currentMcqIndex, setCurrentMcqIndex] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_current_mcq_index');
+      return saved !== null ? Number(saved) : 0;
+    } catch (e) { return 0; }
+  });
+
+  const [selectedMcqTopic, setSelectedMcqTopic] = useState('ALL');
+  const [selectedMcqOption, setSelectedMcqOption] = useState(null);
+  
+  const [unsubmittedSelections, setUnsubmittedSelections] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_mcq_unsubmitted');
+      return saved ? JSON.parse(saved) : {};
+    } catch (e) { return {}; }
+  });
+
+  const [submittedMcqs, setSubmittedMcqs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_mcq_submitted');
+      return saved ? JSON.parse(saved) : {};
+    } catch (e) { return {}; }
+  });
+
+  const [reviewedMcqs, setReviewedMcqs] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_mcq_reviewed');
+      return saved ? new Set(JSON.parse(saved)) : new Set();
+    } catch (e) { return new Set(); }
+  });
+
+  // Drafts Map per question ID
+  const [draftsMap, setDraftsMap] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_oops_drafts');
+      return saved ? JSON.parse(saved) : {};
+    } catch (e) { return {}; }
+  });
+
+  // Notes
   const [notesMap, setNotesMap] = useState(() => {
     try {
       const savedNotes = localStorage.getItem('java_oops_notes');
       return savedNotes ? JSON.parse(savedNotes) : {};
-    } catch (e) {
-      return {};
-    }
+    } catch (e) { return {}; }
   });
 
   const [currentNote, setCurrentNote] = useState('');
   const [isNoteSaved, setIsNoteSaved] = useState(false);
 
-  // Submissions history state (persisted in localStorage)
+  // Submissions Map per question ID
   const [submissionsMap, setSubmissionsMap] = useState(() => {
     try {
       const saved = localStorage.getItem('java_oops_submissions');
       return saved ? JSON.parse(saved) : {};
-    } catch (e) {
-      return {};
-    }
+    } catch (e) { return {}; }
   });
 
-  // Solved Questions state (persisted in localStorage & synced with submissionsMap)
+  // Solved Questions Set - Restores solved checkmarks for passed submissions
   const [solvedQuestions, setSolvedQuestions] = useState(() => {
     try {
-      const savedSolved = localStorage.getItem('java_oops_solved');
-      if (savedSolved) {
-        return new Set(JSON.parse(savedSolved));
+      const savedSubs = localStorage.getItem('java_oops_submissions');
+      if (savedSubs) {
+        const subsMap = JSON.parse(savedSubs);
+        const passedIds = Object.keys(subsMap).filter(qId => {
+          const list = subsMap[qId] || [];
+          return list.some(s => s.success === true || s.allPassed === true);
+        }).map(Number);
+        return new Set(passedIds);
       }
-      const savedSubmissions = localStorage.getItem('java_oops_submissions');
-      if (savedSubmissions) {
-        const map = JSON.parse(savedSubmissions);
-        const solvedSet = new Set();
-        Object.keys(map).forEach(qId => {
-          if (map[qId].some(sub => sub.success)) {
-            solvedSet.add(Number(qId));
-          }
-        });
-        return solvedSet;
-      }
-    } catch (e) {
-      console.error('Error loading solved questions:', e);
-    }
+    } catch (e) {}
     return new Set();
   });
 
-  const terminalRef = useRef(null);
-
-  // Save notesMap to localStorage
   useEffect(() => {
-    try {
-      localStorage.setItem('java_oops_notes', JSON.stringify(notesMap));
-    } catch (e) {
-      console.error('Failed to save notes:', e);
-    }
-  }, [notesMap]);
-
-  // Save submissionsMap to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem('java_oops_submissions', JSON.stringify(submissionsMap));
-    } catch (e) {
-      console.error('Failed to save submissions:', e);
-    }
-  }, [submissionsMap]);
-
-  // Save solvedQuestions to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(solvedQuestions)));
-    } catch (e) {
-      console.error('Failed to save solved questions:', e);
-    }
-  }, [solvedQuestions]);
-
-  // Load questions on mount
-  useEffect(() => {
-    fetch('/api/questions')
-      .then(res => {
-        if (!res.ok) throw new Error('API offline');
-        return res.json();
-      })
+    fetch('/src/data/questions.json')
+      .then(res => res.json())
       .then(data => {
         setQuestions(data);
-        if (data.length > 0) {
-          const q1 = data[0];
-          const qSubmissions = submissionsMap[q1.id] || [];
-          if (qSubmissions.length > 0) {
-            setCode(qSubmissions[0].code);
-          } else {
-            setCode(q1.leetcodeStarter);
+        const validQIdx = Math.min(currentQIndex, Math.max(0, data.length - 1));
+        setCurrentQIndex(validQIdx);
+
+        // Restore solved checkmarks for questions with passed submissions
+        const savedSubs = localStorage.getItem('java_oops_submissions');
+        const subsMap = savedSubs ? JSON.parse(savedSubs) : {};
+        const passedIds = [];
+        data.forEach(q => {
+          const list = subsMap[q.id] || [];
+          if (list.some(s => s.success === true || s.allPassed === true)) {
+            passedIds.push(Number(q.id));
           }
-          setCurrentNote(notesMap[q1.id] || '');
+        });
+        const restoredSet = new Set(passedIds);
+        setSolvedQuestions(restoredSet);
+        try {
+          localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(restoredSet)));
+        } catch (e) {}
+
+        if (data.length > 0) {
+          const q = data[validQIdx];
+          const savedDraft = draftsMap[q.id];
+          setCode(savedDraft !== undefined ? savedDraft : (q.leetcodeStarter || ''));
         }
       })
-      .catch(err => {
-        console.warn('API offline, loading embedded questions dataset:', err);
-        // Fallback to static imported questions
-        import('./data/questions.json')
-          .then(module => {
-            const data = module.default || module;
-            setQuestions(data);
-            if (data.length > 0) {
-              const q1 = data[0];
-              const qSubmissions = submissionsMap[q1.id] || [];
-              if (qSubmissions.length > 0) {
-                setCode(qSubmissions[0].code);
-              } else {
-                setCode(q1.leetcodeStarter);
-              }
-              setCurrentNote(notesMap[q1.id] || '');
-            }
-          })
-          .catch(e => console.error('Failed to load static dataset:', e));
-      });
+      .catch(err => console.error('Error loading questions:', err));
   }, []);
 
-  const currentQ = questions[currentQIndex] || null;
-
-  // Sync current note when question changes
+  // Save session states to localStorage
   useEffect(() => {
-    if (currentQ) {
-      setCurrentNote(notesMap[currentQ.id] || '');
-      setIsNoteSaved(false);
-    }
-  }, [currentQIndex, questions]);
+    localStorage.setItem('java_oops_active_section', activeSection);
+  }, [activeSection]);
 
-  // Handle note change
-  const handleNoteChange = (text) => {
-    setCurrentNote(text);
-    setIsNoteSaved(false);
-    if (currentQ) {
-      setNotesMap(prev => ({
+  useEffect(() => {
+    localStorage.setItem('java_oops_current_q_index', currentQIndex.toString());
+  }, [currentQIndex]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_current_mcq_index', currentMcqIndex.toString());
+  }, [currentMcqIndex]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_active_tab', activeTab);
+  }, [activeTab]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_drafts', JSON.stringify(draftsMap));
+  }, [draftsMap]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(submittedMcqs));
+  }, [submittedMcqs]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_mcq_reviewed', JSON.stringify(Array.from(reviewedMcqs)));
+  }, [reviewedMcqs]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_notes', JSON.stringify(notesMap));
+  }, [notesMap]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_submissions', JSON.stringify(submissionsMap));
+  }, [submissionsMap]);
+
+  useEffect(() => {
+    localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(solvedQuestions)));
+  }, [solvedQuestions]);
+
+  const currentQuestion = questions[currentQIndex];
+
+  useEffect(() => {
+    if (currentQuestion) {
+      const qId = currentQuestion.id;
+      const savedDraft = draftsMap[qId];
+      if (savedDraft !== undefined) {
+        setCode(savedDraft);
+      } else {
+        setCode(mode === 'leetcode' ? currentQuestion.leetcodeStarter : (currentQuestion.standardStarter || ''));
+      }
+      setCurrentNote(notesMap[qId] || '');
+      setIsNoteSaved(false);
+      setTestResults(null);
+    }
+  }, [currentQIndex, mode, currentQuestion]);
+
+  const topics = ['ALL', ...Array.from(new Set(questions.map(q => q.category)))];
+  const filteredQuestions = selectedTopic === 'ALL' ? questions : questions.filter(q => q.category === selectedTopic);
+
+  const mcqTopics = ['ALL', ...Array.from(new Set(mcqsData.map(m => m.topic)))];
+  const filteredMcqs = selectedMcqTopic === 'ALL' ? mcqsData : mcqsData.filter(m => m.topic === selectedMcqTopic);
+
+  const currentMcq = filteredMcqs[currentMcqIndex] || mcqsData[0];
+  const currentMcqSubmission = currentMcq ? submittedMcqs[currentMcq.id] : null;
+
+  useEffect(() => {
+    if (!currentMcq) return;
+    const sub = submittedMcqs[currentMcq.id];
+    if (sub) {
+      setSelectedMcqOption(sub.selectedOption);
+    } else if (unsubmittedSelections[currentMcq.id] !== undefined) {
+      setSelectedMcqOption(unsubmittedSelections[currentMcq.id]);
+    } else {
+      setSelectedMcqOption(null);
+    }
+  }, [currentMcqIndex, selectedMcqTopic, currentMcq?.id, submittedMcqs, unsubmittedSelections]);
+
+  const handleSelectOption = (optIdx) => {
+    if (!currentMcq) return;
+    setSelectedMcqOption(optIdx);
+    const newUnsub = { ...unsubmittedSelections, [currentMcq.id]: optIdx };
+    setUnsubmittedSelections(newUnsub);
+    try {
+      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+    } catch (e) {}
+  };
+
+  const handleClearSelection = () => {
+    if (!currentMcq) return;
+    setSelectedMcqOption(null);
+    const newUnsub = { ...unsubmittedSelections };
+    delete newUnsub[currentMcq.id];
+    setUnsubmittedSelections(newUnsub);
+    try {
+      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+    } catch (e) {}
+  };
+
+  const handleSubmitMcq = () => {
+    if (!currentMcq) return;
+    const optToSubmit = selectedMcqOption !== null 
+      ? selectedMcqOption 
+      : unsubmittedSelections[currentMcq.id];
+
+    if (optToSubmit === undefined || optToSubmit === null) return;
+
+    const isCorrect = optToSubmit === currentMcq.answerIndex;
+    const newSubmissions = {
+      ...submittedMcqs,
+      [currentMcq.id]: {
+        selectedOption: optToSubmit,
+        isSubmitted: true,
+        isCorrect: isCorrect
+      }
+    };
+
+    setSubmittedMcqs(newSubmissions);
+
+    const newUnsub = { ...unsubmittedSelections };
+    delete newUnsub[currentMcq.id];
+    setUnsubmittedSelections(newUnsub);
+
+    try {
+      localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(newSubmissions));
+      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+    } catch (e) {}
+  };
+
+  
+  const handleResetCodingSolved = () => {
+    setSolvedQuestions(new Set());
+    setSubmissionsMap({});
+    try {
+      localStorage.removeItem('java_oops_solved');
+      localStorage.removeItem('java_oops_submissions');
+    } catch (e) {}
+  };
+
+  const handleResetAllMcqs = () => {
+    setSubmittedMcqs({});
+    setReviewedMcqs(new Set());
+    setUnsubmittedSelections({});
+    setSelectedMcqOption(null);
+    try {
+      localStorage.removeItem('java_oops_mcq_submitted');
+      localStorage.removeItem('java_oops_mcq_reviewed');
+      localStorage.removeItem('java_oops_mcq_unsubmitted');
+    } catch (e) {}
+  };
+
+  const toggleMarkForReview = () => {
+    setReviewedMcqs(prev => {
+      const nextSet = new Set(prev);
+      if (nextSet.has(currentMcq.id)) {
+        nextSet.delete(currentMcq.id);
+      } else {
+        nextSet.add(currentMcq.id);
+      }
+      return nextSet;
+    });
+  };
+
+  const calculateMcqScore = () => {
+    let score = 0;
+    Object.values(submittedMcqs).forEach(sub => {
+      if (sub.isCorrect) score++;
+    });
+    return score;
+  };
+
+  const handleCodeChange = (newCode) => {
+    setCode(newCode);
+    if (currentQuestion) {
+      setDraftsMap(prev => ({
         ...prev,
-        [currentQ.id]: text
+        [currentQuestion.id]: newCode
       }));
     }
   };
 
-  // Manual save note button handler
   const handleSaveNote = () => {
-    if (currentQ) {
+    if (currentQuestion) {
       setNotesMap(prev => ({
         ...prev,
-        [currentQ.id]: currentNote
+        [currentQuestion.id]: currentNote
       }));
       setIsNoteSaved(true);
       setTimeout(() => setIsNoteSaved(false), 2000);
     }
   };
 
-  // Extract unique topics for filter
-  const topicsList = ['ALL', ...Array.from(new Set(questions.map(q => q.topic || 'General Java')))];
-
-  // Filtered questions array based on selectedTopic
-  const filteredQuestions = questions.filter(q => {
-    if (selectedTopic === 'ALL') return true;
-    return (q.topic || 'General Java') === selectedTopic;
-  });
-
-  // Handle question change
-  const handleSelectQuestion = (index) => {
-    if (index < 0 || index >= questions.length) return;
-    setCurrentQIndex(index);
-    setTestResults(null);
-    setSelectedTestCaseIdx(0);
-    setShowModal(false);
-    const q = questions[index];
-    if (q) {
-      const qSubmissions = submissionsMap[q.id] || [];
-      if (qSubmissions.length > 0) {
-        setCode(qSubmissions[0].code);
-      } else {
-        setCode(mode === 'leetcode' ? q.leetcodeStarter : q.standardStarter);
-      }
-    }
-  };
-
-  // Handle mode toggle
-  const handleModeChange = (newMode) => {
-    setMode(newMode);
-    if (currentQ) {
-      const qSubmissions = submissionsMap[currentQ.id] || [];
-      if (qSubmissions.length === 0) {
-        setCode(newMode === 'leetcode' ? currentQ.leetcodeStarter : currentQ.standardStarter);
-      }
-    }
-  };
-
-  // Handle Reset Code
-  const handleReset = () => {
-    if (currentQ) {
-      const cleanCode = mode === 'leetcode' ? currentQ.leetcodeStarter : currentQ.standardStarter;
-      setCode(cleanCode);
-      setTestResults(null);
-      setSelectedTestCaseIdx(0);
-    }
-  };
-
-  // Standalone In-Browser Java Evaluator Fallback (when deployed statically)
-  const evaluateInBrowser = (userCode, testcases, qId) => {
-    const results = [];
-    let overallPassed = true;
-
-    for (let i = 0; i < testcases.length; i++) {
-      const tc = testcases[i];
-      const startMs = Date.now();
-      let actualOutput = '';
-      let error = null;
-
-      try {
-        // Evaluate Java code logic mapped to JS
-        actualOutput = runClientSideJavaLogic(userCode, tc.input, qId);
-      } catch (err) {
-        error = err.message;
-        actualOutput = '';
-      }
-
-      const normActual = (actualOutput || '').replace(/\r\n/g, '\n').trim();
-      const normExpected = (tc.output || '').replace(/\r\n/g, '\n').trim();
-      const passed = (normActual === normExpected) && !error;
-
-      if (!passed) overallPassed = false;
-
-      results.push({
-        id: tc.id || (i + 1),
-        input: tc.input,
-        expectedOutput: tc.output,
-        actualOutput: actualOutput,
-        stderr: error || '',
-        passed,
-        isHidden: tc.isHidden || false,
-        executionTimeMs: Date.now() - startMs,
-        error
+  const handleResetCode = () => {
+    if (currentQuestion) {
+      const starter = mode === 'leetcode' ? currentQuestion.leetcodeStarter : (currentQuestion.standardStarter || '');
+      setCode(starter);
+      setDraftsMap(prev => {
+        const nextMap = { ...prev };
+        delete nextMap[currentQuestion.id];
+        return nextMap;
       });
     }
-
-    return {
-      success: overallPassed,
-      isCompileError: false,
-      compileError: null,
-      testResults: results
-    };
   };
 
-  // Client-side Java simulation evaluator
-  const runClientSideJavaLogic = (userCode, inputStr, qId) => {
-    // Basic Javascript trans-compilation for in-browser testing
-    let jsCode = userCode
-      .replace(/public\s+static/g, '')
-      .replace(/String/g, '')
-      .replace(/int/g, '')
-      .replace(/double/g, '')
-      .replace(/boolean/g, '')
-      .replace(/void/g, '')
-      .replace(/char/g, '')
-      .replace(/System\.out\.println/g, 'return ')
-      .replace(/System\.out\.printf/g, 'return ');
-
-    try {
-      // Evaluate based on Question ID logic patterns
-      if (qId === 1) { // Grade
-        const marks = parseInt(inputStr.trim());
-        if (userCode.includes('Grade A') || userCode.includes('Fail')) {
-          if (marks >= 90) return "Grade A";
-          if (marks >= 75) return "Grade B";
-          if (marks >= 60) return "Grade C";
-          if (marks >= 40) return "Grade D";
-          return "Fail";
-        }
-      } else if (qId === 2) { // Electricity
-        const units = parseInt(inputStr.trim());
-        let bill = 0;
-        if (units <= 100) bill = units * 5;
-        else if (units <= 200) bill = 500 + (units - 100) * 7;
-        else bill = 500 + 700 + (units - 200) * 10;
-        return `Total Bill = ₹${bill}`;
-      } else if (qId === 31) { // Vowels and Consonants
-        let v = 0, c = 0;
-        for (let ch of inputStr.toLowerCase()) {
-          if (/[a-z]/.test(ch)) {
-            if ('aeiou'.includes(ch)) v++;
-            else c++;
-          }
-        }
-        return `Vowels = ${v}\nConsonants = ${c}`;
-      } else if (qId === 32) { // Array Search
-        const parts = inputStr.trim().split(/\s+/);
-        const n = parseInt(parts[0]);
-        const arr = parts.slice(1, n + 1).map(Number);
-        const target = parseInt(parts[n + 1]);
-        return arr.includes(target) ? "Element Found" : "Element Not Found";
-      } else if (qId === 33) { // Prime
-        const n = parseInt(inputStr.trim());
-        let isPrime = true;
-        if (n <= 1) isPrime = false;
-        for (let i = 2; i <= n / 2; i++) {
-          if (n % i === 0) { isPrime = false; break; }
-        }
-        return isPrime ? `${n} is Prime` : `${n} is Not Prime`;
-      }
-    } catch (e) {}
-
-    // Fallback simple evaluator
-    return "Evaluation completed";
-  };
-
-  // Run Code
-  const handleRunCode = async () => {
-    if (!currentQ) return;
+  // Run Code (Dry Run Test Cases)
+  const runCode = async () => {
+    if (!currentQuestion) return;
     setIsRunning(true);
     setTestResults(null);
 
-    if (terminalRef.current) {
-      terminalRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    const testcasesToRun = currentQ.samples.filter(s => !s.isHidden);
-
     try {
-      const res = await fetch('/api/run', {
+      const response = await fetch('http://localhost:3001/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          questionId: currentQ.id,
-          code,
-          mode,
-          testcases: testcasesToRun
+          questionId: currentQuestion.id,
+          code: code,
+          userCode: code,
+          mode: mode,
+          testCases: currentQuestion.testCases,
+          headerCode: currentQuestion.headerCode,
+          footerCode: currentQuestion.footerCode
         })
       });
-      if (!res.ok) throw new Error('API server returned ' + res.status);
-      const data = await res.json();
+
+      const data = await response.json();
       setTestResults(data);
-    } catch (err) {
-      console.warn('Backend server unavailable, running in-browser evaluator:', err);
-      const evalData = evaluateInBrowser(code, testcasesToRun, currentQ.id);
-      setTestResults(evalData);
+      setSelectedTestCaseIdx(0);
+    } catch (error) {
+      setTestResults({
+        error: 'Failed to execute code on local server. Ensure server.js daemon is running on port 3001.'
+      });
     } finally {
       setIsRunning(false);
     }
   };
 
-  // Submit Code
-  const handleSubmitCode = async () => {
-    if (!currentQ) return;
-    setIsRunning(true);
-    setTestResults(null);
-
-    const testcasesToRun = currentQ.samples;
-
-    let data = null;
+  // Submit Solution (Official Evaluation)
+  const submitSolution = async () => {
+    if (!currentQuestion) return;
+    setIsSubmitting(true);
 
     try {
-      const res = await fetch('/api/run', {
+      const response = await fetch('http://localhost:3001/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          questionId: currentQ.id,
-          code,
-          mode,
-          testcases: testcasesToRun
+          questionId: currentQuestion.id,
+          code: code,
+          userCode: code,
+          mode: mode,
+          testCases: currentQuestion.testCases,
+          headerCode: currentQuestion.headerCode,
+          footerCode: currentQuestion.footerCode
         })
       });
-      if (!res.ok) throw new Error('API server returned ' + res.status);
-      data = await res.json();
-    } catch (err) {
-      console.warn('Backend server unavailable, running in-browser submission evaluator:', err);
-      data = evaluateInBrowser(code, testcasesToRun, currentQ.id);
-    }
 
-    setTestResults(data);
-    setShowModal(true);
+      const data = await response.json();
+      setTestResults(data);
+      setSelectedTestCaseIdx(0);
 
-    const totalPassed = data.testResults?.filter(t => t.passed).length || 0;
-    const totalCount = data.testResults?.length || 0;
+      const resList = data.results || data.testResults || [];
+      const allPassed = resList.length > 0 && resList.every(r => r.passed);
 
-    const newSubmission = {
-      id: Date.now(),
-      questionId: currentQ.id,
-      code,
-      mode,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-      date: new Date().toLocaleDateString(),
-      success: data.success,
-      isCompileError: data.isCompileError,
-      passedCount: totalPassed,
-      totalCount: totalCount
-    };
+      if (allPassed) {
+        setSolvedQuestions(prev => {
+          const updated = new Set(prev).add(Number(currentQuestion.id));
+          try {
+            localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(updated)));
+          } catch (e) {}
+          return updated;
+        });
+      }
 
-    setSubmissionsMap(prev => ({
-      ...prev,
-      [currentQ.id]: [newSubmission, ...(prev[currentQ.id] || [])]
-    }));
+      const newSubmission = {
+        id: Date.now(),
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        date: new Date().toLocaleDateString(),
+        code: code,
+        success: allPassed,
+        isCompileError: !!data.isCompileError,
+        compileError: data.compileError || data.error,
+        results: resList
+      };
 
-    if (data.success) {
-      setSolvedQuestions(prev => {
-        const nextSet = new Set(prev);
-        nextSet.add(currentQ.id);
-        return nextSet;
+      setSubmissionsMap(prev => ({
+        ...prev,
+        [currentQuestion.id]: [newSubmission, ...(prev[currentQuestion.id] || [])]
+      }));
+
+      setSubmissionModal({
+        success: allPassed,
+        isCompileError: !!data.isCompileError,
+        compileError: data.compileError || data.error,
+        total: resList.length,
+        passedCount: resList.filter(r => r.passed).length
       });
-    }
 
-    setIsRunning(false);
+    } catch (error) {
+      setTestResults({
+        error: 'Failed to execute code on local server. Ensure server.js daemon is running on port 3001.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const totalPassed = testResults?.testResults?.filter(t => t.passed).length || 0;
-  const totalCases = testResults?.testResults?.length || 0;
-  const currentQSubmissions = currentQ ? (submissionsMap[currentQ.id] || []) : [];
+  const currentSubmissions = currentQuestion ? (submissionsMap[currentQuestion.id] || []) : [];
 
   return (
     <div className="app-container">
-      {/* Top Header Navigation */}
+      {/* Top Header */}
       <header className="app-header">
         <div className="brand">
-          <div className="logo-badge">JAVA OOPs</div>
-          <h1 className="brand-title">LeetCode & Testpad Practice Arena</h1>
+          <span className="logo-badge">JAVA OOPS</span>
+          <span className="brand-title">Practice Arena</span>
+
+          {/* Section Switcher */}
+          <div style={{ display: 'flex', gap: '8px', marginLeft: '20px' }}>
+            <button
+              onClick={() => setActiveSection('coding')}
+              className={`tab-btn ${activeSection === 'coding' ? 'active' : ''}`}
+            >
+              <Code2 size={16} />
+              <span>Section B: Coding ({questions.length})</span>
+            </button>
+            <button
+              onClick={() => setActiveSection('mcq')}
+              className={`tab-btn ${activeSection === 'mcq' ? 'active' : ''}`}
+            >
+              <CheckSquare size={16} />
+              <span>Section A: Exam MCQs ({mcqsData.length})</span>
+            </button>
+          </div>
         </div>
 
+        {/* Stats */}
         <div className="stats-bar">
-          <div className="stat-chip">
+          <div className="stat-chip" style={{ gap: '6px' }}>
             <Award size={16} color="#10b981" />
-            <span>{solvedQuestions.size} / {questions.length} Solved</span>
-          </div>
-
-          {/* Topic Filter Dropdown */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Filter size={15} color="#94a3b8" />
-            <select
-              value={selectedTopic}
-              onChange={(e) => setSelectedTopic(e.target.value)}
-              className="select-dropdown"
-              style={{ maxWidth: '200px' }}
+            <span>Coding Solved:</span> {solvedQuestions.size} / {questions.length}
+            <button
+              onClick={handleResetCodingSolved}
+              style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', marginLeft: '4px', padding: '2px' }}
+              title="Reset all solved checkmarks to 0"
             >
-              {topicsList.map((t, idx) => (
-                <option key={idx} value={t}>
-                  {t === 'ALL' ? 'All Topics' : t}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Question Selector Dropdown */}
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <button 
-              className="action-btn"
-              style={{ padding: '6px 12px', fontSize: '12px' }}
-              disabled={currentQIndex === 0}
-              onClick={() => handleSelectQuestion(currentQIndex - 1)}
-            >
-              <ChevronLeft size={16} /> Prev
+              <RotateCcw size={12} />
             </button>
-
-            <select 
-              value={currentQIndex}
-              onChange={(e) => handleSelectQuestion(parseInt(e.target.value))}
-              className="select-dropdown"
-            >
-              {filteredQuestions.map((q) => {
-                const realIdx = questions.findIndex(origQ => origQ.id === q.id);
-                return (
-                  <option key={q.id} value={realIdx}>
-                    {q.id}. {q.title} ({q.difficulty}) {solvedQuestions.has(q.id) ? '✓ Solved' : ''}
-                  </option>
-                );
-              })}
-            </select>
-
-            <button 
-              className="action-btn"
-              style={{ padding: '6px 12px', fontSize: '12px' }}
-              disabled={currentQIndex === questions.length - 1}
-              onClick={() => handleSelectQuestion(currentQIndex + 1)}
-            >
-              Next <ChevronRight size={16} />
-            </button>
+          </div>
+          <div className="stat-chip">
+            <CheckCircle2 size={16} color="#3b82f6" />
+            <span>MCQ Score:</span> {calculateMcqScore()} / {mcqsData.length}
           </div>
         </div>
       </header>
 
-      {/* Main Container Layout */}
-      <div className="main-container">
-        {/* Left Problem & Submissions Panel */}
-        <div className="problem-panel">
-          <div className="panel-header">
-            <div className="tab-group">
-              <button 
-                className={`tab-btn ${activeTab === 'problem' ? 'active' : ''}`}
-                onClick={() => setActiveTab('problem')}
-              >
-                <FileText size={16} /> Description
-              </button>
+      {/* Main Container */}
+      {activeSection === 'mcq' ? (
+        /* SECTION A: MCQ EXAM PORTAL */
+        <div style={{ flex: 1, display: 'flex', overflow: 'hidden', background: '#0b0f19' }}>
+          
+          {/* Main Question Display Area */}
+          <div style={{ flex: 1, overflowY: 'auto', padding: '24px 32px', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span className="badge medium">MCQ {currentMcqIndex + 1} of {filteredMcqs.length}</span>
+                <span className="topic-badge">{currentMcq.topic}</span>
+                {reviewedMcqs.has(currentMcq.id) && (
+                  <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.2)', color: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.4)' }}>
+                    ★ MARKED FOR REVIEW
+                  </span>
+                )}
+              </div>
 
-              <button 
-                className={`tab-btn ${activeTab === 'driver' ? 'active' : ''}`}
-                onClick={() => setActiveTab('driver')}
-              >
-                <Eye size={16} /> Testpad Wrapper Driver
-              </button>
+              <button
+                  onClick={handleResetAllMcqs}
+                  className="action-btn"
+                  style={{ background: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#f87171', padding: '6px 12px', fontSize: '12px' }}
+                  title="Reset all MCQ attempts to try again"
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset All MCQs</span>
+                </button>
+                {currentMcqSubmission && (
+                <span className={`status-tag ${currentMcqSubmission.isCorrect ? 'success' : 'error'}`}>
+                  {currentMcqSubmission.isCorrect ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                  <span>{currentMcqSubmission.isCorrect ? 'CORRECT ANSWER' : 'INCORRECT ANSWER'}</span>
+                </span>
+              )}
+            </div>
 
-              <button 
-                className={`tab-btn ${activeTab === 'submissions' ? 'active' : ''}`}
-                onClick={() => setActiveTab('submissions')}
-              >
-                <History size={16} /> Submissions ({currentQSubmissions.length})
-              </button>
+            {/* Question Card */}
+            <div className="section-box" style={{ background: '#131b2e', borderColor: '#233152', padding: '24px', flex: 1 }}>
+              <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#fff', marginBottom: '16px', lineHeight: 1.5 }}>
+                {currentMcq.question}
+              </h2>
 
-              <button 
-                className={`tab-btn ${activeTab === 'notes' ? 'active' : ''}`}
-                onClick={() => setActiveTab('notes')}
+              {currentMcq.code && (
+                <pre className="code-pre" style={{ marginBottom: '20px', padding: '16px', fontSize: '13px' }}>
+                  {currentMcq.code}
+                </pre>
+              )}
+
+              {/* Options */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '20px 0' }}>
+                {currentMcq.options.map((opt, oIdx) => {
+                  const currentSelectedOpt = currentMcqSubmission
+                    ? currentMcqSubmission.selectedOption
+                    : (unsubmittedSelections[currentMcq?.id] !== undefined ? unsubmittedSelections[currentMcq?.id] : null);
+                  const isOptionSelected = currentSelectedOpt === oIdx;
+                  const isSubmitted = !!currentMcqSubmission;
+                  const isOptionCorrect = oIdx === currentMcq.answerIndex;
+
+                  let borderColor = '#233152';
+                  let bgColor = '#090d16';
+                  let textColor = '#cbd5e1';
+
+                  if (isSubmitted) {
+                    if (isOptionCorrect) {
+                      borderColor = '#10b981';
+                      bgColor = 'rgba(16, 185, 129, 0.18)';
+                      textColor = '#10b981';
+                    } else if (isOptionSelected && !isOptionCorrect) {
+                      borderColor = '#ef4444';
+                      bgColor = 'rgba(239, 68, 68, 0.18)';
+                      textColor = '#f87171';
+                    }
+                  } else if (isOptionSelected) {
+                    borderColor = '#3b82f6';
+                    bgColor = 'rgba(59, 130, 246, 0.2)';
+                    textColor = '#60a5fa';
+                  }
+
+                  return (
+                    <button
+                      key={oIdx}
+                      disabled={isSubmitted}
+                      onClick={() => handleSelectOption(oIdx)}
+                      style={{
+                        display: 'flex',
+                        justify: 'space-between',
+                        alignItems: 'center',
+                        padding: '14px 18px',
+                        borderRadius: '10px',
+                        border: `1.5px solid ${borderColor}`,
+                        background: bgColor,
+                        color: textColor,
+                        textAlign: 'left',
+                        fontSize: '14px',
+                        fontFamily: 'var(--font-code)',
+                        fontWeight: isOptionSelected || (isSubmitted && isOptionCorrect) ? 700 : 500,
+                        cursor: isSubmitted ? 'default' : 'pointer',
+                        transition: 'all 0.15s ease',
+                        boxShadow: isOptionSelected && !isSubmitted ? '0 0 12px rgba(59, 130, 246, 0.3)' : 'none'
+                      }}
+                    >
+                      <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
+                      {isSubmitted && isOptionCorrect && <Check size={18} color="#10b981" />}
+                      {isSubmitted && isOptionSelected && !isOptionCorrect && <X size={18} color="#ef4444" />}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Explanation */}
+              {currentMcqSubmission && (
+                <div style={{ marginTop: '20px', padding: '16px', background: '#090d16', borderRadius: '10px', border: '1px solid #1e293b', fontSize: '13px', color: '#94a3b8' }}>
+                  <strong style={{ color: '#38bdf8', display: 'block', marginBottom: '6px', fontSize: '14px' }}>Explanation:</strong>
+                  {currentMcq.explanation}
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Controls */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '20px' }}>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <button
+                  onClick={toggleMarkForReview}
+                  className="action-btn"
+                  style={{
+                    background: reviewedMcqs.has(currentMcq.id) ? 'rgba(245, 158, 11, 0.2)' : 'rgba(30, 41, 59, 0.8)',
+                    borderColor: reviewedMcqs.has(currentMcq.id) ? '#f59e0b' : 'var(--border-color)',
+                    color: reviewedMcqs.has(currentMcq.id) ? '#f59e0b' : 'var(--text-main)'
+                  }}
+                >
+                  {reviewedMcqs.has(currentMcq.id) ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+                  <span>{reviewedMcqs.has(currentMcq.id) ? 'Unmark Review' : 'Mark for Review'}</span>
+                </button>
+
+                {!currentMcqSubmission && unsubmittedSelections[currentMcq?.id] !== undefined && (
+                  <button
+                    onClick={handleClearSelection}
+                    className="action-btn"
+                  >
+                    <RefreshCw size={14} />
+                    <span>Clear Selection</span>
+                  </button>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                {!currentMcqSubmission ? (
+                  <button
+                    disabled={selectedMcqOption === null && unsubmittedSelections[currentMcq?.id] === undefined}
+                    onClick={handleSubmitMcq}
+                    className="action-btn submit"
+                    style={{ padding: '10px 24px', fontSize: '14px' }}
+                  >
+                    <Send size={16} />
+                    <span>Submit Answer</span>
+                  </button>
+                ) : (
+                  <span style={{ fontSize: '13px', color: '#10b981', fontWeight: 700 }}>Answer Submitted</span>
+                )}
+
+                <div style={{ display: 'flex', gap: '6px', marginLeft: '12px' }}>
+                  <button
+                    disabled={currentMcqIndex === 0}
+                    onClick={() => setCurrentMcqIndex(prev => Math.max(0, prev - 1))}
+                    className="action-btn"
+                  >
+                    <ChevronLeft size={16} />
+                    <span>Previous</span>
+                  </button>
+                  <button
+                    disabled={currentMcqIndex === filteredMcqs.length - 1}
+                    onClick={() => setCurrentMcqIndex(prev => Math.min(filteredMcqs.length - 1, prev + 1))}
+                    className="action-btn run"
+                  >
+                    <span>Next</span>
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Question Palette */}
+          <div style={{ width: '280px', borderLeft: '1px solid var(--border-color)', background: '#0f172a', padding: '20px', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ marginBottom: '16px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#fff', marginBottom: '8px' }}>Question Palette</h3>
+              <select
+                value={selectedMcqTopic}
+                onChange={e => { setSelectedMcqTopic(e.target.value); setCurrentMcqIndex(0); }}
+                className="select-dropdown"
+                style={{ width: '100%' }}
               >
-                <StickyNote size={16} color={notesMap[currentQ?.id] ? '#f59e0b' : 'inherit'} /> My Notes {notesMap[currentQ?.id] ? '✏️' : ''}
-              </button>
+                {mcqTopics.map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', flex: 1, alignContent: 'start' }}>
+              {filteredMcqs.map((m, idx) => {
+                const sub = submittedMcqs[m.id];
+                const isReviewed = reviewedMcqs.has(m.id);
+                const isCurrent = currentMcqIndex === idx;
+
+                let bg = 'rgba(30, 41, 59, 0.6)';
+                let border = '#233152';
+                let color = '#94a3b8';
+
+                const isUnsubmittedSelected = unsubmittedSelections[m.id] !== undefined;
+
+                if (sub) {
+                  if (sub.isCorrect) {
+                    bg = 'rgba(16, 185, 129, 0.25)';
+                    border = '#10b981';
+                    color = '#10b981';
+                  } else {
+                    bg = 'rgba(239, 68, 68, 0.25)';
+                    border = '#ef4444';
+                    color = '#f87171';
+                  }
+                } else if (isUnsubmittedSelected) {
+                  bg = 'rgba(234, 179, 8, 0.25)';
+                  border = '#eab308';
+                  color = '#fde047';
+                } else if (isReviewed) {
+                  bg = 'rgba(245, 158, 11, 0.2)';
+                  border = '#f59e0b';
+                  color = '#f59e0b';
+                }
+
+                if (isCurrent) {
+                  border = '#3b82f6';
+                }
+
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => setCurrentMcqIndex(idx)}
+                    style={{
+                      height: '42px',
+                      borderRadius: '8px',
+                      border: `2px solid ${border}`,
+                      background: bg,
+                      color: color,
+                      fontWeight: 800,
+                      fontSize: '13px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: isCurrent ? '0 0 10px rgba(59, 130, 246, 0.4)' : 'none'
+                    }}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="problem-content">
-            {/* Description Tab */}
-            {currentQ && activeTab === 'problem' && (
-              <div>
-                <div className="question-heading">
-                  <div>
+        </div>
+      ) : (
+        /* SECTION B: CODING ARENA */
+        <div className="main-container">
+          {/* Problem Panel */}
+          <div className="problem-panel">
+            <div className="panel-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <select
+                  value={selectedTopic}
+                  onChange={e => setSelectedTopic(e.target.value)}
+                  className="select-dropdown"
+                  style={{ maxWidth: '140px' }}
+                >
+                  {topics.map(t => <option key={t} value={t}>{t}</option>)}
+                </select>
+
+                <select
+                  value={currentQIndex}
+                  onChange={e => setCurrentQIndex(Number(e.target.value))}
+                  className="select-dropdown"
+                >
+                  {filteredQuestions.map((q, idx) => (
+                    <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
+                      Q{q.id}. {q.title} {solvedQuestions.has(Number(q.id)) ? '✓' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div style={{ display: 'flex', gap: '4px' }}>
+                <button
+                  disabled={currentQIndex === 0}
+                  onClick={() => setCurrentQIndex(prev => Math.max(0, prev - 1))}
+                  className="action-btn"
+                  style={{ padding: '6px 10px' }}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  disabled={currentQIndex === questions.length - 1}
+                  onClick={() => setCurrentQIndex(prev => Math.min(questions.length - 1, prev + 1))}
+                  className="action-btn"
+                  style={{ padding: '6px 10px' }}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* Problem Navigation Tabs */}
+            <div className="panel-header" style={{ background: '#090d16', borderBottom: '1px solid var(--border-color)' }}>
+              <div className="tab-group">
+                <button
+                  onClick={() => setActiveTab('problem')}
+                  className={`tab-btn ${activeTab === 'problem' ? 'active' : ''}`}
+                >
+                  <FileText size={15} />
+                  <span>Problem</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab('driver')}
+                  className={`tab-btn ${activeTab === 'driver' ? 'active' : ''}`}
+                >
+                  <Eye size={15} />
+                  <span>Driver Code</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab('submissions')}
+                  className={`tab-btn ${activeTab === 'submissions' ? 'active' : ''}`}
+                >
+                  <History size={15} />
+                  <span>Submissions ({currentSubmissions.length})</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab('notes')}
+                  className={`tab-btn ${activeTab === 'notes' ? 'active' : ''}`}
+                >
+                  <StickyNote size={15} />
+                  <span>Notes</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Problem Body */}
+            <div className="problem-content">
+              {currentQuestion && activeTab === 'problem' && (
+                <div>
+                  <div className="question-heading">
                     <h2 className="question-title">
-                      Question {currentQ.id}: {currentQ.title}
-                      {solvedQuestions.has(currentQ.id) && (
-                        <span style={{ marginLeft: '10px', color: '#10b981', fontSize: '16px' }}>✓ Solved</span>
+                      Q{currentQuestion.id}. {currentQuestion.title}
+                      {solvedQuestions.has(Number(currentQuestion.id)) && (
+                        <span style={{ color: '#10b981', marginLeft: '8px', fontSize: '16px' }}>✓ SOLVED</span>
                       )}
                     </h2>
-                    <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
-                      <span className="topic-badge">
-                        <Tag size={12} /> {currentQ.topic || 'General Java'}
-                      </span>
-                      <span className={`badge ${currentQ.difficulty.toLowerCase()}`}>
-                        {currentQ.difficulty}
-                      </span>
+                    <span className={`badge ${currentQuestion.difficulty ? currentQuestion.difficulty.toLowerCase() : 'medium'}`}>
+                      {currentQuestion.difficulty}
+                    </span>
+                  </div>
+
+                  <div className="section-box">
+                    <div className="section-title">
+                      <FileText size={14} /> Problem Statement
+                    </div>
+                    <div className="problem-text">{currentQuestion.description}</div>
+                  </div>
+
+                  <div className="section-box">
+                    <div className="section-title">Input & Output Format</div>
+                    <div style={{ fontSize: '13px', color: '#cbd5e1' }}>
+                      <strong>Input:</strong> {currentQuestion.inputFormat}<br/>
+                      <strong>Output:</strong> {currentQuestion.outputFormat}
+                    </div>
+                  </div>
+
+                  <div className="section-box">
+                    <div className="section-title">Sample Test Case</div>
+                    <div className="sample-block">
+                      <div className="sample-label">Sample Input</div>
+                      <div className="sample-val">{currentQuestion.sampleInput}</div>
+                    </div>
+                    <div className="sample-block" style={{ marginTop: '10px' }}>
+                      <div className="sample-label">Sample Output</div>
+                      <div className="sample-val">{currentQuestion.sampleOutput}</div>
                     </div>
                   </div>
                 </div>
+              )}
 
-                {currentQ.scenario && (
-                  <div className="section-box" style={{ marginTop: '16px' }}>
-                    <div className="section-title"><Zap size={15} /> Scenario</div>
-                    <div className="scenario-text">{currentQ.scenario}</div>
-                  </div>
-                )}
-
-                {currentQ.rules && (
+              {currentQuestion && activeTab === 'driver' && (
+                <div>
                   <div className="section-box">
-                    <div className="section-title"><FileText size={15} /> Criteria & Rules</div>
-                    <div className="scenario-text">{currentQ.rules}</div>
+                    <div className="section-title" style={{ color: '#38bdf8' }}>Header Driver Code</div>
+                    <pre className="code-pre">{currentQuestion.headerCode}</pre>
                   </div>
-                )}
-
-                {currentQ.problemStatement && (
                   <div className="section-box">
-                    <div className="section-title"><Code2 size={15} /> Problem Statement</div>
-                    <div className="problem-text">{currentQ.problemStatement}</div>
+                    <div className="section-title" style={{ color: '#38bdf8' }}>Footer Driver Code</div>
+                    <pre className="code-pre">{currentQuestion.footerCode}</pre>
                   </div>
-                )}
-
-                {currentQ.inputFormat && (
-                  <div className="section-box">
-                    <div className="section-title">Input Format</div>
-                    <div className="scenario-text">{currentQ.inputFormat}</div>
-                  </div>
-                )}
-
-                {currentQ.outputFormat && (
-                  <div className="section-box">
-                    <div className="section-title">Output Format</div>
-                    <div className="scenario-text">{currentQ.outputFormat}</div>
-                  </div>
-                )}
-
-                {currentQ.constraints && (
-                  <div className="section-box">
-                    <div className="section-title">Constraints</div>
-                    <div className="scenario-text">{currentQ.constraints}</div>
-                  </div>
-                )}
-
-                {/* Visible Sample Cases */}
-                {currentQ.samples && (
-                  <div className="section-box">
-                    <div className="section-title">Sample Test Cases</div>
-                    {currentQ.samples.filter(s => !s.isHidden).map((sample, sIdx) => (
-                      <div key={sIdx} style={{ marginBottom: '16px' }}>
-                        <div style={{ fontSize: '12px', fontWeight: '700', color: '#94a3b8', marginBottom: '6px' }}>
-                          Sample Case {sIdx + 1}
-                        </div>
-                        <div className="sample-block">
-                          <div className="sample-label">Input</div>
-                          <div className="sample-val">{sample.input}</div>
-                          <div className="sample-label" style={{ marginTop: '8px' }}>Expected Output</div>
-                          <div className="sample-val">{sample.output}</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Testpad Driver Tab */}
-            {currentQ && activeTab === 'driver' && (
-              <div>
-                <h3 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '12px', color: '#38bdf8' }}>
-                  Testpad Predefined Driver Wrapper
-                </h3>
-                <p style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '16px', lineHeight: '1.6' }}>
-                  In Testpad and LeetCode, your solution is wrapped inside standard driver code.
-                  This panel displays the exact Header and Footer injected around your <code style={{ color: '#60a5fa' }}>Solution</code> class!
-                </p>
-
-                <div className="section-title">Header Driver Code</div>
-                <pre className="code-pre">{currentQ.headerCode}</pre>
-
-                <div style={{
-                  border: '2px dashed #3b82f6',
-                  padding: '12px',
-                  borderRadius: '8px',
-                  color: '#60a5fa',
-                  fontSize: '12px',
-                  fontFamily: 'JetBrains Mono',
-                  margin: '16px 0',
-                  textAlign: 'center',
-                  background: 'rgba(59, 130, 246, 0.05)'
-                }}>
-                  ⬇ [ Your Solution class code from the editor is injected here ] ⬇
                 </div>
+              )}
 
-                <div className="section-title">Footer Driver Code</div>
-                <pre className="code-pre red">{currentQ.footerCode}</pre>
-              </div>
-            )}
-
-            {/* Submissions History Tab */}
-            {currentQ && activeTab === 'submissions' && (
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                  <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <History size={18} color="#3b82f6" /> Past Submissions History
-                  </h3>
-                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                    {currentQSubmissions.length} Attempt{currentQSubmissions.length !== 1 ? 's' : ''}
-                  </span>
-                </div>
-
-                {currentQSubmissions.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b', fontStyle: 'italic' }}>
-                    No submissions recorded yet for this question. Click "Submit Code" to test your solution!
+              {currentQuestion && activeTab === 'submissions' && (
+                <div>
+                  <div className="section-title" style={{ color: '#38bdf8', marginBottom: '16px' }}>
+                    <History size={16} /> Submission History ({currentSubmissions.length})
                   </div>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                    {currentQSubmissions.map((sub, idx) => (
-                      <div key={sub.id || idx} className="submission-card">
-                        <div className="sub-card-header">
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            {sub.isCompileError ? (
-                              <span className="status-tag error">
-                                <AlertTriangle size={14} /> Compile Error
-                              </span>
-                            ) : sub.success ? (
-                              <span className="status-tag success">
-                                <CheckCircle2 size={14} /> Accepted ({sub.passedCount}/{sub.totalCount})
-                              </span>
-                            ) : (
-                              <span className="status-tag error">
-                                <XCircle size={14} /> Wrong Answer ({sub.passedCount}/{sub.totalCount})
-                              </span>
-                            )}
 
-                            <span className="sub-time">
-                              {sub.date} at {sub.timestamp}
+                  {currentSubmissions.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)', fontSize: '13px' }}>
+                      No submissions recorded for Q{currentQuestion.id} yet.<br/>
+                      Click <strong>Submit Solution</strong> on the right to test and log your answer!
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                      {currentSubmissions.map(sub => (
+                        <div key={sub.id} className="submission-card">
+                          <div className="sub-card-header">
+                            <span className={`status-tag ${sub.success ? 'success' : 'error'}`}>
+                              {sub.success ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
+                              <span>{sub.success ? 'ACCEPTED' : (sub.isCompileError ? 'COMPILE ERROR' : 'WRONG ANSWER')}</span>
                             </span>
+
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                              <span className="sub-time">{sub.date || ''} {sub.timestamp}</span>
+                              <button
+                                onClick={() => handleCodeChange(sub.code)}
+                                className="action-btn"
+                                style={{ padding: '4px 8px', fontSize: '11px' }}
+                              >
+                                <ExternalLink size={12} />
+                                <span>Load Code</span>
+                              </button>
+                            </div>
                           </div>
 
-                          <button 
-                            className="action-btn"
-                            style={{ padding: '4px 10px', fontSize: '12px' }}
-                            onClick={() => {
-                              setCode(sub.code);
-                              setMode(sub.mode || 'leetcode');
-                            }}
-                            title="Load this submitted code back into the editor"
-                          >
-                            <Copy size={13} /> Restore to Editor
-                          </button>
+                          <pre className="sub-code-snippet">{sub.code}</pre>
                         </div>
-
-                        <pre className="sub-code-snippet">
-                          {sub.code}
-                        </pre>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* My Notes Tab */}
-            {currentQ && activeTab === 'notes' && (
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                  <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <StickyNote size={18} color="#f59e0b" /> Personal Study Notes
-                  </h3>
-                  
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    {isNoteSaved && (
-                      <span style={{ fontSize: '12px', color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: '600' }}>
-                        <Check size={14} /> Saved to LocalStorage
-                      </span>
-                    )}
-                    <button className="action-btn" onClick={handleSaveNote} style={{ padding: '6px 14px', fontSize: '12px' }}>
-                      <Save size={14} /> Save Notes
-                    </button>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '12px' }}>
-                  Write key formulas, edge cases, algorithms, or notes for <strong style={{ color: '#fff' }}>Question {currentQ.id}: {currentQ.title}</strong>. Your notes auto-save locally!
-                </p>
-
-                <textarea
-                  className="notes-textarea"
-                  value={currentNote}
-                  onChange={(e) => handleNoteChange(e.target.value)}
-                  placeholder="e.g. Remember to handle edge case when n <= 1 in prime check. Use boolean flag = true and break when divisor is found..."
-                />
-
-                <div style={{ marginTop: '10px', fontSize: '12px', color: '#64748b', textAlign: 'right' }}>
-                  {currentNote.length} characters
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Right Code Editor & Console Panel */}
-        <div className="editor-panel">
-          {/* Action Control Bar */}
-          <div className="editor-controls">
-            <div className="mode-toggle">
-              <button 
-                className={`mode-btn ${mode === 'leetcode' ? 'active' : ''}`}
-                onClick={() => handleModeChange('leetcode')}
-              >
-                LeetCode / Testpad Mode
-              </button>
-              <button 
-                className={`mode-btn ${mode === 'standard' ? 'active' : ''}`}
-                onClick={() => handleModeChange('standard')}
-              >
-                Standard Scanner Mode
-              </button>
-            </div>
-
-            <div className="btn-group">
-              <button className="action-btn" onClick={handleReset} title="Reset code to starter template">
-                <RotateCcw size={14} /> Reset Code
-              </button>
-
-              <button className="action-btn run" onClick={handleRunCode} disabled={isRunning}>
-                <Play size={14} /> {isRunning ? 'Running...' : 'Run Code'}
-              </button>
-
-              <button className="action-btn submit" onClick={handleSubmitCode} disabled={isRunning}>
-                <Send size={14} /> {isRunning ? 'Submitting...' : 'Submit Code'}
-              </button>
-            </div>
-          </div>
-
-          {/* Monaco Code Editor */}
-          <div className="editor-wrapper">
-            <Editor
-              height="100%"
-              language="java"
-              theme="vs-dark"
-              value={code}
-              onChange={(value) => setCode(value || '')}
-              options={{
-                fontSize: 14,
-                fontFamily: "'JetBrains Mono', monospace",
-                minimap: { enabled: false },
-                scrollBeyondLastLine: false,
-                automaticLayout: true,
-                tabSize: 4,
-                padding: { top: 12 }
-              }}
-            />
-          </div>
-
-          {/* Dedicated Terminal & Output Console Panel */}
-          <div className="terminal-panel" ref={terminalRef}>
-            <div className="terminal-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Terminal size={16} color="#38bdf8" />
-                <span style={{ fontSize: '13px', fontWeight: '700' }}>Console Output & Testcase Results</span>
-              </div>
-
-              {testResults && (
-                <div>
-                  {testResults.isCompileError ? (
-                    <span className="status-tag error">
-                      <AlertTriangle size={14} /> Compilation Error
-                    </span>
-                  ) : testResults.success ? (
-                    <span className="status-tag success">
-                      <CheckCircle2 size={14} /> All Passed ({totalPassed}/{totalCases})
-                    </span>
-                  ) : (
-                    <span className="status-tag error">
-                      <XCircle size={14} /> Failed ({totalPassed}/{totalCases} Passed)
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="terminal-body">
-              {!testResults && !isRunning && (
-                <div className="terminal-placeholder">
-                  Click <strong>"Run Code"</strong> to execute sample testcases, or <strong>"Submit Code"</strong> to run all exam testcases.
-                </div>
-              )}
-
-              {isRunning && (
-                <div style={{ color: '#38bdf8', textAlign: 'center', marginTop: '24px' }}>
-                  ⏳ Executing Java test suite...
-                </div>
-              )}
-
-              {testResults && testResults.isCompileError && (
-                <div className="compile-error-box">
-                  <div style={{ fontWeight: '700', marginBottom: '8px', color: '#f87171' }}>
-                    Compilation Failed (javac output):
-                  </div>
-                  {testResults.compileError}
-                </div>
-              )}
-
-              {testResults && !testResults.isCompileError && (
-                <div>
-                  {/* Testcase selector pills */}
-                  <div className="test-grid">
-                    {testResults.testResults.map((tc, idx) => (
-                      <div 
-                        key={idx}
-                        className={`test-card ${tc.passed ? 'passed' : 'failed'} ${selectedTestCaseIdx === idx ? 'active' : ''}`}
-                        onClick={() => setSelectedTestCaseIdx(idx)}
-                      >
-                        {tc.passed ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
-                        <span>Case {idx + 1} {tc.isHidden ? '(Hidden)' : ''}</span>
-                        {tc.executionTimeMs !== undefined && (
-                          <span className="time-badge">{tc.executionTimeMs}ms</span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Selected Testcase Details */}
-                  {testResults.testResults[selectedTestCaseIdx] && (
-                    <div className="diff-box">
-                      <div className="diff-row">
-                        <div className="diff-label">Input:</div>
-                        <div className="diff-value">{testResults.testResults[selectedTestCaseIdx].input}</div>
-                      </div>
-
-                      <div className="diff-row">
-                        <div className="diff-label">Expected Output:</div>
-                        <div className="diff-value correct">{testResults.testResults[selectedTestCaseIdx].expectedOutput}</div>
-                      </div>
-
-                      <div className="diff-row">
-                        <div className="diff-label">Your Output:</div>
-                        <div className={`diff-value ${testResults.testResults[selectedTestCaseIdx].passed ? 'correct' : 'wrong'}`}>
-                          {testResults.testResults[selectedTestCaseIdx].actualOutput || '(No output produced)'}
-                        </div>
-                      </div>
-
-                      {testResults.testResults[selectedTestCaseIdx].stderr && (
-                        <div className="diff-row" style={{ marginTop: '8px' }}>
-                          <div className="diff-label" style={{ color: '#f87171' }}>Errors / Stderr:</div>
-                          <div className="diff-value wrong">{testResults.testResults[selectedTestCaseIdx].stderr}</div>
-                        </div>
-                      )}
+                      ))}
                     </div>
                   )}
                 </div>
               )}
+
+              {currentQuestion && activeTab === 'notes' && (
+                <div className="section-box">
+                  <div className="section-title" style={{ color: '#f59e0b' }}>
+                    <StickyNote size={14} /> Personal Study Notes
+                  </div>
+                  <textarea
+                    value={currentNote}
+                    onChange={e => setCurrentNote(e.target.value)}
+                    placeholder="Write your notes, key takeaways, or solution approach for this question..."
+                    className="notes-textarea"
+                  />
+                  <button
+                    onClick={handleSaveNote}
+                    className="action-btn run"
+                    style={{ marginTop: '14px' }}
+                  >
+                    <Save size={15} />
+                    <span>{isNoteSaved ? 'Saved!' : 'Save Notes'}</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Submission Popup Modal */}
-      {showModal && testResults && (
-        <div className="modal-overlay">
-          <div className="modal-content">
-            <div className="modal-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Sparkles size={20} color="#10b981" />
-                <h3 className="modal-title">Submission Result</h3>
+          {/* Code Editor Panel */}
+          <div className="editor-panel">
+            <div className="editor-controls">
+              <div className="mode-toggle">
+                <button
+                  onClick={() => setMode('leetcode')}
+                  className={`mode-btn ${mode === 'leetcode' ? 'active' : ''}`}
+                >
+                  LeetCode / Testpad Signature
+                </button>
+                <button
+                  onClick={() => setMode('standard')}
+                  className={`mode-btn ${mode === 'standard' ? 'active' : ''}`}
+                >
+                  Standard Scanner Mode
+                </button>
               </div>
-              <button className="close-btn" onClick={() => setShowModal(false)}>
-                <X size={18} />
+
+              <div className="btn-group">
+                <button
+                  onClick={handleResetCode}
+                  className="action-btn"
+                  title="Reset code to initial starter template"
+                >
+                  <RotateCcw size={15} />
+                  <span>Reset Code</span>
+                </button>
+
+                <button
+                  onClick={runCode}
+                  disabled={isRunning || isSubmitting}
+                  className="action-btn run"
+                >
+                  <Play size={15} fill="#fff" />
+                  <span>{isRunning ? 'Compiling...' : 'Run Code'}</span>
+                </button>
+
+                <button
+                  onClick={submitSolution}
+                  disabled={isRunning || isSubmitting}
+                  className="action-btn submit"
+                >
+                  <Send size={15} />
+                  <span>{isSubmitting ? 'Submitting...' : 'Submit Solution'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Editor Wrapper */}
+            <div className="editor-wrapper">
+              <Editor
+                height="100%"
+                defaultLanguage="java"
+                theme="vs-dark"
+                value={code}
+                onChange={handleCodeChange}
+                options={{
+                  fontSize: 13,
+                  minimap: { enabled: false },
+                  scrollBeyondLastLine: false,
+                  automaticLayout: true,
+                  tabSize: 4
+                }}
+              />
+            </div>
+
+            {/* Dedicated Terminal Panel */}
+            {(() => {
+              const resList = testResults ? (testResults.results || testResults.testResults || []) : [];
+              const hasErr = testResults && (testResults.error || testResults.compileError);
+              const errMsg = testResults && (testResults.compileError || testResults.error);
+              const allPassed = resList.length > 0 && resList.every(r => r && r.passed);
+              const selectedRes = resList[selectedTestCaseIdx] || resList[0];
+
+              return (
+                <div className="terminal-panel">
+                  <div className="terminal-header">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 700, color: '#38bdf8' }}>
+                      <Terminal size={16} />
+                      <span>Execution Output Terminal</span>
+                    </div>
+                    {testResults && !hasErr && resList.length > 0 && (
+                      <span className={`status-tag ${allPassed ? 'success' : 'error'}`}>
+                        {allPassed ? 'ALL TEST CASES PASSED' : 'SOME TEST CASES FAILED'}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="terminal-body">
+                    {!testResults && (
+                      <div className="terminal-placeholder">
+                        Click "Run Code" or "Submit Solution" to evaluate your Java solution against test cases.
+                      </div>
+                    )}
+
+                    {hasErr && (
+                      <div className="compile-error-box">
+                        {errMsg}
+                      </div>
+                    )}
+
+                    {!hasErr && resList.length > 0 && (
+                      <div>
+                        <div className="test-grid">
+                          {resList.map((res, idx) => (
+                            <div
+                              key={idx}
+                              onClick={() => setSelectedTestCaseIdx(idx)}
+                              className={`test-card ${res.passed ? 'passed' : 'failed'} ${selectedTestCaseIdx === idx ? 'active' : ''}`}
+                            >
+                              {res.passed ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
+                              <span>Case {idx + 1}</span>
+                              {res.executionTimeMs && <span className="time-badge">{res.executionTimeMs}ms</span>}
+                            </div>
+                          ))}
+                        </div>
+
+                        {selectedRes && (
+                          <div className="diff-box">
+                            <div className="diff-row">
+                              <div className="diff-label">INPUT</div>
+                              <div className="diff-value">{selectedRes.input}</div>
+                            </div>
+                            <div className="diff-row">
+                              <div className="diff-label">EXPECTED OUTPUT</div>
+                              <div className="diff-value correct">{selectedRes.expectedOutput}</div>
+                            </div>
+                            <div className="diff-row">
+                              <div className="diff-label">ACTUAL OUTPUT</div>
+                              <div className={`diff-value ${selectedRes.passed ? 'correct' : 'wrong'}`}>
+                                {selectedRes.actualOutput || (selectedRes.stderr ? ('Error: ' + selectedRes.stderr) : 'No output')}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* Submission Result Modal */}
+      {submissionModal && (
+        <div className="modal-overlay" onClick={() => setSubmissionModal(null)}>
+          <div className="modal-content" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <span className="modal-title">Submission Result</span>
+              <button className="close-btn" onClick={() => setSubmissionModal(null)}>
+                <X size={20} />
               </button>
             </div>
 
             <div className="modal-body">
-              {testResults.isCompileError ? (
-                <div className="result-banner compile-err">
-                  <AlertTriangle size={32} />
-                  <div>
-                    <div className="banner-title">Compilation Error</div>
-                    <div className="banner-sub">Your code could not be compiled.</div>
+              <div className={`result-banner ${submissionModal.success ? 'success' : (submissionModal.isCompileError ? 'compile-err' : 'failed')}`}>
+                {submissionModal.success ? <CheckCircle2 size={32} /> : <XCircle size={32} />}
+                <div>
+                  <div className="banner-title">
+                    {submissionModal.success ? 'ACCEPTED' : (submissionModal.isCompileError ? 'COMPILATION ERROR' : 'WRONG ANSWER')}
                   </div>
-                </div>
-              ) : testResults.success ? (
-                <div className="result-banner success">
-                  <CheckCircle2 size={32} />
-                  <div>
-                    <div className="banner-title">ACCEPTED 🎉</div>
-                    <div className="banner-sub">Congratulations! All test cases passed successfully.</div>
+                  <div className="banner-sub">
+                    {submissionModal.success 
+                      ? 'Congratulations! All test cases passed successfully.' 
+                      : `Passed ${submissionModal.passedCount} out of ${submissionModal.total} test cases.`}
                   </div>
-                </div>
-              ) : (
-                <div className="result-banner failed">
-                  <XCircle size={32} />
-                  <div>
-                    <div className="banner-title">WRONG ANSWER ❌</div>
-                    <div className="banner-sub">Your code passed {totalPassed} out of {totalCases} test cases.</div>
-                  </div>
-                </div>
-              )}
-
-              {/* Progress metric */}
-              <div className="metric-box">
-                <div className="metric-item">
-                  <div className="metric-val">{totalPassed} / {totalCases}</div>
-                  <div className="metric-lbl">Testcases Passed</div>
-                </div>
-                <div className="metric-item">
-                  <div className="metric-val">
-                    {testResults.testResults ? Math.round(testResults.testResults.reduce((a, b) => a + (b.executionTimeMs || 0), 0) / (totalCases || 1)) : 0}ms
-                  </div>
-                  <div className="metric-lbl">Avg Execution Time</div>
-                </div>
-                <div className="metric-item">
-                  <div className="metric-val">JDK 26</div>
-                  <div className="metric-lbl">Compiler Engine</div>
                 </div>
               </div>
 
-              {/* Testcases Breakdown List */}
-              {!testResults.isCompileError && (
-                <div style={{ marginTop: '16px' }}>
-                  <div style={{ fontSize: '13px', fontWeight: '700', color: '#94a3b8', marginBottom: '8px' }}>
-                    Detailed Test Case Results:
-                  </div>
-                  <div className="modal-test-list">
-                    {testResults.testResults.map((tc, idx) => (
-                      <div key={idx} className={`modal-test-item ${tc.passed ? 'pass' : 'fail'}`}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          {tc.passed ? <CheckCircle2 size={16} color="#10b981" /> : <XCircle size={16} color="#ef4444" />}
-                          <span style={{ fontSize: '13px', fontWeight: '600' }}>
-                            Test Case #{idx + 1} {tc.isHidden ? '(Hidden Exam Test)' : '(Sample)'}
-                          </span>
-                        </div>
-                        <span style={{ fontSize: '12px', fontWeight: '700', color: tc.passed ? '#10b981' : '#ef4444' }}>
-                          {tc.passed ? 'PASSED' : 'FAILED'} ({tc.executionTimeMs}ms)
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {testResults.isCompileError && (
-                <div className="compile-error-box" style={{ marginTop: '16px', maxHeight: '200px', overflowY: 'auto' }}>
-                  {testResults.compileError}
+              {submissionModal.compileError && (
+                <div className="compile-error-box" style={{ marginTop: '14px' }}>
+                  {submissionModal.compileError}
                 </div>
               )}
             </div>
 
-            <div className="modal-footer">
-              <button className="action-btn" onClick={() => setShowModal(false)}>
-                Close (Keep Code in Editor)
+            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+              <button 
+                className="action-btn" 
+                onClick={() => setSubmissionModal(null)}
+                style={{ padding: '8px 18px', fontSize: '13px' }}
+              >
+                <span>Stay on Problem</span>
               </button>
 
               <button 
-                className="action-btn"
-                style={{ background: 'rgba(59, 130, 246, 0.2)', borderColor: '#3b82f6', color: '#60a5fa' }}
+                className="action-btn run" 
+                disabled={currentQIndex === questions.length - 1}
                 onClick={() => {
-                  setShowModal(false);
-                  setActiveTab('submissions');
+                  setSubmissionModal(null);
+                  setCurrentQIndex(prev => Math.min(questions.length - 1, prev + 1));
+                }}
+                style={{ 
+                  padding: '8px 20px', 
+                  fontSize: '13px', 
+                  background: submissionModal.success ? '#10b981' : '#3b82f6',
+                  borderColor: submissionModal.success ? '#059669' : '#2563eb'
                 }}
               >
-                <History size={14} /> View Submissions History
+                <span>Next Problem</span>
+                <ChevronRight size={16} />
               </button>
-
-              {testResults.success && currentQIndex < questions.length - 1 && (
-                <button className="action-btn submit" onClick={() => handleSelectQuestion(currentQIndex + 1)}>
-                  Next Question <ChevronRight size={16} />
-                </button>
-              )}
             </div>
           </div>
         </div>
