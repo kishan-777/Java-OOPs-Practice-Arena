@@ -446,5 +446,257 @@
     ],
     "answerIndex": 0,
     "explanation": "substring(4, 8) extracts characters from index 4 ('P') up to index 7 ('t'), yielding 'Plat'."
+  },
+  {
+    "id": "mcq_33",
+    "topic": "Strings & StringBuilder",
+    "question": "What is the primary architectural difference between StringBuffer and StringBuilder in Java?",
+    "code": "",
+    "options": [
+      "StringBuffer is thread-safe (synchronized); StringBuilder is not synchronized and faster",
+      "StringBuilder is immutable; StringBuffer is mutable",
+      "StringBuffer cannot be converted to String",
+      "StringBuilder uses byte arrays; StringBuffer uses char arrays"
+    ],
+    "answerIndex": 0,
+    "explanation": "StringBuffer methods are synchronized for thread-safety in multi-threaded environments, whereas StringBuilder is unsynchronized and offers higher performance in single-threaded code."
+  },
+  {
+    "id": "mcq_34",
+    "topic": "File & Stream I/O",
+    "question": "Why is BufferedReader preferred over Scanner for reading large text files in Java?",
+    "code": "",
+    "options": [
+      "BufferedReader uses an internal 8KB character buffer, making file reading much faster than Scanner's regex parsing",
+      "Scanner cannot read multi-line text files",
+      "BufferedReader automatically closes file handles",
+      "Scanner does not support UTF-8 encoding"
+    ],
+    "answerIndex": 0,
+    "explanation": "BufferedReader reads large chunks into an 8KB memory buffer without parsing regex, making it significantly faster than Scanner for large file I/O."
+  },
+  {
+    "id": "mcq_35",
+    "topic": "Exceptions & Error Handling",
+    "question": "Which runtime exception is thrown when attempting to access an invalid index of a String using str.charAt(10)?",
+    "code": "String s = \"Java\";\nchar c = s.charAt(10);",
+    "options": [
+      "ArrayIndexOutOfBoundsException",
+      "StringIndexOutOfBoundsException",
+      "IndexOutOfBoundsException",
+      "NullPointerException"
+    ],
+    "answerIndex": 1,
+    "explanation": "str.charAt(idx) throws StringIndexOutOfBoundsException (a subclass of IndexOutOfBoundsException) when idx is outside [0, str.length() - 1]."
+  },
+  {
+    "id": "mcq_36",
+    "topic": "Collections (ArrayList)",
+    "question": "What happens to the internal array capacity of an ArrayList when elements exceed its current capacity?",
+    "code": "",
+    "options": [
+      "It grows dynamically by 50% (newCapacity = oldCapacity + (oldCapacity >> 1))",
+      "It doubles its size (2x)",
+      "It throws an OutOfMemoryError immediately",
+      "It remains fixed and rejects new elements"
+    ],
+    "answerIndex": 0,
+    "explanation": "In Java's ArrayList implementation, when the capacity threshold is reached, the array automatically expands by 50% (1.5x)."
+  },
+  {
+    "id": "mcq_37",
+    "topic": "Collections (HashSet)",
+    "question": "How does a HashSet determine whether two custom objects are duplicates?",
+    "code": "",
+    "options": [
+      "By comparing memory references using '=='",
+      "By invoking hashCode() first to find the bucket, then equals() to confirm equality",
+      "By sorting objects using Comparable interface",
+      "HashSet permits duplicates if fields differ"
+    ],
+    "answerIndex": 1,
+    "explanation": "HashSet uses hashCode() to locate the hash bucket and equals() to check for exact value equality between objects."
+  },
+  {
+    "id": "mcq_38",
+    "topic": "Collections (TreeSet)",
+    "question": "What happens if you attempt to add 'null' to a TreeSet that uses natural ordering in Java 8+?",
+    "code": "TreeSet<String> set = new TreeSet<>();\nset.add(null);",
+    "options": [
+      "It adds null as the first element",
+      "It throws NullPointerException when trying to invoke compareTo() on null",
+      "It ignores the null value silently",
+      "Compilation Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "TreeSet relies on compareTo() or Comparator to order elements. Calling compareTo() on null throws NullPointerException."
+  },
+  {
+    "id": "mcq_39",
+    "topic": "File & Stream I/O",
+    "question": "Which class is used to wrap a FileOutputStream to write formatted text representations of objects (like System.out)?",
+    "code": "",
+    "options": [
+      "PrintWriter",
+      "DataInputStream",
+      "BufferedInputStream",
+      "SequenceInputStream"
+    ],
+    "answerIndex": 0,
+    "explanation": "PrintWriter wraps underlying byte or character streams to format and print text representations like print() and println()."
+  },
+  {
+    "id": "mcq_40",
+    "topic": "Exceptions & Error Handling",
+    "question": "Can a single try block be followed by multiple catch blocks in Java?",
+    "code": "try {\n    // code\n} catch (ArrayIndexOutOfBoundsException e) {\n} catch (Exception e) { }",
+    "options": [
+      "Yes, provided more specific subclass exceptions are caught BEFORE superclass exceptions",
+      "No, only one catch block per try block is allowed",
+      "Yes, but the order of catch blocks does not matter",
+      "Only if finally block is omitted"
+    ],
+    "answerIndex": 0,
+    "explanation": "Java allows multiple catch blocks, but more specific child exceptions (like ArrayIndexOutOfBoundsException) MUST come before general parent exceptions (like Exception) to avoid unreachable code errors."
+  },
+  {
+    "id": "mcq_41",
+    "topic": "Strings & StringBuilder",
+    "question": "What is the initial default capacity of a StringBuffer created with StringBuffer sb = new StringBuffer()?",
+    "code": "StringBuffer sb = new StringBuffer();",
+    "options": [
+      "0",
+      "16 characters",
+      "10 characters",
+      "32 characters"
+    ],
+    "answerIndex": 1,
+    "explanation": "The default no-argument constructor of StringBuffer allocates an internal buffer of 16 characters."
+  },
+  {
+    "id": "mcq_42",
+    "topic": "Collections (TreeSet)",
+    "question": "Which TreeSet method retrieves and removes the first (lowest) element from the set?",
+    "code": "TreeSet<Integer> set = new TreeSet<>(Arrays.asList(10, 20, 30));",
+    "options": [
+      "pollFirst()",
+      "removeFirst()",
+      "pop()",
+      "first()"
+    ],
+    "answerIndex": 0,
+    "explanation": "pollFirst() retrieves and removes the lowest element in the TreeSet, or returns null if the set is empty."
+  },
+  {
+    "id": "mcq_43",
+    "topic": "File & Stream I/O",
+    "question": "Which FileReader method reads characters into a buffer array and returns the number of characters read, or -1 at EOF?",
+    "code": "char[] buf = new char[100];\nint bytesRead = reader.read(buf);",
+    "options": [
+      "read(char[] cbuf)",
+      "readLine()",
+      "getChars()",
+      "parseChars()"
+    ],
+    "answerIndex": 0,
+    "explanation": "reader.read(char[] cbuf) reads characters into a buffer array and returns the count of read characters, or -1 when end-of-file is reached."
+  },
+  {
+    "id": "mcq_44",
+    "topic": "Exceptions & Error Handling",
+    "question": "What is the output of accessing an uninitialized array reference element?",
+    "code": "int[] arr = null;\nSystem.out.println(arr[0]);",
+    "options": [
+      "0",
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "Compilation error"
+    ],
+    "answerIndex": 1,
+    "explanation": "Attempting to dereference or access index 0 of a null array reference throws NullPointerException before any index bounds check occurs."
+  },
+  {
+    "id": "mcq_45",
+    "topic": "Collections (ArrayList)",
+    "question": "Which method convert an ArrayList into a standard fixed-size Object[] array in Java?",
+    "code": "List<String> list = new ArrayList<>();\nObject[] arr = list.toArray();",
+    "options": [
+      "toArray()",
+      "getArray()",
+      "convertArray()",
+      "asArray()"
+    ],
+    "answerIndex": 0,
+    "explanation": "list.toArray() returns an Object[] array containing all elements of the ArrayList in proper sequence."
+  },
+  {
+    "id": "mcq_46",
+    "topic": "File & Stream I/O",
+    "question": "What method of java.io.File checks if a specified file path actually exists on the disk?",
+    "code": "File file = new File(\"data.txt\");",
+    "options": [
+      "file.exists()",
+      "file.isFound()",
+      "file.checkFile()",
+      "file.canOpen()"
+    ],
+    "answerIndex": 0,
+    "explanation": "File.exists() returns a boolean indicating whether the file or directory denoted by the abstract pathname exists on disk."
+  },
+  {
+    "id": "mcq_47",
+    "topic": "Strings & StringBuilder",
+    "question": "What does the method sb.trimToSize() do in StringBuffer / StringBuilder?",
+    "code": "StringBuilder sb = new StringBuilder(100);\nsb.append(\"Java\");\nsb.trimToSize();",
+    "options": [
+      "Trims leading and trailing whitespaces",
+      "Reduces the internal character array capacity to match the current character length",
+      "Truncates the text to 16 characters",
+      "Clears the contents of the buffer"
+    ],
+    "answerIndex": 1,
+    "explanation": "trimToSize() reduces the internal buffer capacity down to the actual character count (e.g. from 100 capacity down to 4 for 'Java')."
+  },
+  {
+    "id": "mcq_48",
+    "topic": "Exceptions & Error Handling",
+    "question": "What is a 'try-with-resources' statement introduced in Java 7?",
+    "code": "try (FileReader fr = new FileReader(\"test.txt\")) {\n    // read\n}",
+    "options": [
+      "A try statement that automatically closes AutoCloseable resources at the end of the block",
+      "A try statement that catches memory errors",
+      "A try statement that ignores all checked exceptions",
+      "A loop mechanism for reading stream files"
+    ],
+    "answerIndex": 0,
+    "explanation": "try-with-resources automatically closes any resource implementing AutoCloseable or Closeable at the end of the block, preventing resource leaks."
+  },
+  {
+    "id": "mcq_49",
+    "topic": "Collections (HashSet)",
+    "question": "What is the time complexity of add(), remove(), and contains() operations in a HashSet under ideal hash conditions?",
+    "code": "",
+    "options": [
+      "O(1) Constant Time",
+      "O(N) Linear Time",
+      "O(log N) Logarithmic Time",
+      "O(N^2) Quadratic Time"
+    ],
+    "answerIndex": 0,
+    "explanation": "HashSet provides O(1) constant time performance for basic operations (add, remove, contains) assuming proper hash code distribution."
+  },
+  {
+    "id": "mcq_50",
+    "topic": "Collections (TreeSet)",
+    "question": "Which sub-interface of Set does TreeSet implement to provide navigation methods like lower(), floor(), ceiling(), and higher()?",
+    "code": "",
+    "options": [
+      "NavigableSet",
+      "SortedList",
+      "OrderedSet",
+      "CollectionSet"
+    ],
+    "answerIndex": 0,
+    "explanation": "TreeSet implements NavigableSet (which extends SortedSet) to provide powerful element search and navigation methods."
   }
 ]

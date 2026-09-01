@@ -693,5 +693,549 @@
         "output": "2"
       }
     ]
+  },
+  {
+    "id": "90",
+    "title": "StringBuffer & StringBuilder Modifier",
+    "category": "Strings & Buffers",
+    "difficulty": "Easy",
+    "description": "Given a String input, construct a StringBuffer to reverse the string and a StringBuilder to append ' [MODIFIED]'. Print both outputs.",
+    "inputFormat": "Single line string input.",
+    "outputFormat": "Line 1: Reversed StringBuffer. Line 2: Appended StringBuilder.",
+    "sampleInput": "JavaCore",
+    "sampleOutput": "eroCavaJ\nJavaCore [MODIFIED]",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class StringModifier {\n    public static void modifyAndPrint(String str) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String str = sc.next();\n            StringModifier.modifyAndPrint(str);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "JavaCore",
+        "output": "eroCavaJ\r\nJavaCore [MODIFIED]\r\n"
+      },
+      {
+        "input": "Antigravity",
+        "output": "ytivargitnA\r\nAntigravity [MODIFIED]\r\n"
+      }
+    ]
+  },
+  {
+    "id": "91",
+    "title": "BufferedReader & Line Processing",
+    "category": "File & Stream I/O",
+    "difficulty": "Medium",
+    "description": "Read multi-line text input using BufferedReader or Scanner, convert each line to uppercase, and count the total number of non-empty lines processed.",
+    "inputFormat": "First line N (number of lines). Followed by N lines of text.",
+    "outputFormat": "Uppercase lines followed by total line count line.",
+    "sampleInput": "2\nhello world\njava programming",
+    "sampleOutput": "HELLO WORLD\nJAVA PROGRAMMING\nTotal Lines: 2",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class FastReader {\n    public static void processLines(Scanner sc) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        FastReader.processLines(sc);\n    }\n",
+    "testCases": [
+      {
+        "input": "2\nhello world\njava programming",
+        "output": "HELLO WORLD\r\nJAVA PROGRAMMING\r\nTotal Lines: 2\r\n"
+      }
+    ]
+  },
+  {
+    "id": "92",
+    "title": "Safe Array & String Out Of Bounds Handler",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Given an array of integers and a String, attempt to access array index `idx` and String index `charIdx`. Handle ArrayIndexOutOfBoundsException and StringIndexOutOfBoundsException safely.",
+    "inputFormat": "Space-separated integers: N (array size), N array elements, target idx, target charIdx, and input String.",
+    "outputFormat": "Value at array index or exception error message.",
+    "sampleInput": "3 10 20 30 5 0 Hello",
+    "sampleOutput": "Array Error: Index 5 out of bounds for length 3",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class BoundsHandler {\n    public static void safeAccess(int[] arr, int arrIdx, String str, int strIdx) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            int arrIdx = sc.nextInt();\n            int strIdx = sc.nextInt();\n            String str = sc.next();\n            BoundsHandler.safeAccess(arr, arrIdx, str, strIdx);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "3 10 20 30 5 0 Hello",
+        "output": "Array Error: Index out of bounds\r\n"
+      },
+      {
+        "input": "3 10 20 30 1 0 Hello",
+        "output": "Array Element: 20, Char: H\r\n"
+      }
+    ]
+  },
+  {
+    "id": "93",
+    "title": "File Reader & Line Inspector",
+    "category": "File Handling",
+    "difficulty": "Medium",
+    "description": "Simulate reading a text file stream. Count the total words and total characters in the input stream.",
+    "inputFormat": "Single line string text representing file content.",
+    "outputFormat": "Words: <count>, Characters: <count>",
+    "sampleInput": "Java File Handling and Stream Reader",
+    "sampleOutput": "Words: 6, Characters: 36",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class FileInspector {\n    public static void inspectContent(String text) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String line = sc.nextLine();\n            FileInspector.inspectContent(line);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "Java File Handling and Stream Reader",
+        "output": "Words: 6, Characters: 36\r\n"
+      }
+    ]
+  },
+  {
+    "id": "94",
+    "title": "ArrayList Element Filter & Search",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Easy",
+    "description": "Read N integers into an ArrayList. Remove all even numbers from the ArrayList, and print the remaining list and its final size.",
+    "inputFormat": "First line N. Second line N space-separated integers.",
+    "outputFormat": "Remaining elements space-separated, followed by final size on next line.",
+    "sampleInput": "5\n10 15 20 25 30",
+    "sampleOutput": "15 25\nSize: 2",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class ListProcessor {\n    public static void processArrayList(List<Integer> list) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            List<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            ListProcessor.processArrayList(list);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "5\n10 15 20 25 30",
+        "output": "15 25\r\nSize: 2\r\n"
+      }
+    ]
+  },
+  {
+    "id": "95",
+    "title": "HashSet Unique Element Extractor",
+    "category": "Collections (HashSet)",
+    "difficulty": "Easy",
+    "description": "Read N elements containing duplicate values into a HashSet. Print the count of unique elements and check if a target value exists in the set.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers. Line 3: Target value to search.",
+    "outputFormat": "Line 1: Unique Count: <count>. Line 2: Found: <true/false>",
+    "sampleInput": "6\n5 10 5 20 10 30\n20",
+    "sampleOutput": "Unique Count: 4\nFound: true",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class SetExtractor {\n    public static void processHashSet(int[] arr, int target) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            int target = sc.nextInt();\n            SetExtractor.processHashSet(arr, target);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "6\n5 10 5 20 10 30\n20",
+        "output": "Unique Count: 4\r\nFound: true\r\n"
+      }
+    ]
+  },
+  {
+    "id": "96",
+    "title": "TreeSet Natural Sorting & Duplicate Removal",
+    "category": "Collections (TreeSet)",
+    "difficulty": "Easy",
+    "description": "Read N integers with potential duplicates. Insert all elements into a TreeSet to automatically sort them in natural ascending order and remove duplicates.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers.",
+    "outputFormat": "Sorted unique elements space-separated.",
+    "sampleInput": "6\n40 10 20 10 30 40",
+    "sampleOutput": "10 20 30 40",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class TreeSetSorter {\n    public static void sortAndRemoveDuplicates(int[] arr) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            TreeSetSorter.sortAndRemoveDuplicates(arr);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "6\n40 10 20 10 30 40",
+        "output": "10 20 30 40\r\n"
+      }
+    ]
+  },
+  {
+    "id": "97",
+    "title": "TreeSet Range & Boundary Operations",
+    "category": "Collections (TreeSet)",
+    "difficulty": "Medium",
+    "description": "Store N unique integers in a TreeSet. Use TreeSet methods to print the smallest (first) element, largest (last) element, and elements strictly less than a threshold `K`.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers. Line 3: Threshold K.",
+    "outputFormat": "First: <val>, Last: <val>, HeadSet: <elements>",
+    "sampleInput": "5\n15 5 25 10 20\n18",
+    "sampleOutput": "First: 5, Last: 25, HeadSet: 5 10 15",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class TreeSetInspector {\n    public static void inspectTreeSet(int[] arr, int K) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            int K = sc.nextInt();\n            TreeSetInspector.inspectTreeSet(arr, K);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "5\n15 5 25 10 20\n18",
+        "output": "First: 5, Last: 25, HeadSet: 5 10 15\r\n"
+      }
+    ]
+  },
+  {
+    "id": "98",
+    "title": "Custom Try-Catch Out Of Bounds Recovery",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Given an array and index `idx`, write a try-catch block to access index `idx`. If an ArrayIndexOutOfBoundsException occurs, print 'Index out of bounds! Recovering with default value 0.' and return 0.",
+    "inputFormat": "Line 1: N. Line 2: N array elements. Line 3: Index idx.",
+    "outputFormat": "Retrieved value or recovery message.",
+    "sampleInput": "3\n100 200 300\n5",
+    "sampleOutput": "Index out of bounds! Recovering with default value 0.",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class SafeAccess {\n    public static int getElement(int[] arr, int idx) {\n        // TODO: Write your code here\n        return 0;\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            int idx = sc.nextInt();\n            int res = SafeAccess.getElement(arr, idx);\n            if (res != 0) System.out.println(\"Element: \" + res);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "3\n100 200 300\n5",
+        "output": "Index out of bounds! Recovering with default value 0.\r\n"
+      },
+      {
+        "input": "3\n100 200 300\n1",
+        "output": "Element: 200\r\n"
+      }
+    ]
+  },
+  {
+    "id": "99",
+    "title": "StringBuffer Capacity & Palindrome Inspector",
+    "category": "Strings & Buffers",
+    "difficulty": "Easy",
+    "description": "Create a StringBuffer from input String. Inspect its capacity, reverse it, and check if the original string is a palindrome.",
+    "inputFormat": "Single line string.",
+    "outputFormat": "Capacity: <cap>, IsPalindrome: <true/false>",
+    "sampleInput": "madam",
+    "sampleOutput": "Capacity: 21, IsPalindrome: true",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class BufferInspector {\n    public static void inspectBuffer(String str) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String str = sc.next();\n            BufferInspector.inspectBuffer(str);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "madam",
+        "output": "Capacity: 21, IsPalindrome: true\r\n"
+      },
+      {
+        "input": "java",
+        "output": "Capacity: 20, IsPalindrome: false\r\n"
+      }
+    ]
+  },
+  {
+    "id": "100",
+    "title": "ArrayList Student Filtering System",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Medium",
+    "description": "Define Student class with name and marks. Read N students into an ArrayList, filter students scoring >= 75 marks, and print their names.",
+    "inputFormat": "Line 1: N. Followed by N pairs of (name, marks).",
+    "outputFormat": "Names of students scoring >= 75.",
+    "sampleInput": "3\nAlice 85\nBob 60\nCharlie 90",
+    "sampleOutput": "Alice\nCharlie",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class StudentRecord {\n    String name;\n    int marks;\n    public StudentRecord(String name, int marks) {\n        // TODO: Write your code here\n    }\n}\n\nstatic class StudentFilter {\n    public static void filterTopStudents(List<StudentRecord> students) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            List<StudentRecord> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) {\n                String name = sc.next();\n                int marks = sc.nextInt();\n                list.add(new StudentRecord(name, marks));\n            }\n            StudentFilter.filterTopStudents(list);\n        }\n    }\n",
+    "testCases": [
+      {
+        "input": "3\nAlice 85\nBob 60\nCharlie 90",
+        "output": "Alice\r\nCharlie\r\n"
+      }
+    ]
+  },
+  {
+    "id": "101",
+    "title": "Store and Display ArrayList Elements",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Easy",
+    "description": "Read N integers, store them in an ArrayList, and display all the elements separated by space.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers.",
+    "outputFormat": "Elements separated by space.",
+    "sampleInput": "5\n10 20 30 40 50",
+    "sampleOutput": "10 20 30 40 50",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class ListDisplayer {\n    public static void displayElements(List<Integer> list) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        List<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        ListDisplayer.displayElements(list);\n    }\n}",
+    "testCases": [
+      {
+        "input": "5\n10 20 30 40 50",
+        "output": "10 20 30 40 50\r\n"
+      },
+      {
+        "input": "3\n1 2 3",
+        "output": "1 2 3\r\n"
+      }
+    ]
+  },
+  {
+    "id": "102",
+    "title": "Find Sum of ArrayList Elements",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Easy",
+    "description": "Read N integers, store them in an ArrayList, and compute the total sum of all elements.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers.",
+    "outputFormat": "Sum: <total_sum>",
+    "sampleInput": "4\n5 10 15 20",
+    "sampleOutput": "Sum: 50",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class ListSum {\n    public static int calculateSum(List<Integer> list) {\n        // TODO: Write your code here\n        return 0;\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        List<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        int sum = ListSum.calculateSum(list);\n        System.out.println(\"Sum: \" + sum);\n    }\n}",
+    "testCases": [
+      {
+        "input": "4\n5 10 15 20",
+        "output": "Sum: 50\r\n"
+      },
+      {
+        "input": "3\n100 200 300",
+        "output": "Sum: 600\r\n"
+      }
+    ]
+  },
+  {
+    "id": "103",
+    "title": "Find Maximum and Minimum in ArrayList",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Easy",
+    "description": "Read N integers into an ArrayList and find both the maximum and minimum elements using Collections methods or iteration.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers.",
+    "outputFormat": "Max: <max_val>, Min: <min_val>",
+    "sampleInput": "5\n12 45 7 89 23",
+    "sampleOutput": "Max: 89, Min: 7",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class ListMinMax {\n    public static void findMinMax(List<Integer> list) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        List<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        ListMinMax.findMinMax(list);\n    }\n}",
+    "testCases": [
+      {
+        "input": "5\n12 45 7 89 23",
+        "output": "Max: 89, Min: 7\r\n"
+      },
+      {
+        "input": "3\n50 50 50",
+        "output": "Max: 50, Min: 50\r\n"
+      }
+    ]
+  },
+  {
+    "id": "104",
+    "title": "Search an Element in ArrayList",
+    "category": "Collections (ArrayList)",
+    "difficulty": "Easy",
+    "description": "Read N integers into an ArrayList and search for a target element K. Print 'Found at index <idx>' if present, else 'Not Found'.",
+    "inputFormat": "Line 1: N. Line 2: N integers. Line 3: Target K.",
+    "outputFormat": "Found at index <idx> or Not Found",
+    "sampleInput": "5\n10 20 30 40 50\n30",
+    "sampleOutput": "Found at index 2",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class ListSearcher {\n    public static void searchElement(List<Integer> list, int target) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        List<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        int target = sc.nextInt();\n        ListSearcher.searchElement(list, target);\n    }\n}",
+    "testCases": [
+      {
+        "input": "5\n10 20 30 40 50\n30",
+        "output": "Found at index 2\r\n"
+      },
+      {
+        "input": "3\n1 2 3\n99",
+        "output": "Not Found\r\n"
+      }
+    ]
+  },
+  {
+    "id": "105",
+    "title": "Remove Duplicate Elements using HashSet",
+    "category": "Collections (HashSet)",
+    "difficulty": "Easy",
+    "description": "Read N integers with potential duplicates, store them in a HashSet to eliminate duplicates, and print the size and unique elements.",
+    "inputFormat": "Line 1: N. Line 2: N space-separated integers.",
+    "outputFormat": "Unique Count: <size>, Elements: <space_separated>",
+    "sampleInput": "6\n1 2 2 3 4 4",
+    "sampleOutput": "Unique Count: 4",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class SetDeduplicator {\n    public static void removeDuplicates(int[] arr) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        SetDeduplicator.removeDuplicates(arr);\n    }\n}",
+    "testCases": [
+      {
+        "input": "6\n1 2 2 3 4 4",
+        "output": "Unique Count: 4\r\n"
+      }
+    ]
+  },
+  {
+    "id": "106",
+    "title": "Find Common Elements Between Two Lists",
+    "category": "Collections (HashSet)",
+    "difficulty": "Medium",
+    "description": "Given two integer lists, find and print all common elements present in both lists using Set operations.",
+    "inputFormat": "Line 1: N1. Line 2: N1 integers. Line 3: N2. Line 4: N2 integers.",
+    "outputFormat": "Common elements space-separated.",
+    "sampleInput": "4\n1 2 3 4\n4\n3 4 5 6",
+    "sampleOutput": "3 4",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class CommonFinder {\n    public static void findCommon(int[] a, int[] b) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n1 = sc.nextInt();\n        int[] a = new int[n1];\n        for (int i = 0; i < n1; i++) a[i] = sc.nextInt();\n        int n2 = sc.nextInt();\n        int[] b = new int[n2];\n        for (int i = 0; i < n2; i++) b[i] = sc.nextInt();\n        CommonFinder.findCommon(a, b);\n    }\n}",
+    "testCases": [
+      {
+        "input": "4\n1 2 3 4\n4\n3 4 5 6",
+        "output": "3 4\r\n"
+      }
+    ]
+  },
+  {
+    "id": "107",
+    "title": "Handle Division by Zero Safely",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Read two integers A and B. Calculate A / B inside a try block. If B is zero, catch ArithmeticException and print 'Cannot divide by zero!'.",
+    "inputFormat": "Two integers A and B.",
+    "outputFormat": "Result of division or 'Cannot divide by zero!'",
+    "sampleInput": "10 0",
+    "sampleOutput": "Cannot divide by zero!",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class SafeDivider {\n    public static void divide(int a, int b) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        SafeDivider.divide(a, b);\n    }\n}",
+    "testCases": [
+      {
+        "input": "10 0",
+        "output": "Cannot divide by zero!\r\n"
+      },
+      {
+        "input": "20 4",
+        "output": "Result: 5\r\n"
+      }
+    ]
+  },
+  {
+    "id": "108",
+    "title": "Handle NumberFormatException on String Parse",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Read a String input and attempt to parse it to an integer using Integer.parseInt(). Catch NumberFormatException if input is invalid.",
+    "inputFormat": "Single string input.",
+    "outputFormat": "Parsed Value: <val> or Invalid integer input format!",
+    "sampleInput": "abc",
+    "sampleOutput": "Invalid integer input format!",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class StringParser {\n    public static void parseString(String str) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNext()) {\n        String str = sc.next();\n        StringParser.parseString(str);\n    }\n}",
+    "testCases": [
+      {
+        "input": "abc",
+        "output": "Invalid integer input format!\r\n"
+      },
+      {
+        "input": "123",
+        "output": "Parsed Value: 123\r\n"
+      }
+    ]
+  },
+  {
+    "id": "109",
+    "title": "Handle NullPointerException Dereference",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Write a program that handles NullPointerException when attempting to call .length() on a null String object.",
+    "inputFormat": "String input or 'null' flag.",
+    "outputFormat": "String Length: <len> or Null pointer exception caught!",
+    "sampleInput": "null",
+    "sampleOutput": "Null pointer exception caught!",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class NullHandler {\n    public static void checkLength(String str) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNext()) {\n        String input = sc.next();\n        String str = input.equals(\"null\") ? null : input;\n        NullHandler.checkLength(str);\n    }\n}",
+    "testCases": [
+      {
+        "input": "null",
+        "output": "Null pointer exception caught!\r\n"
+      },
+      {
+        "input": "Java",
+        "output": "String Length: 4\r\n"
+      }
+    ]
+  },
+  {
+    "id": "110",
+    "title": "Multiple Exception Handlers Block",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Medium",
+    "description": "Write a try block that performs division and array lookup. Handle ArithmeticException and ArrayIndexOutOfBoundsException separately.",
+    "inputFormat": "Line 1: Array size N. Line 2: Array elements. Line 3: Index idx. Line 4: Divisor B.",
+    "outputFormat": "Result or specific error message.",
+    "sampleInput": "3\n10 20 30\n5\n2",
+    "sampleOutput": "Error: Array index out of bounds",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class MultiExceptionProcessor {\n    public static void process(int[] arr, int idx, int divisor) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int idx = sc.nextInt();\n        int divisor = sc.nextInt();\n        MultiExceptionProcessor.process(arr, idx, divisor);\n    }\n}",
+    "testCases": [
+      {
+        "input": "3\n10 20 30\n5\n2",
+        "output": "Error: Array index out of bounds\r\n"
+      },
+      {
+        "input": "3\n10 20 30\n1\n0",
+        "output": "Error: Division by zero\r\n"
+      },
+      {
+        "input": "3\n10 20 30\n1\n2",
+        "output": "Result: 10\r\n"
+      }
+    ]
+  },
+  {
+    "id": "111",
+    "title": "Finally Block Guaranteed Execution",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Demonstrate that the finally block executes regardless of whether an exception is thrown or caught.",
+    "inputFormat": "Two integers A and B.",
+    "outputFormat": "Operation output followed by 'Finally block executed.'",
+    "sampleInput": "10 0",
+    "sampleOutput": "Exception caught: Division by zero\nFinally block executed.",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class FinallyDemo {\n    public static void executeOperation(int a, int b) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        FinallyDemo.executeOperation(a, b);\n    }\n}",
+    "testCases": [
+      {
+        "input": "10 0",
+        "output": "Exception caught: Division by zero\r\nFinally block executed.\r\n"
+      },
+      {
+        "input": "10 2",
+        "output": "Result: 5\r\nFinally block executed.\r\n"
+      }
+    ]
+  },
+  {
+    "id": "112",
+    "title": "Validate Age Using throw IllegalArgumentException",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Easy",
+    "description": "Read age. If age < 18, throw IllegalArgumentException with message 'Access denied - You must be at least 18 years old.'.",
+    "inputFormat": "Single integer age.",
+    "outputFormat": "Access granted! or exception message.",
+    "sampleInput": "15",
+    "sampleOutput": "Access denied - You must be at least 18 years old.",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "static class AgeValidator {\n    public static void validateAge(int age) {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int age = sc.nextInt();\n        try {\n            AgeValidator.validateAge(age);\n            System.out.println(\"Access granted!\");\n        } catch (IllegalArgumentException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}",
+    "testCases": [
+      {
+        "input": "15",
+        "output": "Access denied - You must be at least 18 years old.\r\n"
+      },
+      {
+        "input": "20",
+        "output": "Access granted!\r\n"
+      }
+    ]
+  },
+  {
+    "id": "113",
+    "title": "Custom TemperatureException Handling",
+    "category": "Exceptions & Error Handling",
+    "difficulty": "Medium",
+    "description": "Define a custom exception class TemperatureException. If temperature < -50 or > 50, throw TemperatureException with 'Extreme Temperature Alert!'.",
+    "inputFormat": "Single integer temp.",
+    "outputFormat": "Normal Temperature or Extreme Temperature Alert!",
+    "sampleInput": "60",
+    "sampleOutput": "Extreme Temperature Alert!",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n\nstatic class TemperatureException extends Exception {\n    public TemperatureException(String msg) {\n        super(msg);\n    }\n}\n",
+    "leetcodeStarter": "static class TempChecker {\n    public static void checkTemperature(int temp) throws TemperatureException {\n        // TODO: Write your code here\n    }\n}",
+    "footerCode": "public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    if (sc.hasNextInt()) {\n        int temp = sc.nextInt();\n        try {\n            TempChecker.checkTemperature(temp);\n            System.out.println(\"Normal Temperature\");\n        } catch (TemperatureException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}",
+    "testCases": [
+      {
+        "input": "60",
+        "output": "Extreme Temperature Alert!\r\n"
+      },
+      {
+        "input": "25",
+        "output": "Normal Temperature\r\n"
+      }
+    ]
   }
 ]
