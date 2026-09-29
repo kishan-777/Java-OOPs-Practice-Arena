@@ -60,6 +60,7 @@ export default function App() {
 
   const [selectedTopic, setSelectedTopic] = useState('ALL');
   const [mode, setMode] = useState('leetcode');
+  const [activeVersionId, setActiveVersionId] = useState(null);
   const [code, setCode] = useState('');
   const [isRunning, setIsRunning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -142,7 +143,22 @@ export default function App() {
     return new Set();
   });
 
+  const DATASET_VERSION = 'v7_dual_approach_system';
+
   useEffect(() => {
+    // Check if dataset was updated to avoid false pre-tick marks from old submissions
+    try {
+      if (localStorage.getItem('java_oops_dataset_version') !== DATASET_VERSION) {
+        localStorage.removeItem('java_oops_solved');
+        localStorage.removeItem('java_oops_submissions');
+        localStorage.removeItem('java_oops_drafts');
+        localStorage.setItem('java_oops_dataset_version', DATASET_VERSION);
+        setSolvedQuestions(new Set());
+        setSubmissionsMap({});
+        setDraftsMap({});
+      }
+    } catch(e) {}
+
     fetch('/src/data/questions.json')
       .then(res => res.json())
       .then(data => {
@@ -150,7 +166,7 @@ export default function App() {
         const validQIdx = Math.min(currentQIndex, Math.max(0, data.length - 1));
         setCurrentQIndex(validQIdx);
 
-        // Restore solved checkmarks for questions with passed submissions
+        // Restore solved checkmarks ONLY for questions with passed submissions in this dataset
         const savedSubs = localStorage.getItem('java_oops_submissions');
         const subsMap = savedSubs ? JSON.parse(savedSubs) : {};
         const passedIds = [];
@@ -194,7 +210,17 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem('java_oops_drafts', JSON.stringify(draftsMap));
-  }, [draftsMap]);
+    try {
+      fetch('http://localhost:3001/api/sync-user-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          drafts: draftsMap,
+          submissions: submissionsMap
+        })
+      }).catch(() => {});
+    } catch(e) {}
+  }, [draftsMap, submissionsMap]);
 
   useEffect(() => {
     localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(submittedMcqs));
@@ -217,13 +243,20 @@ export default function App() {
   }, [solvedQuestions]);
 
   const currentQuestion = questions[currentQIndex];
+  const hasVersions = !!(currentQuestion?.versions && currentQuestion.versions.length > 0);
+  const activeVersion = hasVersions
+    ? (currentQuestion.versions.find(v => v.id === activeVersionId) || currentQuestion.versions[0])
+    : null;
 
   useEffect(() => {
     if (currentQuestion) {
       const qId = currentQuestion.id;
-      const savedDraft = draftsMap[qId];
+      const draftKey = activeVersion ? `${qId}_${activeVersion.id}` : qId;
+      const savedDraft = draftsMap[draftKey];
       if (savedDraft !== undefined) {
         setCode(savedDraft);
+      } else if (activeVersion) {
+        setCode(activeVersion.starter || '');
       } else {
         setCode(mode === 'leetcode' ? currentQuestion.leetcodeStarter : (currentQuestion.standardStarter || ''));
       }
@@ -231,7 +264,7 @@ export default function App() {
       setIsNoteSaved(false);
       setTestResults(null);
     }
-  }, [currentQIndex, mode, currentQuestion]);
+  }, [currentQIndex, mode, currentQuestion, activeVersionId]);
 
   const topics = ['ALL', ...Array.from(new Set(questions.map(q => q.category)))];
   const filteredQuestions = selectedTopic === 'ALL' ? questions : questions.filter(q => q.category === selectedTopic);
@@ -350,9 +383,10 @@ export default function App() {
   const handleCodeChange = (newCode) => {
     setCode(newCode);
     if (currentQuestion) {
+      const draftKey = activeVersion ? `${currentQuestion.id}_${activeVersion.id}` : currentQuestion.id;
       setDraftsMap(prev => ({
         ...prev,
-        [currentQuestion.id]: newCode
+        [draftKey]: newCode
       }));
     }
   };
@@ -370,11 +404,14 @@ export default function App() {
 
   const handleResetCode = () => {
     if (currentQuestion) {
-      const starter = mode === 'leetcode' ? currentQuestion.leetcodeStarter : (currentQuestion.standardStarter || '');
+      const draftKey = activeVersion ? `${currentQuestion.id}_${activeVersion.id}` : currentQuestion.id;
+      const starter = activeVersion
+        ? (activeVersion.starter || '')
+        : (mode === 'leetcode' ? currentQuestion.leetcodeStarter : (currentQuestion.standardStarter || ''));
       setCode(starter);
       setDraftsMap(prev => {
         const nextMap = { ...prev };
-        delete nextMap[currentQuestion.id];
+        delete nextMap[draftKey];
         return nextMap;
       });
     }
@@ -392,12 +429,13 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           questionId: currentQuestion.id,
+          versionId: activeVersion?.id,
           code: code,
           userCode: code,
           mode: mode,
-          testCases: currentQuestion.testCases,
-          headerCode: currentQuestion.headerCode,
-          footerCode: currentQuestion.footerCode
+          testCases: activeVersion?.testCases || currentQuestion.testCases,
+          headerCode: activeVersion?.headerCode || currentQuestion.headerCode,
+          footerCode: activeVersion?.footerCode || currentQuestion.footerCode
         })
       });
 
@@ -424,12 +462,13 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           questionId: currentQuestion.id,
+          versionId: activeVersion?.id,
           code: code,
           userCode: code,
           mode: mode,
-          testCases: currentQuestion.testCases,
-          headerCode: currentQuestion.headerCode,
-          footerCode: currentQuestion.footerCode
+          testCases: activeVersion?.testCases || currentQuestion.testCases,
+          headerCode: activeVersion?.headerCode || currentQuestion.headerCode,
+          footerCode: activeVersion?.footerCode || currentQuestion.footerCode
         })
       });
 
@@ -715,7 +754,7 @@ export default function App() {
           </div>
 
           {/* Right Question Palette */}
-          <div style={{ width: '280px', borderLeft: '1px solid var(--border-color)', background: '#0f172a', padding: '20px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ width: '300px', borderLeft: '1px solid var(--border-color)', background: '#0f172a', padding: '20px 16px', display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
             <div style={{ marginBottom: '16px' }}>
               <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#fff', marginBottom: '8px' }}>Question Palette</h3>
               <select
@@ -728,7 +767,7 @@ export default function App() {
               </select>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', flex: 1, alignContent: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', flex: 1, alignContent: 'start', overflowY: 'auto', paddingRight: '6px' }}>
               {filteredMcqs.map((m, idx) => {
                 const sub = submittedMcqs[m.id];
                 const isReviewed = reviewedMcqs.has(m.id);
@@ -890,30 +929,56 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="section-box">
-                    <div className="section-title">
-                      <FileText size={14} /> Problem Statement
+                  {/* Box 1: Scenario & Context */}
+                  <div className="section-box scenario-card">
+                    <div className="section-title" style={{ color: '#38bdf8' }}>
+                      <Sparkles size={15} color="#38bdf8" /> Scenario & Problem Context
                     </div>
-                    <div className="problem-text">{currentQuestion.description}</div>
-                  </div>
-
-                  <div className="section-box">
-                    <div className="section-title">Input & Output Format</div>
-                    <div style={{ fontSize: '13px', color: '#cbd5e1' }}>
-                      <strong>Input:</strong> {currentQuestion.inputFormat}<br/>
-                      <strong>Output:</strong> {currentQuestion.outputFormat}
+                    <div className="problem-text">
+                      {activeVersion?.scenario || currentQuestion.scenario || currentQuestion.description}
                     </div>
                   </div>
 
+                  {/* Box 2: Task & Implementation Requirements */}
+                  {(activeVersion?.taskDetails || currentQuestion.taskDetails) && (
+                    <div className="section-box task-card">
+                      <div className="section-title" style={{ color: '#34d399', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                          <CheckSquare size={15} color="#34d399" /> Task & Implementation Requirements
+                        </span>
+                        {activeVersion && (
+                          <span style={{ fontSize: '11px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                            {activeVersion.shortLabel || activeVersion.name}
+                          </span>
+                        )}
+                      </div>
+                      <div className="problem-text" style={{ color: '#f1f5f9' }}>
+                        {activeVersion?.taskDetails || currentQuestion.taskDetails}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="section-box">
-                    <div className="section-title">Sample Test Case</div>
+                    <div className="section-title" style={{ color: '#818cf8' }}>
+                      <Tag size={14} color="#818cf8" /> Input & Output Format
+                    </div>
+                    <div style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.6 }}>
+                      <p style={{ marginBottom: '8px' }}><strong style={{ color: '#a5b4fc' }}>Input:</strong> {currentQuestion.inputFormat}</p>
+                      <p><strong style={{ color: '#a5b4fc' }}>Output:</strong> {currentQuestion.outputFormat}</p>
+                    </div>
+                  </div>
+
+                  <div className="section-box">
+                    <div className="section-title" style={{ color: '#f59e0b' }}>
+                      <CheckCircle2 size={14} color="#f59e0b" /> Sample Test Case
+                    </div>
                     <div className="sample-block">
                       <div className="sample-label">Sample Input</div>
-                      <div className="sample-val">{currentQuestion.sampleInput}</div>
+                      <div className="sample-val">{activeVersion?.sampleInput || currentQuestion.sampleInput}</div>
                     </div>
-                    <div className="sample-block" style={{ marginTop: '10px' }}>
+                    <div className="sample-block" style={{ marginTop: '12px' }}>
                       <div className="sample-label">Sample Output</div>
-                      <div className="sample-val">{currentQuestion.sampleOutput}</div>
+                      <div className="sample-val">{activeVersion?.sampleOutput || currentQuestion.sampleOutput}</div>
                     </div>
                   </div>
                 </div>
@@ -1002,18 +1067,33 @@ export default function App() {
           <div className="editor-panel">
             <div className="editor-controls">
               <div className="mode-toggle">
-                <button
-                  onClick={() => setMode('leetcode')}
-                  className={`mode-btn ${mode === 'leetcode' ? 'active' : ''}`}
-                >
-                  LeetCode / Testpad Signature
-                </button>
-                <button
-                  onClick={() => setMode('standard')}
-                  className={`mode-btn ${mode === 'standard' ? 'active' : ''}`}
-                >
-                  Standard Scanner Mode
-                </button>
+                {currentQuestion?.versions && currentQuestion.versions.length > 0 ? (
+                  currentQuestion.versions.map(v => (
+                    <button
+                      key={v.id}
+                      onClick={() => setActiveVersionId(v.id)}
+                      className={`mode-btn ${activeVersion?.id === v.id ? 'active' : ''}`}
+                      style={activeVersion?.id === v.id ? { background: '#2563eb', color: '#fff', borderColor: '#3b82f6', fontWeight: 600 } : {}}
+                    >
+                      {v.shortLabel || v.name}
+                    </button>
+                  ))
+                ) : (
+                  <>
+                    <button
+                      onClick={() => setMode('leetcode')}
+                      className={`mode-btn ${mode === 'leetcode' ? 'active' : ''}`}
+                    >
+                      LeetCode / Testpad Signature
+                    </button>
+                    <button
+                      onClick={() => setMode('standard')}
+                      className={`mode-btn ${mode === 'standard' ? 'active' : ''}`}
+                    >
+                      Standard Scanner Mode
+                    </button>
+                  </>
+                )}
               </div>
 
               <div className="btn-group">

@@ -7,6 +7,12 @@ dist/
 *.log
 *.txt
 *.py
+__pycache__/
+checkpoint_questions.json
+gemini_share_page.html
+pdf_solutions.json
+user_exact_submissions.json
+user_synced_code.json
 Fix_Windows_Apps.bat
 Remove_Bloatware.bat
 scanned_pages/

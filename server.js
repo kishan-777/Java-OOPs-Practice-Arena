@@ -33,6 +33,18 @@ if (!fs.existsSync(TEMP_DIR)) {
 }
 
 // API Routes
+app.post('/api/sync-user-code', (req, res) => {
+  try {
+    const { drafts, submissions } = req.body;
+    const syncData = { drafts, submissions, timestamp: new Date().toISOString() };
+    fs.writeFileSync(path.join(__dirname, 'user_synced_code.json'), JSON.stringify(syncData, null, 2), 'utf-8');
+    console.log("Successfully synced user browser code drafts & submissions!");
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 app.get('/api/questions', (req, res) => {
   res.json(questions);
 });
@@ -55,10 +67,20 @@ function normalizeOutput(str) {
 // Execute Java Test Suite
 app.post('/api/run', async (req, res) => {
   const questionId = req.body.questionId;
+  const versionId = req.body.versionId;
   const code = req.body.code || req.body.userCode;
   const mode = req.body.mode || 'leetcode';
   const testcases = req.body.testcases || req.body.testCases || [];
   const question = questions.find(q => String(q.id) === String(questionId));
+
+  let activeVersion = null;
+  if (question && question.versions && question.versions.length > 0) {
+    if (versionId) {
+      activeVersion = question.versions.find(v => v.id === versionId) || question.versions[0];
+    } else {
+      activeVersion = question.versions[0];
+    }
+  }
 
   if (!code || !code.trim()) {
     return res.status(400).json({ error: 'No code provided' });
@@ -78,12 +100,36 @@ app.post('/api/run', async (req, res) => {
       // Student wrote main method!
       fullCode = code.includes('class Main') ? code : `import java.util.*;\n\n${code}`;
     } else {
-      // Automatically ensure inner helper classes are static to prevent 'non-static variable this cannot be referenced from static context'
-      let processedCode = code.replace(/^(\s*)class\s+([A-Za-z_]\w*)/gm, (match, indent, className) => {
-        if (className === 'Main') return match;
-        return `${indent}static class ${className}`;
-      });
-      fullCode = `${question.headerCode || ''}\n${processedCode}\n${question.footerCode || ''}`;
+      const header = activeVersion ? (activeVersion.headerCode || '') : (question.headerCode || '');
+      const footer = activeVersion ? (activeVersion.footerCode || '') : (question.footerCode || '');
+      const isInnerClass = /class\s+Main\s*\{/.test(header);
+
+      let processedCode = code;
+      if (isInnerClass) {
+        processedCode = code.replace(/^(\s*)class\s+([A-Za-z_]\w*)/gm, (match, indent, className) => {
+          if (className === 'Main') return match;
+          return `${indent}static class ${className}`;
+        });
+      }
+
+      // If user code defines class Main without main method, and footer provides main method
+      if (/class\s+Main\b/.test(code) && !/public\s+static\s+void\s+main/.test(code) && footer) {
+        let footerBody = footer.trim();
+        if (/public\s+class\s+Main\s*\{/.test(footerBody)) {
+          footerBody = footerBody.replace(/public\s+class\s+Main\s*\{/, '').trim();
+        }
+        if (footerBody.endsWith('}')) {
+          footerBody = footerBody.substring(0, footerBody.lastIndexOf('}')).trim();
+        }
+        const lastBrace = processedCode.lastIndexOf('}');
+        if (lastBrace !== -1) {
+          fullCode = `${header}\n${processedCode.substring(0, lastBrace)}\n${footerBody}\n}\n`;
+        } else {
+          fullCode = `${header}\n${processedCode}\n${footer}`;
+        }
+      } else {
+        fullCode = `${header}\n${processedCode}\n${footer}`;
+      }
     }
   }
 
@@ -115,7 +161,7 @@ app.post('/api/run', async (req, res) => {
     }
 
     // Step 2: Run against test cases
-    const testsToRun = testcases && testcases.length > 0 ? testcases : (question ? (question.testCases || question.samples || []) : []);
+    const testsToRun = testcases && testcases.length > 0 ? testcases : (activeVersion ? (activeVersion.testCases || []) : (question ? (question.testCases || question.samples || []) : []));
     const results = [];
     let overallPassed = true;
 
