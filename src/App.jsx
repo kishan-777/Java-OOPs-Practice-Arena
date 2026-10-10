@@ -360,6 +360,23 @@ export default function App() {
     } catch (e) {}
   };
 
+  const handleResetCurrentMcq = () => {
+    if (!currentMcq) return;
+    const newSubmissions = { ...submittedMcqs };
+    delete newSubmissions[currentMcq.id];
+    setSubmittedMcqs(newSubmissions);
+
+    const newUnsub = { ...unsubmittedSelections };
+    delete newUnsub[currentMcq.id];
+    setUnsubmittedSelections(newUnsub);
+    setSelectedMcqOption(null);
+
+    try {
+      localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(newSubmissions));
+      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+    } catch (e) {}
+  };
+
   const toggleMarkForReview = () => {
     setReviewedMcqs(prev => {
       const nextSet = new Set(prev);
@@ -589,7 +606,20 @@ export default function App() {
                 )}
               </div>
 
-              <button
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                {currentMcqSubmission && (
+                  <button
+                    onClick={handleResetCurrentMcq}
+                    className="action-btn"
+                    style={{ background: 'rgba(245, 158, 11, 0.15)', borderColor: 'rgba(245, 158, 11, 0.4)', color: '#fbbf24', padding: '6px 12px', fontSize: '12px' }}
+                    title="Reset this question to re-attempt"
+                  >
+                    <RotateCcw size={14} />
+                    <span>Reset This Question</span>
+                  </button>
+                )}
+
+                <button
                   onClick={handleResetAllMcqs}
                   className="action-btn"
                   style={{ background: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.4)', color: '#f87171', padding: '6px 12px', fontSize: '12px' }}
@@ -598,12 +628,14 @@ export default function App() {
                   <RotateCcw size={14} />
                   <span>Reset All MCQs</span>
                 </button>
+
                 {currentMcqSubmission && (
-                <span className={`status-tag ${currentMcqSubmission.isCorrect ? 'success' : 'error'}`}>
-                  {currentMcqSubmission.isCorrect ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
-                  <span>{currentMcqSubmission.isCorrect ? 'CORRECT ANSWER' : 'INCORRECT ANSWER'}</span>
-                </span>
-              )}
+                  <span className={`status-tag ${currentMcqSubmission.isCorrect ? 'success' : 'error'}`}>
+                    {currentMcqSubmission.isCorrect ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                    <span>{currentMcqSubmission.isCorrect ? 'CORRECT ANSWER' : 'INCORRECT ANSWER'}</span>
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Question Card */}
@@ -727,7 +759,18 @@ export default function App() {
                     <span>Submit Answer</span>
                   </button>
                 ) : (
-                  <span style={{ fontSize: '13px', color: '#10b981', fontWeight: 700 }}>Answer Submitted</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span style={{ fontSize: '13px', color: '#10b981', fontWeight: 700 }}>Answer Submitted</span>
+                    <button
+                      onClick={handleResetCurrentMcq}
+                      className="action-btn"
+                      style={{ background: 'rgba(245, 158, 11, 0.15)', borderColor: 'rgba(245, 158, 11, 0.4)', color: '#fbbf24', padding: '8px 16px', fontSize: '13px' }}
+                      title="Reset this question to re-attempt"
+                    >
+                      <RotateCcw size={14} />
+                      <span>Reset This Question</span>
+                    </button>
+                  </div>
                 )}
 
                 <div style={{ display: 'flex', gap: '6px', marginLeft: '12px' }}>
