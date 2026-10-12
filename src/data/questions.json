@@ -7,7 +7,7 @@
     "description": "A casual mobile game calculates a player's bonus score by raising their base tier level to the power of their\nconsecutive win streak. To prevent the game's leaderboard from crashing, the scoring engine requires a strict\nvalidation module for these inputs. Since players cannot mathematically have negative tiers or negative streaks,\nand a zero-tier, zero-streak state indicates a corrupted save file, the system must instantly intercept these\nimpossible scenarios with custom diagnostic alerts.\nTask: You are required to compute the power of a number using an Object-Oriented class-based approach. To\nhandle invalid inputs gracefully, you must create and use a custom exception. You need to define a class named\nCustomException  that extends the built-in Exception  class. This class will handle specific error messages\nwhen invalid inputs are provided.\nImplementation Details:\nCustomException : Must inherit from built-in Exception class.\n• Data Member: private String msg\n• Constructor: public CustomException(String message)\n• Method: public String getMessage()  overrides default method.\nClass Main :\n• Method: static int power(int num, int exp) throws CustomException\n1. If either num or exp is negative, throw CustomException with \"Negative numbers not allowed\".\n2. Else if both num and exp are zero (0), throw CustomException with \"Both can never be zero\".\n3. If no exception occurs, return calculated power.",
     "inputFormat": "The input consists of two space-separated integers\nrepresenting num and exp.",
     "outputFormat": "Printing output handled by main(). If an exception is\nthrown, print the corresponding exception message.",
-    "constraints": "-10^4 <= num <= 10^4\n-10^4 <= exp <= 10^4\n■SAMPLE TEST CASES\nINPUT\n-4 -5\nOUTPUT\nNegative numbers not allowed\nEXPLANATION\nInput contains negative\nvalues, so the function\nthrows an exception.\nINPUT\n2 2\nOUTPUT\n4\nEXPLANATION\nBoth values are positive, so\nthe function computes 2^2\nand prints 4.",
+    "constraints": "-10^4 <= num <= 10^4\n-10^4 <= exp <= 10^4",
     "sampleInput": "2 3",
     "sampleOutput": "8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -29,7 +29,7 @@
       }
     ],
     "solCode": "UTF-8\n// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n//  Write Your Code Here\nprivate String msg;\npublic CustomException(String message){\nmsg = message;\n}\n\n\n\npublic String getMessage(){\nreturn msg;\n}\n}\n// DO NOT CHANGE CLASS NAME\nclass Main {\nstatic int power(int num, int exp) throws CustomException {\n//  Write Your Code Here\nif(num < 0 || exp < 0){\nthrow new CustomException(\"Negative numbers not allowed\");\n}\nelse if(num == 0 && exp == 0){\nthrow new CustomException(\"Both can never be zero\");\n}\nelse{\nreturn (int) Math.pow(num, exp);\n}\n}\n}",
-    "scenario": "A casual mobile game calculates a player's bonus score by raising their base tier level to the power of their consecutive win streak. To prevent the game's leaderboard from crashing, the scoring engine requires a strict validation module for these inputs. Since players cannot mathematically have negative tiers or negative streaks, and a zero-tier, zero-streak state indicates a corrupted save file, the system must instantly intercept these impossible scenarios with custom diagnostic alerts.",
+    "scenario": "A casual mobile game calculates a player's bonus score by raising their base tier level to the power of their\nconsecutive win streak. To prevent the game's leaderboard from crashing, the scoring engine requires a strict\nvalidation module for these inputs. Since players cannot mathematically have negative tiers or negative streaks,\nand a zero-tier, zero-streak state indicates a corrupted save file, the system must instantly intercept these\nimpossible scenarios with custom diagnostic alerts.\nTask: You are required to compute the power of a number using an Object-Oriented class-based approach. To\nhandle invalid inputs gracefully, you must create and use a custom exception. You need to define a class named\nCustomException  that extends the built-in Exception  class. This class will handle specific error messages\nwhen invalid inputs are provided.\nImplementation Details:\nCustomException : Must inherit from built-in Exception class.\n• Data Member: private String msg\n• Constructor: public CustomException(String message)\n• Method: public String getMessage()  overrides default method.\nClass Main :\n• Method: static int power(int num, int exp) throws CustomException\n1. If either num or exp is negative, throw CustomException with \"Negative numbers not allowed\".\n2. Else if both num and exp are zero (0), throw CustomException with \"Both can never be zero\".\n3. If no exception occurs, return calculated power.",
     "taskDetails": "1. Create a custom exception class `CustomException` that inherits from the built-in `Exception` class:\n   - Data Member: `private String msg`\n   - Constructor: `public CustomException(String message)`\n   - Method: `public String getMessage()` overrides default method to return `msg`.\n2. In class `Main`, implement method:\n   `static int power(int num, int exp) throws CustomException`\n   - If either `num < 0` or `exp < 0`, throw `CustomException(\"Negative numbers not allowed\")`.\n   - Else if `num == 0` and `exp == 0`, throw `CustomException(\"Both can never be zero\")`.\n   - Otherwise, return `(int) Math.pow(num, exp)`."
   },
   {
@@ -62,7 +62,7 @@
       }
     ],
     "solCode": "UTF-8\nclass PasswordException extends Exception {\nPasswordException() {\nsuper();\n}\n}\npublic class Main {\nstatic void validatePassword(String password) {\n// write code here\ntry{\nboolean letter = false;\nboolean digit = false;\nfor(int i = 0; i < password.length(); i++){\nchar ch = password.charAt(i);\nif((ch >= 'A' && ch <= 'Z' || ch >= 'a' && ch <= 'z'))\nletter = true;\nif((ch >= '0' && ch <= '9'))\ndigit = true;\n}\nif(password.length() < 6 || !letter || !digit)\nthrow new PasswordException();\nSystem.out.println(1);\n}\ncatch(PasswordException e){\nSystem.out.println(0);\n}\n\n\n\n}\n}",
-    "scenario": "A financial security application requires robust password validation before creating a user profile. Insecure passwords that fail length or character composition checks must trigger a dedicated security exception that is caught and reported numerically to the caller.",
+    "scenario": "Complete the validatePassword(String password)  method. Use the existing PasswordException  class to\nhandle security violations.\nValidation Rules:\nA password is valid only if it satisfies all of the following:\n1. Length: At least 6 characters.\n2. Alphabets: Contains at least one letter (A-Z, a-z).\n3. Digits: Contains at least one number (0-9).\nRequirements:\n1. Check Rules: Evaluate input string against three criteria above.\n2. Throw Exception: If any rule is violated, throw new PasswordException() .\n3. Handle & Print: Use a try-catch block inside method:\n• Print 1 if the password is valid.\n• Print 0 if a PasswordException is caught.",
     "taskDetails": "1. A class `PasswordException extends Exception` is provided:\n   - Default constructor `PasswordException() { super(); }`\n2. In class `Main`, implement method:\n   `static void validatePassword(String password)`\n   - Validation Rules:\n     1. Length: At least 6 characters.\n     2. Alphabets: Contains at least one letter (A-Z, a-z).\n     3. Digits: Contains at least one number (0-9).\n   - Requirements:\n     - If any rule is violated, throw `new PasswordException()`.\n     - Handle the exception inside `validatePassword` with try-catch:\n     - Print `1` if password is valid.\n     - Print `0` if a `PasswordException` is caught."
   },
   {
@@ -95,7 +95,7 @@
       }
     ],
     "solCode": "UTF-8\nclass EmailException extends Exception {\nEmailException() {\nsuper();\n}\n}\npublic class Main {\nstatic void isValidEmail(String email) {\ntry {\nint atCount = 0;\nint dotCount = 0;\nint atPos = -1;\nint dotPos = -1;\n//  Loop through the string to count symbols and find positions\nfor (int i = 0; i < email.length(); i++) {\nchar c = email.charAt(i);\nif (c == '@') {\natCount++;\natPos = i;\n} else if (c == '.') {\ndotCount++;\ndotPos = i;\n}\n}\n//  Validate all 4 conditions\n\n\n\nif (atCount != 1 || dotCount != 1 || dotPos <= atPos || (dotPos - atPos) <=\n1) {\nthrow new EmailException();\n}\nSystem.out.println(1);\n} catch (EmailException e) {\nSystem.out.println(0);\n}\n}\n}",
-    "scenario": "A digital portal validates candidate email IDs during registration. To ensure communications reach the recipient, email strings must satisfy strict structural criteria, otherwise a user-defined EmailException must be thrown and caught.",
+    "scenario": "A company is developing a user registration system where every user must provide an email address during sign-\nup. Before accepting the email address, the system performs a few basic validation checks. If any validation rule is\nviolated, the program should throw a user-defined exception, handle it inside the validation function, and print the\nappropriate result.\nValidation Rules:\nAn email address is considered valid only if:\n• It contains exactly one '@' symbol.\n• It contains exactly one '.' (dot) symbol.\n• The '.' must appear after the '@'.\n• There must be at least one character between '@' and '.'.\nTask:\nImplement void isValidEmail(String email) .\n• Throw a user-defined exception if the email address is invalid.\n• Catch and handle exception inside the function.\n• Print 1 if valid, 0 if invalid.",
     "taskDetails": "1. Define `class EmailException extends Exception` with default constructor.\n2. In class `Main`, implement method:\n   `static void isValidEmail(String email)`\n   - An email is valid only if:\n     - It contains exactly one '@' symbol.\n     - It contains exactly one '.' (dot) symbol.\n     - The '.' appears after '@'.\n     - There is at least one character between '@' and '.'.\n   - Throw `new EmailException()` if invalid.\n   - Catch `EmailException` inside `isValidEmail`:\n     - Print `1` if valid.\n     - Print `0` if invalid."
   },
   {
@@ -128,7 +128,7 @@
       }
     ],
     "solCode": "UTF-8\nclass MyException extends Exception {\nint code;\nMyException(int code) {\nthis.code = code;\n}\n}\npublic class Main {\nstatic void power(int n, int p) {\n// write your code here\ntry{\nif(n < 0 || p < 0)\nthrow new MyException(-1);\nif(n == 0 && p == 0)\nthrow new MyException(-2);\nelse{\nSystem.out.println((int)Math.pow(n,p));\n}\n}\ncatch(MyException e){\nSystem.out.println(e.code);\n}\n}\n}",
-    "scenario": "A scientific calculation engine provides exponential calculation n^p. Before performing math operations, input values must pass strict bounds checks and throw user-defined error codes.",
+    "scenario": "A scientific calculator allows users to calculate the value of n^p (n raised to the power p). Before performing the\ncalculation, the calculator validates the input values. If the inputs violate any of the validation rules, the program\nshould throw a user-defined exception, handle it inside the calculation function, and print the appropriate error\ncode.\nTask: Implement static void power(int n, int p)  inside Main. Must enforce:\n• Rule 1 (Negative Inputs): If either n or p is negative, throw MyException(-1) .\n• Rule 2 (Zero Inputs): If both n and p are zero, throw MyException(-2) .\n• Calculation: If valid, print (int)Math.pow(n, p) .\nEntire logic handled via try-catch.",
     "taskDetails": "1. `class MyException extends Exception`:\n   - Field: `int code`\n   - Constructor: `MyException(int code) { this.code = code; }`\n2. In class `Main`, implement method:\n   `static void power(int n, int p)`\n   - If either `n < 0` or `p < 0`, throw `MyException(-1)`.\n   - If `n == 0` and `p == 0`, throw `MyException(-2)`.\n   - Otherwise, print `(int)Math.pow(n, p)`.\n   - Catch `MyException` and print its `code`."
   },
   {
@@ -136,7 +136,7 @@
     "title": "Password Strength Checker",
     "category": "Exceptions & Error Handling",
     "difficulty": "Easy",
-    "description": "Validate password according to security rules:\n• Rule 1: Length Rule: Length must be >= 8. If < 8, throw Exception with \"d\".\n• Rule 2: Composition Rule: Must contain at least one uppercase letter, one lowercase letter, and one digit. If\nviolated, throw Exception with \"s\".\n• If both rules pass, print \"Valid password.\".\n• Catch block prints appropriate invalid password message.",
+    "description": "Validate password according to security rules:\n• Rule 1: Length Rule: Length must be >= 8. If < 8, throw Exception with \"d\".\n• Rule 2: Composition Rule: Must contain at least one uppercase letter, one lowercase letter, and one digit. If violated, throw Exception with \"s\".\n• If both rules pass, print \"Valid password.\".\n• Catch block prints appropriate invalid password message:\n  - If exception message is \"d\", print: \"Password must be at least 8 characters long.\"\n  - If exception message is \"s\", print: \"Password must contain at least one uppercase letter, one lowercase letter, and one digit.\" ",
     "inputFormat": "A string representing password.",
     "outputFormat": "Validation status or error message.",
     "constraints": "Standard string constraints.",
@@ -154,11 +154,15 @@
       {
         "input": "short",
         "output": "Password must be at least 8 characters long.\r\n"
+      },
+      {
+        "input": "password123",
+        "output": "Password must contain at least one uppercase letter, one lowercase letter, and one digit.\r\n"
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\npublic class Main{\npublic static void validatePassword(String password) {\ntry {\n//  Rule 1: Length Rule\nif (password.length() < 8) {\nthrow new Exception(\"d\");\n}\n//  Rule 2: Composition Rule\nboolean hasUpper = false;\nboolean hasLower = false;\nboolean hasDigit = false;\nfor (char ch : password.toCharArray()) {\nif (Character.isUpperCase(ch)) hasUpper = true;\nelse if (Character.isLowerCase(ch)) hasLower = true;\nelse if (Character.isDigit(ch)) hasDigit = true;\n}\nif (!hasUpper || !hasLower || !hasDigit) {\nthrow new Exception(\"s\");\n}\n//  If both rules pass\nSystem.out.println(\"Valid password.\");\n} catch (Exception e) {\nif (\"d\".equals(e.getMessage())) {\nSystem.out.println(\"Invalid password: Password length is less than 8 cha\nracters.\");\n} else if (\"s\".equals(e.getMessage())) {\nSystem.out.println(\"Invalid password: Password must contain at least one\nuppercase letter, one lowercase letter, one digit.\");\n}\n}\n}\n}",
-    "scenario": "An authentication gateway checks password security using custom exception messages 'd' and 's' representing digit/composition or length violations.",
-    "taskDetails": "In class `Main`, implement method:\n`public static void validatePassword(String password)`\n- Rule 1 (Length): Length must be >= 8. If < 8, throw `Exception(\"d\")`.\n- Rule 2 (Composition): Must contain at least one uppercase letter, one lowercase letter, and one digit. If violated, throw `Exception(\"s\")`.\n- If valid, print `\"Valid password.\"`.\n- Handle exception inside the method:\n  - If exception message is \"d\", print error for length.\n  - If exception message is \"s\", print error for composition."
+    "scenario": "Validate password according to security rules:\n• Rule 1: Length Rule: Length must be >= 8. If < 8, throw Exception with \"d\".\n• Rule 2: Composition Rule: Must contain at least one uppercase letter, one lowercase letter, and one digit. If violated, throw Exception with \"s\".\n• If both rules pass, print \"Valid password.\".\n• Catch block prints appropriate invalid password message:\n  - If exception message is \"d\", print: \"Password must be at least 8 characters long.\"\n  - If exception message is \"s\", print: \"Password must contain at least one uppercase letter, one lowercase letter, and one digit.\" ",
+    "taskDetails": "Validate password according to security rules:\n• Rule 1: Length Rule: Length must be >= 8. If < 8, throw Exception with \"d\".\n• Rule 2: Composition Rule: Must contain at least one uppercase letter, one lowercase letter, and one digit. If violated, throw Exception with \"s\".\n• If both rules pass, print \"Valid password.\".\n• Catch block prints appropriate invalid password message:\n  - If exception message is \"d\", print: \"Password must be at least 8 characters long.\"\n  - If exception message is \"s\", print: \"Password must contain at least one uppercase letter, one lowercase letter, and one digit.\" "
   },
   {
     "id": "6",
@@ -186,8 +190,8 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Library {\nprotected String libraryName;\nprotected String location;\npublic Library(String libraryName, String location) {\nthis.libraryName = libraryName;\nthis.location = location;\n}\npublic String getLibraryName() {\nreturn libraryName;\n}\npublic String getLocation() {\nreturn location;\n}\n}\nclass Section extends Library {\nprotected String sectionName;\npublic Section(String libraryName, String location, String sectionName) {\nsuper(libraryName, location);\nthis.sectionName = sectionName;\n}\npublic String getSectionName() {\nreturn sectionName;\n}\n}\nclass Book extends Section {\nprivate String bookTitle;\nprivate String bookAuthor;\nprivate int price;\nprivate static int totalPrice = 0;\n\n\n\npublic Book(String libraryName, String location, String sectionName, String bookTitl\ne, String bookAuthor, int price) {\nsuper(libraryName, location, sectionName);\nthis.bookTitle = bookTitle;\nthis.bookAuthor = bookAuthor;\nthis.price = price;\ntotalPrice += price;\n}\npublic String getBookTitle() {\nreturn bookTitle;\n}\npublic String getBookAuthor() {\nreturn bookAuthor;\n}\npublic int getPrice() {\nreturn price;\n}\npublic static int getTotalPrice() {\nreturn totalPrice;\n}\n}",
-    "scenario": "A campus digital library tracks books across multiple departments and sections using an object-oriented hierarchical model.",
-    "taskDetails": "Implement a 3-level inheritance hierarchy:\n1. Base class `Library`: protected `String libraryName`, `String location` with constructor and getters.\n2. Subclass `Section extends Library`: protected `String sectionName` with constructor and getters.\n3. Subclass `Book extends Section`: private `String bookTitle`, `String bookAuthor`, `int price`, `private static int totalPrice = 0`.\n- Implement constructor: `Book(String libraryName, String location, String sectionName, String bookTitle, String bookAuthor, int price)`\n- Update `totalPrice` with each book created.\n- Method `void displayBookDetails()` prints title, author, price, section, and library.\n- Static method `static int getTotalPrice()` returns accumulated total price."
+    "scenario": "Design a library management system using multilevel inheritance:\n• Library  class: protected String libraryName , protected String location .\n• Section  class (extends Library): protected String sectionName .\n• Book  class (extends Section): private String bookTitle , private String bookAuthor , private int\nprice , private static int totalPrice = 0 .\nKeep track of total price of all books.",
+    "taskDetails": "Design a library management system using multilevel inheritance:\n• Library class: protected String libraryName, protected String location. Provide constructor and getters: getLibraryName(), getLocation().\n• Section class (extends Library): protected String sectionName. Provide constructor and getter: getSectionName().\n• Book class (extends Section): private String bookTitle, private String bookAuthor, private int price, private static int totalPrice = 0.\n  - Implement Book(String libraryName, String location, String sectionName, String bookTitle, String bookAuthor, int price) and accumulate totalPrice += price.\n  - Provide getters: getBookTitle(), getBookAuthor(), getPrice(), and static method getTotalPrice()."
   },
   {
     "id": "7",
@@ -215,7 +219,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass University {\n// Write your code here\nprivate String universityName = \"Chitkara\";\npublic String getUniversityName(){\nreturn universityName;\n}\n}\nclass Department extends University {\n// Write your code here\nprivate String departmentName;\npublic Department(String departmentName) {\nthis.departmentName = departmentName;\n}\npublic String getDepartmentName(){\nreturn departmentName;\n}\n}\nclass Section extends Department {\n// Write your code here\nprivate String sectionName;\npublic Section (String departmentName, String sectionName){\nsuper(departmentName);\nthis.sectionName = sectionName;\n}\npublic String getSectionName(){\nreturn sectionName;\n}\n}\nclass Student extends Section {\n// Write your code here\nprivate String studentName;\nprivate int age;\n\n\n\nprivate int fees;\nprivate static int totalFees = 0;\npublic Student(String studentName, int age, String departmentName, String sectionNam\ne, int fees){\nsuper(departmentName, sectionName);\nthis.studentName = studentName;\nthis.age = age;\nthis.fees = fees;\ntotalFees += fees ;\n}\npublic String getName(){\nreturn studentName;\n}\npublic int getAge(){\nreturn age;\n}\npublic int getFees(){\nreturn fees;\n}\npublic static int getTotalFees(){\nreturn totalFees;\n}\n}",
-    "scenario": "A central university administration system models organizational structure across multiple hierarchical tiers: University -> Department -> Section -> Student. As new admissions are processed, the system must accurately record student profiles under their respective sections while keeping a running tally of aggregate tuition collections.",
+    "scenario": "A university wants to maintain information about its students using multilevel inheritance.\nHierarchy: University  -> Department  -> Section  -> Student .\nCalculate total fees collected from all students using static variable totalFees .",
     "taskDetails": "Implement a 4-level inheritance hierarchy:\n1. Class `University`:\n   - Data Member: `private String universityName = \"Chitkara\"`\n   - Method: `public String getUniversityName()` returning `universityName`.\n2. Class `Department extends University`:\n   - Data Member: `private String departmentName`\n   - Constructor: `public Department(String departmentName)`\n   - Method: `public String getDepartmentName()`\n3. Class `Section extends Department`:\n   - Data Member: `private String sectionName`\n   - Constructor: `public Section(String departmentName, String sectionName)` calling `super(departmentName)`\n   - Method: `public String getSectionName()`\n4. Class `Student extends Section`:\n   - Data Members: `private String studentName`, `private int age`, `private int fees`, and static `private static int totalFees = 0`\n   - Constructor: `public Student(String studentName, int age, String departmentName, String sectionName, int fees)` calling `super(departmentName, sectionName)` and adding `fees` to `totalFees`\n   - Methods: `public String getName()`, `public int getAge()`, `public int getFees()`, and static `public static int getTotalFees()`."
   },
   {
@@ -240,7 +244,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass UniversityEmployee {\nprotected int id;\nprotected String name;\nprotected double salary;\npublic UniversityEmployee(int id, String name, double salary) {\nthis.id = id;\nthis.name = name;\nthis.salary = salary;\n}\npublic void addSalary(double amount) {\nthis.salary += amount;\n}\npublic double getSalary() {\nreturn salary;\n}\npublic String toString() {\nreturn \"Name: \" + name + \"\\nid: \" + id + \"\\nSalary: \" + salary;\n}\n}\nclass CollegeEmployee extends UniversityEmployee {\nprotected String collegeName;\npublic CollegeEmployee(int id, String name, double salary, String collegeName) {\nsuper(id, name, salary);\nthis.collegeName = collegeName;\n}\npublic String getCollegeName() {\nreturn collegeName;\n}\npublic String toString() {\n\n\n\nreturn super.toString() + \"\\nCollege Name: \" + collegeName;\n}\n}\nclass Department extends CollegeEmployee {\nprotected String DeptName;\nprotected String HeadOfDept;\npublic static double tSalary = 0;\npublic Department(int id, String name, double salary, String collegeName, String Dep\ntName, String HeadOfDept) {\nsuper(id, name, salary, collegeName);\nthis.DeptName = DeptName;\nthis.HeadOfDept = HeadOfDept;\ntSalary += salary;\n}\npublic static double calculateTotalSalaryOfDepartmentEmployee() {\nreturn tSalary;\n}\npublic String toString() {\nreturn super.toString() + \"\\nDepartment: \" + DeptName + \"\\nDepartment Head: \" +\nHeadOfDept;\n}\n}",
-    "scenario": "A multi-campus university needs a centralized payroll and human resources tracking engine. Employees operate within various departments across constituent colleges. The engine must compute total compensation per department while maintaining structured employee identity profiles.",
+    "scenario": "Maintain records of employees working in different colleges and departments using multilevel inheritance:\n• UniversityEmployee  (id, name, salary)\n• CollegeEmployee  (extends UniversityEmployee, adds collegeName)\n• Department  (extends CollegeEmployee, adds DeptName, HeadOfDept, and static double tSalary for total\nsalary).",
     "taskDetails": "Implement a 3-level employee hierarchy:\n1. Base class `UniversityEmployee` (already available in scope):\n   - Fields: `protected int id`, `protected String name`, `protected double salary`\n   - Methods: `addSalary(double amount)`, `getSalary()`, `toString()`\n2. Subclass `CollegeEmployee extends UniversityEmployee`:\n   - Field: `protected String collegeName`\n   - Constructor: `public CollegeEmployee(int id, String name, double salary, String collegeName)` calling `super`\n   - Methods: `public String getCollegeName()`, `@Override public String toString()` appending `\"\\nCollege Name: \" + collegeName`\n3. Subclass `Department extends CollegeEmployee`:\n   - Fields: `protected String DeptName`, `protected String HeadOfDept`, and static `public static double tSalary = 0`\n   - Constructor: `public Department(int id, String name, double salary, String collegeName, String DeptName, String HeadOfDept)` calling `super` and adding `salary` to `tSalary`\n   - Static Method: `public static double calculateTotalSalaryOfDepartmentEmployee()` returning `tSalary`\n   - Method: `@Override public String toString()` appending `\"\\nDepartment: \" + DeptName + \"\\nDepartment Head: \" + HeadOfDept`."
   },
   {
@@ -269,7 +273,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\nclass Shape {\npublic void area() {\n//  Base area implementation\n}\n}\nclass Rectangle extends Shape {\nprivate int length;\nprivate int breadth;\npublic Rectangle(int length, int breadth) {\nthis.length = length;\nthis.breadth = breadth;\n}\n@Override\npublic void area() {\nint area = length * breadth;\nSystem.out.println(\"Area of Rectangle is \" + area);\n}\n}\nclass Triangle extends Shape {\nprivate int base;\nprivate int height;\npublic Triangle(int base, int height) {\nthis.base = base;\nthis.height = height;\n}\n@Override\npublic void area() {\nint area = (base * height) / 2;\nSystem.out.println(\"Area of Triangle is \" + area);\n}\n}",
-    "scenario": "A geometric modeling package provides standard area calculations for various 2D polygonal primitives. The dispatch engine relies on runtime polymorphism via a shared base Shape reference to output the calculated surface area.",
+    "scenario": "Calculate area of geometric shapes using OOP. Base class Shape  with area()  method, overridden in\nRectangle  (length * breadth) and Triangle  ((base * height) / 2).",
     "taskDetails": "Implement polymorphism using a Shape hierarchy:\n1. Base class `Shape`:\n   - Method: `public void area()`\n2. Subclass `Rectangle extends Shape`:\n   - Fields: `private int length`, `private int breadth`\n   - Constructor: `public Rectangle(int length, int breadth)`\n   - Method: `@Override public void area()` printing `\"Area of Rectangle is \" + (length * breadth)`\n3. Subclass `Triangle extends Shape`:\n   - Fields: `private int base`, `private int height`\n   - Constructor: `public Triangle(int base, int height)`\n   - Method: `@Override public void area()` printing `\"Area of Triangle is \" + ((base * height) / 2)`."
   },
   {
@@ -294,7 +298,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Person {\nprotected String name;\nprotected int age;\npublic Person(String name, int age) {\nthis.name = name;\nthis.age = age;\n}\npublic String getName() {\nreturn name;\n}\npublic int getAge() {\nreturn age;\n}\n}\nclass Father extends Person {\nprotected String job;\npublic Father(String name, int age, String job) {\nsuper(name, age);\nthis.job = job;\n}\npublic String getJob() {\nreturn job;\n}\n}\nclass Child extends Father {\nprivate String school;\nprivate int fees;\nprivate static int tf = 0;\npublic Child(String father_name, int age, String job, String school, int fees) {\nsuper(father_name, age, job);\nthis.school = school;\n\n\n\nthis.fees = fees;\ntf += fees;\n}\npublic String getSchool() {\nreturn school;\n}\npublic int getFees() {\nreturn fees;\n}\npublic static int getTotalFees() {\nreturn tf;\n}\n}",
-    "scenario": "A demographic census utility models generational lineages and household educational expenditures across families. The system aggregates tuition costs across all enrolled children to evaluate institutional subsidies.",
+    "scenario": "Define classes Person , Father , and Child  with multilevel inheritance.\n• Person : name, age.\n• Father : job.\n• Child : school, fees, and static field tf  to store total fees of all children.",
     "taskDetails": "Implement family member inheritance:\n1. Base class `Person` (available in scope):\n   - Fields: `protected String name`, `protected int age`\n   - Methods: `getName()`, `getAge()`\n2. Subclass `Father extends Person`:\n   - Field: `protected String job`\n   - Constructor: `public Father(String name, int age, String job)` calling `super(name, age)`\n   - Method: `public String getJob()`\n3. Subclass `Child extends Father`:\n   - Fields: `private String school`, `private int fees`, and static `private static int tf = 0`\n   - Constructor: `public Child(String father_name, int age, String job, String school, int fees)` calling `super(father_name, age, job)` and adding `fees` to `tf`\n   - Methods: `public String getSchool()`, `public int getFees()`, and static `public static int getTotalFees()` returning `tf`."
   },
   {
@@ -319,7 +323,7 @@
       }
     ],
     "solCode": "UTF-8\nclass MinMaxAccount extends BankAccount {\nprivate int minBalance;\nprivate int maxBalance;\npublic MinMaxAccount(int number, int balance) {\nsuper(number, balance);\nthis.minBalance = balance;\nthis.maxBalance = balance;\n}\n@Override\npublic void deposit(int amt) {\nsuper.deposit(amt);\nif (getBalance() > maxBalance) {\nmaxBalance = getBalance();\n}\nif (getBalance() < minBalance) {\nminBalance = getBalance();\n}\n}\n@Override\npublic void withdraw(int amt) {\nsuper.withdraw(amt);\nif (getBalance() > maxBalance) {\nmaxBalance = getBalance();\n}\nif (getBalance() < minBalance) {\nminBalance = getBalance();\n}\n}\npublic int getMin() {\nreturn minBalance;\n}\npublic int getMax() {\nreturn maxBalance;\n}\n}",
-    "scenario": "A commercial banking portal offers high-yield accounts that monitor financial volatility. In addition to standard deposits and withdrawals, the account tracks the lowest and highest balance ever recorded during the account lifecycle.",
+    "scenario": "Class MinMaxAccount  extends BankAccount  to record the minimum and maximum balance ever reached in\naddition to regular deposit and withdraw operations.",
     "taskDetails": "1. Base class `BankAccount` (provided in background) maintains `number` and `balance` with `getBalance()`, `deposit(int)`, and `withdraw(int)`.\n2. Implement subclass `MinMaxAccount extends BankAccount`:\n   - Fields: `private int minBalance`, `private int maxBalance`\n   - Constructor: `public MinMaxAccount(int number, int balance)` calling `super(number, balance)` and initializing `minBalance` and `maxBalance` to `balance`\n   - Override `deposit(int amt)`: call `super.deposit(amt)`, then update `minBalance` and `maxBalance` if `getBalance()` sets a new record\n   - Override `withdraw(int amt)`: call `super.withdraw(amt)`, then update `minBalance` and `maxBalance`\n   - Methods: `public int getMin()` and `public int getMax()`."
   },
   {
@@ -344,7 +348,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\n//  Other imports go here\n//  Do NOT change the class name\nclass Main{\npublic static void main(String[] args)\n{\n//  Write your code here\nScanner sc = new Scanner(System.in);\nint n = sc.nextInt();\nint sum = 0;\nfor(int i = 0; i<n; i++){\nfor(int j = 0 ; j<n; j++){\nint val = sc.nextInt();\nif(j <= i){\nsum += val;\n}\n}\n}\nSystem.out.println(sum);\n}\n}",
-    "scenario": "In computer vision and triangular matrix decomposition algorithms, evaluating elements on and below the main diagonal is a fundamental step for symmetric compression.",
+    "scenario": "Write a Java program to calculate the sum of elements in the lower triangle (including main diagonal, where j <= i)\nof an N x N square matrix.",
     "taskDetails": "1. Read integer `n` denoting matrix dimensions (n x n).\n2. Read the n x n matrix elements.\n3. Compute the sum of all elements in the lower triangle (where row index `i >= j` column index).\n4. Print the resulting sum as a single integer."
   },
   {
@@ -369,7 +373,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\npublic class Main {\npublic static int mainDiagonalSum(int[][] matrix, int m) {\nint sum = 0;\nfor (int i = 0; i < m; i++) {\nsum += matrix[i][i];\n}\nreturn sum;\n}\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nint m = sc.nextInt();\nint[][] matrix = new int[m][m];\nfor (int i = 0; i < m; i++) {\nfor (int j = 0; j < m; j++) {\nmatrix[i][j] = sc.nextInt();\n}\n}\nSystem.out.println(mainDiagonalSum(matrix, m));\nsc.close();\n}\n}",
-    "scenario": "The trace of a square matrix is vital in linear algebra and quantum state measurements. Compute the sum of elements along the main diagonal.",
+    "scenario": "A company records quarterly profit in a square matrix. Calculate the sum of elements along the main diagonal\n(where row index == column index).",
     "taskDetails": "Implement method:\n`public static int mainDiagonalSum(int[][] matrix, int m)`\n- Traverse the matrix and sum elements where `row == col`.\n- In `main`: read dimension `m`, populate matrix, call `mainDiagonalSum`, and print the result."
   },
   {
@@ -394,7 +398,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String args[]) {\nScanner sc = new Scanner(System.in);\nint r = sc.nextInt();\nint c = sc.nextInt();\nint[][] matrix = new int[r][c];\nfor (int i = 0; i < r; i++) {\nfor (int j = 0; j < c; j++) {\nmatrix[i][j] = sc.nextInt();\n}\n}\nint k = sc.nextInt();\nint sum = 0;\nfor (int j = 0; j < c; j++) {\nsum += matrix[k][j];\n}\nSystem.out.println(sum);\n}\n}",
-    "scenario": "A spreadsheet data engine retrieves selective row slices for financial auditing.",
+    "scenario": "A data analysis application stores information in a 2D matrix. Write a Java program to calculate the sum of all\nelements present in the Kth row (0-indexed) of the given matrix.",
     "taskDetails": "1. Read matrix row count `r` and column count `c`.\n2. Read the `r x c` integer matrix elements.\n3. Read 0-indexed row target `k`.\n4. Calculate and print the sum of all elements located in row `k`."
   },
   {
@@ -419,7 +423,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nint r = sc.nextInt();\nint c = sc.nextInt();\nint[][] arr = new int[r][c];\nint max = arr[0][0];\nfor (int i = 0; i < r; i++) {\nfor (int j = 0; j < c; j++) {\narr[i][j] = sc.nextInt();\nif (arr[i][j] > max) {\nmax = arr[i][j];\n}\n}\n}\nSystem.out.println(max);\n}\n}",
-    "scenario": "A sensor grid records temperature readings across spatial quadrants. The analysis module needs to locate the peak intensity recorded across any quadrant.",
+    "scenario": "Scan the entire 2D matrix and determine the maximum value present.",
     "taskDetails": "1. Read grid dimensions `r` and `c`.\n2. Read all `r x c` integer values.\n3. Find the maximum element across the entire matrix and print it."
   },
   {
@@ -444,7 +448,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String args[]) {\nScanner sc = new Scanner(System.in);\nint n = sc.nextInt();\nfor (int x = 0; x < n; x++) {\nint R1 = sc.nextInt();\nint C1 = sc.nextInt();\nint[][] A = new int[R1][C1];\nfor (int i = 0; i < R1; i++) {\nfor (int j = 0; j < C1; j++) {\nA[i][j] = sc.nextInt();\n}\n}\nint R2 = sc.nextInt();\nint C2 = sc.nextInt();\nint[][] B = new int[R2][C2];\nfor (int i = 0; i < R2; i++) {\nfor (int j = 0; j < C2; j++) {\nB[i][j] = sc.nextInt();\n}\n}\nint[][] result = new int[R1][C2];\nfor (int i = 0; i < R1; i++) {\nfor (int j = 0; j < C2; j++) {\nfor (int k = 0; k < C1; k++) {\nresult[i][j] += A[i][k] * B[k][j];\n}\n}\n}\nfor (int i = 0; i < R1; i++) {\n\n\n\nfor (int j = 0; j < C2; j++) {\nif (j > 0)\nSystem.out.print(\" \");\nSystem.out.print(result[i][j]);\n}\nSystem.out.println();\n}\n}\nsc.close();\n}\n}",
-    "scenario": "Graphics rendering pipelines multiply coordinate transformation matrices to apply rotation, scaling, and translation in 3D space.",
+    "scenario": "Multiply two matrices A (R1 x C1) and B (R2 x C2) where C1 == R2, and print the resulting matrix.",
     "taskDetails": "1. Read number of test cases `n`.\n2. For each test case, read dimensions `R1, C1` and matrix `A`, followed by `R2, C2` and matrix `B`.\n3. If `C1 != R2`, multiplication is undefined.\n4. Otherwise, compute product matrix `C[R1][C2]` where `C[i][j] = sum(A[i][k] * B[k][j])` and print the resulting matrix space-separated row by row."
   },
   {
@@ -469,7 +473,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\npublic class Main {\nstatic void processMatrix(int[][] a, int[][] b, int m, int n) {\n// type code here\nboolean equal = true;\nfor (int i = 0; i < m; i++) {\nfor (int j = 0; j < n; j++) {\nif (a[i][j] != b[i][j]) {\nequal = false;\n}\n}\n}\nfor (int i = 0; i < m; i++) {\nfor (int j = 0; j < n; j++) {\nif (j > 0)\nSystem.out.print(\" \");\nif (equal)\nSystem.out.print(a[i][j] + b[i][j]);\nelse\nSystem.out.print(a[i][j] - b[i][j]);\n}\n}\n}\n}",
-    "scenario": "Digital image watermarking checks whether a candidate frame matches an authentic reference matrix across all pixel channels.",
+    "scenario": "Compare two matrices of size m x n. If both matrices are equal, print their sum. Otherwise, print their difference\n(Matrix1 - Matrix2).",
     "taskDetails": "Implement method:\n`static void processMatrix(int[][] a, int[][] b, int m, int n)`\n- Compare corresponding elements of matrices `a` and `b`.\n- If all elements match, print `\"Equal\"` (or matrix elements).\n- Otherwise, print `\"Not Equal\"`."
   },
   {
@@ -494,7 +498,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\npublic class Main {\nstatic int columnSum(int[][] matrix, int rows, int col) {\nint sum = 0;\nfor (int i = 0; i < rows; i++) {\nsum += matrix[i][col];\n}\nreturn sum;\n}\n//  static int rowSum(int[][] matrix, int cols, int row) {\n//      int sum = 0;\n//      for (int j = 0; j < cols; j++) {\n//          sum += matrix[row][j];\n//      }\n//      return sum;\n//  }\n}",
-    "scenario": "A tabular database computes vertical aggregates across database columns for analytics reporting.",
+    "scenario": "A company stores daily sales in a matrix. Calculate the sum of elements in a specific column.",
     "taskDetails": "Implement method:\n`static int columnSum(int[][] matrix, int rows, int col)`\n- Sum all values in column index `col` across all rows.\n- Return the total column sum."
   },
   {
@@ -519,7 +523,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\npublic class Main {\npublic static int remainSame(String message) {\n// write your code here\nStringBuilder sb = new StringBuilder(message);\nif(sb.reverse().toString().equals(message)){\nreturn 1;\n}\nreturn 0;\n}\n}",
-    "scenario": "A cyber-security communications channel monitors transmitted packets to detect palindromic hash invariants that remain identical upon reversal.",
+    "scenario": "Check whether a string remains the same when reversed (palindrome check). Returns 1 if same, 0 otherwise.",
     "taskDetails": "Implement method:\n`public static int remainSame(String message)`\n- Check if `message` is equal to its reversed string.\n- Return `1` if it is a palindrome, otherwise return `0`."
   },
   {
@@ -544,7 +548,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\n//  Other imports go here\n//  Do NOT change the class name\nclass Main{\npublic static void main(String[] args)\n{\n//  Write your code here\nScanner sc = new Scanner(System.in);\nchar[] arr = sc.next().toCharArray();\nfor(int i = 0; i < arr.length; i++){\narr[i] -= 32;\n}\nSystem.out.println(new String(arr));\n}\n}",
-    "scenario": "A legacy mainframe input preprocessor normalizes lowercase customer survey responses by converting them to uppercase ASCII values.",
+    "scenario": "Convert lowercase letters in a string to uppercase letters without built-in uppercase function (using ASCII\nmanipulation: arr[i] -= 32).",
     "taskDetails": "1. Read an input string of lowercase alphabetic characters.\n2. Convert every lowercase character to uppercase.\n3. Print the transformed uppercase string."
   },
   {
@@ -569,7 +573,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nchar[] arr = sc.next().toCharArray();\nfor (int i = 0; i < arr.length; i++) {\narr[i] += 32; //  Converts uppercase to lowercase\n}\nSystem.out.println(new String(arr));\n}\n}",
-    "scenario": "A case-insensitive text indexing engine normalizes uppercase documents into lowercase representations.",
+    "scenario": "Convert uppercase characters to lowercase using character manipulation (ASCII value arithmetic: arr[i] += 32)\nwithout using toLowerCase().",
     "taskDetails": "1. Read an input string.\n2. Convert every uppercase alphabetic character to lowercase.\n3. Print the resulting string."
   },
   {
@@ -594,7 +598,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nString str = sc.nextLine();\nString[] words = str.split(\" \");\nfor (int i = words.length - 1; i >= 0; i--) {\nSystem.out.print(words[i] + \" \");\n}\n}\n}",
-    "scenario": "Natural language query parsers often reverse the word ordering of an incoming command to evaluate post-fix grammatical dependencies.",
+    "scenario": "In an ancient language, sentences are written with words in reverse order (from right to left). Reverse the words of\na sentence.",
     "taskDetails": "1. Read a line of space-separated words.\n2. Reverse the order of the words in the sentence.\n3. Print the words in reversed sequence separated by spaces."
   },
   {
@@ -619,7 +623,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\npublic class Main {\npublic static String compressString(String str) {\nStringBuilder sb = new StringBuilder();\nint count = 1;\nfor (int i = 0; i < str.length(); i++) {\nif (i + 1 < str.length() && str.charAt(i) == str.charAt(i + 1)) {\ncount++;\n} else {\nsb.append(str.charAt(i));\nif (count > 1) sb.append(count);\ncount = 1;\n}\n}\nreturn sb.toString();\n}\n}",
-    "scenario": "A run-length encoding compressor optimizes network payloads by replacing consecutive repetitive character sequences with character-count tokens.",
+    "scenario": "Compress a string containing consecutive repeated characters into character + frequency count. If character\nappears only once, keep unchanged.",
     "taskDetails": "Implement method:\n`public static String compressString(String str)`\n- Count consecutive repeating occurrences of each character.\n- Append character followed by count if count > 1.\n- Return the compressed string."
   },
   {
@@ -644,7 +648,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Virus {\n//  Returns true if the virus is strong, otherwise false\nboolean isStrongVirus(String dna) {\n//  Write your code here\nfor(int i = 0; i + 4 < dna.length(); i++){\nif(dna.charAt(i) == 'x' && dna.charAt(i+4) == 'y' || dna.charAt(i) == 'y'\n&& dna.charAt(i+4) == 'x'){\nreturn true;\n}\n}\nreturn false;\n}\n}",
-    "scenario": "Bioinformaticians analyzing viral genome strands define a virus as 'strong' if genetic markers 'x' and 'y' are separated by exactly three intermediate nucleotides.",
+    "scenario": "A virus is strong if genes 'x' and 'y' are separated by exactly three characters (e.g. x...y or y...x). Check if DNA\nsequence contains strong virus.",
     "taskDetails": "In class `Virus`, implement method:\n`boolean isStrongVirus(String dna)`\n- Check if any 'x' and 'y' (or 'y' and 'x') appear with exactly 3 characters between them.\n- Return `true` if condition is satisfied, otherwise return `false`."
   },
   {
@@ -669,7 +673,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\nclass Result {\nstatic int areCompatible(String aditi_str, String rohan_str) {\nif (aditi_str.endsWith(rohan_str)) {\nreturn 1;\n}\nreturn 0;\n}\n}",
-    "scenario": "A pattern matching algorithm verifies if a suffix token generated by one client system aligns with the terminal sequence of a target stream.",
+    "scenario": "Check if Rohan's string occurs at the end of Aditi's string (aditi_str.endsWith(rohan_str)). Return 1 if compatible, 0\notherwise.",
     "taskDetails": "In class `Result`, implement method:\n`static int areCompatible(String aditi_str, String rohan_str)`\n- Return `1` if `aditi_str` ends with `rohan_str`.\n- Otherwise, return `0`."
   },
   {
@@ -694,7 +698,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nString str = sc.next();\nint vowels = 0;\nint consonants = 0;\nfor (int i = 0; i < str.length(); i++) {\nchar ch = Character.toLowerCase(str.charAt(i));\nif (ch >= 'a' && ch <= 'z') {\nif (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\nvowels++;\n} else {\nconsonants++;\n}\n}\n}\nSystem.out.println(vowels + \" \" + consonants);\nsc.close();\n}\n}",
-    "scenario": "A linguistics classifier analyzes phoneme distributions across textual corpora to count vowel and consonant frequencies.",
+    "scenario": "Count total vowels and consonants present in a given alphabet string.",
     "taskDetails": "1. Read an input string consisting of alphabets.\n2. Count total number of vowels ('a', 'e', 'i', 'o', 'u' case-insensitive).\n3. Count total number of consonants.\n4. Print vowel count and consonant count separated by a space."
   },
   {
@@ -705,7 +709,7 @@
     "description": "Reverse a given string in-place using a character array without using extra space proportional to input size.",
     "inputFormat": "A single string s.",
     "outputFormat": "Reversed string.",
-    "constraints": "1 <= length of string <= 10^5\n■SAMPLE TEST CASES\nINPUT\ncodequotient\nOUTPUT\ntneitouqedoc\nEXPLANATION\nString reversed in-place",
+    "constraints": "1 <= length of string <= 10^5",
     "sampleInput": "Sample input provided in description.",
     "sampleOutput": "Sample output provided in description.",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -719,7 +723,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\npublic class Main {\npublic static void reverseString(char[] str) {\nint left = 0;\nint right = str.length - 1;\nwhile (left < right) {\nchar temp = str[left];\nstr[left] = str[right];\nstr[right] = temp;\nleft++;\nright--;\n}\n}\n}",
-    "scenario": "An embedded device with strict memory constraints requires in-place string reversal without dynamic heap buffer allocations.",
+    "scenario": "Reverse a given string in-place using a character array without using extra space proportional to input size.",
     "taskDetails": "Implement method:\n`public static void reverseString(char[] str)`\n- Reverse the character array `str` in-place.\n- Perform the operation in O(1) auxiliary space."
   },
   {
@@ -730,7 +734,7 @@
     "description": "Count how many digits (0-9) appear in the input string.",
     "inputFormat": "A string containing multiple words and possible\npunctuation.",
     "outputFormat": "Number of digits present in the string.",
-    "constraints": "Standard string constraints.\n■SAMPLE TEST CASES\nINPUT\nThe year is 2025!\nOUTPUT\n4\nEXPLANATION\nDigits are 2, 0, 2, 5 ->\ncount is 4.",
+    "constraints": "Standard string constraints.",
     "sampleInput": "Sample input provided in description.",
     "sampleOutput": "Sample output provided in description.",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -744,7 +748,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\npublic class Main {\n//  Function to count digits\npublic static int countDigits(String str) {\nint count = 0;\nfor (int i = 0; i < str.length(); i++) {\nchar ch = str.charAt(i);\nif (ch >= '0' && ch <= '9') {\ncount++;\n}\n}\nreturn count;\n}\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\n//  Read the entire line\nif (sc.hasNextLine()) {\nString str = sc.nextLine();\nSystem.out.println(countDigits(str));\n}\nsc.close();\n}\n}",
-    "scenario": "A tokenized log sanitizer tallies numerical digits embedded in alphanumeric log entries to detect anomalous identifier counts.",
+    "scenario": "Count how many digits (0-9) appear in the input string.",
     "taskDetails": "Implement method:\n`public static int countDigits(String str)`\n- Iterate through characters of `str`.\n- Count how many characters are numeric digits ('0' to '9').\n- Return the total count."
   },
   {
@@ -769,7 +773,7 @@
       }
     ],
     "solCode": "UTF-8\nclass Box {\nprivate int length;\nprivate int breadth;\nprivate int height;\n//  Default Constructor\npublic Box() {\nthis.length = 0;\nthis.breadth = 0;\nthis.height = 0;\n}\n//  Parameterized Constructor\npublic Box(int length, int breadth, int height) {\nthis.length = length;\nthis.breadth = breadth;\nthis.height = height;\n}\n//  Copy Constructor\npublic Box(Box b1) {\nthis.length = b1.length;\nthis.breadth = b1.breadth;\nthis.height = b1.height;\n}\npublic int getLength() {\nreturn length;\n}\npublic int getBreadth() {\nreturn breadth;\n}\npublic int getHeight() {\nreturn height;\n}\npublic long calculateVolume() {\nreturn (long) length * breadth * height;\n}\n\n\n\n}",
-    "scenario": "A warehouse shipping simulator represents rectangular packaging containers. The class encapsulates spatial dimensions to compute volumetric shipping fees.",
+    "scenario": "Design a class named Box whose dimensions are integers and private to the class (length, breadth, height).\nImplement default constructor (sets all to 0), parameterized constructor, copy constructor, getter methods, and\ncalculateVolume().",
     "taskDetails": "Design class `Box`:\n- Private fields: `private int length`, `private int breadth`, `private int height`\n- Default constructor `Box()`: sets length, breadth, height to 0\n- Parameterized constructor `Box(int length, int breadth, int height)`\n- Copy constructor `Box(Box b)`\n- Getter methods: `getLength()`, `getBreadth()`, `getHeight()`\n- Volume calculation: `public long calculateVolume()` returning `(long) length * breadth * height`."
   },
   {
@@ -798,7 +802,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Date {\nprivate int month;\nprivate int date;\n//  Default Constructor: initializes month = 1, date = 1 (January 1st)\npublic Date() {\nthis.month = 1;\nthis.date = 1;\n}\n//  Parameterized Constructor\npublic Date(int m, int d) {\nthis.month = m;\nthis.date = d;\n}\n//  Returns days in the current month (non-leap year)\npublic int daysInMonth() {\nswitch (month) {\ncase 2:\nreturn 28;\ncase 4: case 6: case 9: case 11:\nreturn 30;\ndefault:\nreturn 31;\n}\n}\n//  Returns current day value\npublic int getDay() {\nreturn date;\n}\n//  Returns current month value\npublic int getMonth() {\nreturn month;\n}\n//  Advances date by 1 calendar day\npublic void nextDay() {\n\n\n\nif (date < daysInMonth()) {\ndate++;\n} else {\ndate = 1;\nif (month == 12) {\nmonth = 1;\n} else {\nmonth++;\n}\n}\n}\n}",
-    "scenario": "A digital scheduling calendar manages non-leap year calendar dates. The class encapsulates date increments, handling variable month days and year-end rollover.",
+    "scenario": "A Date object stores and manages information about a specific month and day (non-leap year). Encapsulate data\nwith default constructor (1/1), parameterized constructor (m, d), daysInMonth(), getDay(), getMonth(), and\nnextDay() which advances date by 1 and wraps at month-end.",
     "taskDetails": "Design class `Date`:\n- Private fields: `private int month`, `private int date`\n- Default constructor `Date()`: initializes to January 1 (`month = 1, date = 1`)\n- Parameterized constructor `Date(int m, int d)`\n- Method `public int daysInMonth()`: returns 28 for Feb, 30 for Apr/Jun/Sep/Nov, 31 for others\n- Getters: `getDay()`, `getMonth()`\n- Method `public void nextDay()`: advances date by 1. If date exceeds days in month, reset date to 1 and advance month (if month > 12, reset to 1)."
   },
   {
@@ -823,7 +827,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Employee {\nprivate int e_Id;\nprivate String name;\nprivate int[] salary = new int[6];\npublic void getValues(int id, String name, int[] salary) {\nthis.e_Id = id;\nthis.name = name;\nfor (int i = 0; i < 6; i++) {\nthis.salary[i] = salary[i];\n}\n}\npublic void printValues() {\nSystem.out.println(e_Id);\nSystem.out.println(name);\nfor (int i = 0; i < 6; i++) {\nSystem.out.print(salary[i] + \" \");\n}\nSystem.out.println();\n}\npublic int calTotalSalary() {\nint total = 0;\nfor (int s : salary) {\ntotal += s;\n}\nreturn total;\n}\npublic int maxSalary() {\nint maxIndex = 0;\nfor (int i = 1; i < salary.length; i++) {\nif (salary[i] > salary[maxIndex]) {\nmaxIndex = i;\n}\n}\nreturn maxIndex + 1;\n}\n\n\n\n}",
-    "scenario": "A corporate HR payroll auditor tracks bi-annual compensation histories for staff members across six consecutive working months.",
+    "scenario": "Design Employee class with private fields: e_Id, name, salary[6]. Implement getValues(id, name, salary),\nprintValues(), calTotalSalary() returning total salary over 6 months, and maxSalary() returning the month (1-6) with\nmaximum salary.",
     "taskDetails": "Design class `Employee`:\n- Private fields: `private int e_Id`, `private String name`, `private int[] salary = new int[6]`\n- Method `public void getValues(int id, String name, int[] salary)`: sets fields\n- Method `public void printValues()`: prints `e_Id`, `name`, and 6 space-separated salaries\n- Method `public int calTotalSalary()`: returns sum of 6 months' salary\n- Method `public int maxSalary()`: returns 1-based month index (1 to 6) having the highest salary."
   },
   {
@@ -848,7 +852,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.Scanner;\nclass Tricycle {\nprivate int speed;\npublic Tricycle() {\nthis.speed = 5;\n}\npublic Tricycle(Tricycle t) {\nthis.speed = t.speed;\n}\npublic void setSpeed(int s) {\nthis.speed = s;\n}\npublic int getSpeed() {\nreturn speed;\n}\npublic void incr() {\nspeed++;\n}\npublic void brake() {\nspeed--;\n}\n}",
-    "scenario": "An IoT velocity controller on a smart tricycle monitors vehicle acceleration and deceleration, enforcing safe minimum braking thresholds.",
+    "scenario": "Create a class Tricycle with private data member speed. Provide default constructor (speed = 5), copy constructor,\nsetSpeed, getSpeed, incr() (speed++), and brake() (speed--).",
     "taskDetails": "Design class `Tricycle`:\n- Private field: `private int speed`\n- Default constructor `Tricycle()`: sets `speed = 5`\n- Copy constructor `Tricycle(Tricycle t)`: copies `t.speed`\n- Setter and getter: `setSpeed(int s)`, `getSpeed()`\n- Acceleration: `public void incr()` increments speed by 1\n- Braking: `public void brake()` decrements speed by 1 (speed cannot be negative)."
   },
   {
@@ -873,7 +877,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\nimport java.util.Arrays;\nclass Student {\nprivate int studentId;\nprivate String name;\nprivate int[] marks = new int[5];\npublic Student(int studentId, String name, int[] marks) {\nthis.studentId = studentId;\nthis.name = name;\nfor (int i = 0; i < 5; i++) {\nthis.marks[i] = marks[i];\n}\n}\npublic void printValues() {\nSystem.out.println(studentId);\nSystem.out.println(name);\nfor (int i = 0; i < 5; i++) {\nSystem.out.print(marks[i] + \" \");\n}\nSystem.out.println();\n}\npublic int calTotalMarks() {\nint total = 0;\nfor (int mark : marks) {\ntotal += mark;\n}\nreturn total;\n}\npublic int secondMaxMarks() {\nArrays.sort(marks);\nreturn marks[marks.length - 2];\n}\n}",
-    "scenario": "An academic grading engine manages 5 subject marks per student, computing cumulative score and ranking the second highest score achieved.",
+    "scenario": "Design Student class with studentId, name, marks[5]. Implement parameterized constructor, printValues(),\ncalTotalMarks(), and secondMaxMarks() which sorts marks and returns the second highest mark\n(marks[marks.length - 2]).",
     "taskDetails": "Design class `Student`:\n- Private fields: `private int studentId`, `private String name`, `private int[] marks = new int[5]`\n- Constructor `Student(int studentId, String name, int[] marks)`\n- Method `public void printValues()`: prints ID, name, and 5 marks space-separated\n- Method `public int calTotalMarks()`: returns sum of 5 marks\n- Method `public int secondMaxMarks()`: returns the second largest marks value among the 5 subjects."
   },
   {
@@ -898,7 +902,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\nclass Countnumber {\npublic int countNumber(int[] arr, int n) {\nint totalSum = 0;\nfor (int num : arr) {\ntotalSum += num;\n}\nint count = 0;\ntry {\nfor (int i = 0; i < n; i++) {\nint remainingSum = totalSum - arr[i];\nif (remainingSum % arr[i] == 0) {\ncount++;\n}\n}\n} catch (ArithmeticException e) {\nSystem.out.println(e);\nreturn 1;\n}\nreturn count;\n}\n}",
-    "scenario": "A mathematical balancing challenge checks whether each element in an array divides the sum of all other elements in the array.",
+    "scenario": "Given an integer array arr, for each element calculate remainingSum = totalSum - arr[i]. If remainingSum % arr[i]\n== 0, increment count. Handle division by zero using ArithmeticException (prints e and returns 1).",
     "taskDetails": "In class `Countnumber`, implement method:\n`public int countNumber(int[] arr, int n)`\n- Calculate `totalSum` of the array.\n- For each element `arr[i]`, calculate `remainingSum = totalSum - arr[i]`.\n- Check if `remainingSum % arr[i] == 0`. Handle division by zero with `try-catch` catching `ArithmeticException`.\n- Return the total count of valid elements."
   },
   {
@@ -923,7 +927,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\n// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n//  Write Your Code Here\nprivate String msg;\npublic CustomException(String message) {\nmsg = message;\n}\npublic String getMessage() {\nreturn msg;\n}\n}\n// DO NOT CHANGE CLASS NAME\nclass Main {\nstatic int power(int num, int exp) throws CustomException {\n//  Write Your Code Here\nif(num < 0 || exp < 0) {\nthrow new CustomException(\"Negative numbers not allowed\");\n} else if(num == 0 && exp == 0) {\nthrow new CustomException(\"Both can never be zero\");\n} else {\nreturn (int) Math.pow(num, exp);\n}\n}\n}",
-    "scenario": "A mathematical server calculates powers of numbers. Input parameters outside the valid positive domain must be trapped using a custom diagnostic exception.",
+    "scenario": "Calculate num raised to power exp (num^exp). Use CustomException to handle invalid inputs: negative numbers\n(\"Negative numbers not allowed\"), or both zero (\"Both can never be zero\").",
     "taskDetails": "1. Create `CustomException extends Exception`:\n   - Field: `private String msg`\n   - Constructor: `public CustomException(String message)`\n   - Method: `public String getMessage()` returning `msg`.\n2. In class `Main`, implement method:\n   `static long power(int n, int p) throws CustomException`\n   - If `n < 0 || p < 0`, throw `CustomException(\"Negative numbers not allowed\")`.\n   - If `n == 0 && p == 0`, throw `CustomException(\"Both can never be zero\")`.\n   - Otherwise, return `(long) Math.pow(n, p)`."
   },
   {
@@ -948,7 +952,7 @@
       }
     ],
     "solCode": "UTF-8\nimport java.util.*;\npublic class Main {\npublic static int calculateAverage(int[] arr, int n) {\nint sum = 0;\nfor(int i = 0; i < arr.length; i++){\nsum += arr[i];\n}\ntry{\nreturn sum/n;\n}catch(ArithmeticException e){\nSystem.out.println(e);\nreturn -1;\n}\n}\n}",
-    "scenario": "A classroom grading system computes average student marks. When an empty dataset is submitted (n = 0), the system must intercept division by zero via try-catch.",
+    "scenario": "Calculate average of student marks: sum / n. Use try-catch to catch ArithmeticException (division by zero if n ==\n0), print e and return -1.",
     "taskDetails": "In class `Main`, implement method:\n`public static int calculateAverage(int[] arr, int n)`\n- Calculate sum of array elements.\n- In a `try` block, compute `sum / n`.\n- In `catch (ArithmeticException e)`, print `e` and return `-1`."
   },
   {

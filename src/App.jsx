@@ -972,34 +972,20 @@ export default function App() {
                     </span>
                   </div>
 
-                  {/* Box 1: Scenario & Context */}
-                  <div className="section-box scenario-card">
-                    <div className="section-title" style={{ color: '#38bdf8' }}>
-                      <Sparkles size={15} color="#38bdf8" /> Scenario & Problem Context
+                  {/* Single Unified Problem Statement Box */}
+                  <div className="section-box">
+                    <div className="section-title">
+                      <FileText size={15} color="#38bdf8" /> Problem Statement
+                      {activeVersion && (
+                        <span style={{ fontSize: '11px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '2px 8px', borderRadius: '4px', fontWeight: 600, marginLeft: 'auto' }}>
+                          {activeVersion.shortLabel || activeVersion.name}
+                        </span>
+                      )}
                     </div>
-                    <div className="problem-text">
-                      {activeVersion?.scenario || currentQuestion.scenario || currentQuestion.description}
+                    <div className="problem-text" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: '#e2e8f0', fontSize: '14px' }}>
+                      {activeVersion?.description || currentQuestion.description}
                     </div>
                   </div>
-
-                  {/* Box 2: Task & Implementation Requirements */}
-                  {(activeVersion?.taskDetails || currentQuestion.taskDetails) && (
-                    <div className="section-box task-card">
-                      <div className="section-title" style={{ color: '#34d399', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <CheckSquare size={15} color="#34d399" /> Task & Implementation Requirements
-                        </span>
-                        {activeVersion && (
-                          <span style={{ fontSize: '11px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
-                            {activeVersion.shortLabel || activeVersion.name}
-                          </span>
-                        )}
-                      </div>
-                      <div className="problem-text" style={{ color: '#f1f5f9' }}>
-                        {activeVersion?.taskDetails || currentQuestion.taskDetails}
-                      </div>
-                    </div>
-                  )}
 
                   <div className="section-box">
                     <div className="section-title" style={{ color: '#818cf8' }}>
@@ -1007,7 +993,10 @@ export default function App() {
                     </div>
                     <div style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.6 }}>
                       <p style={{ marginBottom: '8px' }}><strong style={{ color: '#a5b4fc' }}>Input:</strong> {currentQuestion.inputFormat}</p>
-                      <p><strong style={{ color: '#a5b4fc' }}>Output:</strong> {currentQuestion.outputFormat}</p>
+                      <p style={{ marginBottom: currentQuestion.constraints ? '8px' : '0' }}><strong style={{ color: '#a5b4fc' }}>Output:</strong> {currentQuestion.outputFormat}</p>
+                      {currentQuestion.constraints && (
+                        <p><strong style={{ color: '#a5b4fc' }}>Constraints:</strong> {currentQuestion.constraints}</p>
+                      )}
                     </div>
                   </div>
 
