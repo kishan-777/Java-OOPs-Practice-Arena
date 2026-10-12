@@ -11,8 +11,8 @@
     "sampleInput": "2 3",
     "sampleOutput": "8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    // Define attributes and constructor here\n\n    public String getMessage() {\n        // Write your code here\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
-    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    // Define attributes and constructor here\n\n    public String getMessage() {\n        // Write your code here\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    private String msg;\n\n    public CustomException(String message) {\n        msg = message;\n    }\n\n    public String getMessage() {\n        return msg;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
+    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    private String msg;\n\n    public CustomException(String message) {\n        msg = message;\n    }\n\n    public String getMessage() {\n        return msg;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int num = sc.nextInt();\n            int exp = sc.nextInt();\n            try {\n                System.out.println(Main.power(num, exp));\n            } catch (CustomException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}",
     "testCases": [
       {
@@ -44,8 +44,8 @@
     "sampleInput": "Arun123",
     "sampleOutput": "1",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "class PasswordException extends Exception {\n    public PasswordException() {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "class PasswordException extends Exception {\n    public PasswordException() {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass PasswordException extends Exception {\n    PasswordException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass PasswordException extends Exception {\n    PasswordException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
     "testCases": [
       {
@@ -77,8 +77,8 @@
     "sampleInput": "user@chitkara.edu",
     "sampleOutput": "1",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "class EmailException extends Exception {\n    public EmailException() {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "class EmailException extends Exception {\n    public EmailException() {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass EmailException extends Exception {\n    EmailException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass EmailException extends Exception {\n    EmailException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String email = sc.next();\n            Main.isValidEmail(email);\n        }\n    }\n}",
     "testCases": [
       {
@@ -110,8 +110,8 @@
     "sampleInput": "2 3",
     "sampleOutput": "8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "class MyException extends Exception {\n    // Define attributes and constructor here\n\n    public MyException(int code) {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "class MyException extends Exception {\n    // Define attributes and constructor here\n\n    public MyException(int code) {\n        // Write your code here\n    }\n}\n\npublic class Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass MyException extends Exception {\n    int code;\n\n    public MyException(int code) {\n        this.code = code;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass MyException extends Exception {\n    int code;\n\n    public MyException(int code) {\n        this.code = code;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int p = sc.nextInt();\n            Main.power(n, p);\n        }\n    }\n}",
     "testCases": [
       {
@@ -143,8 +143,8 @@
     "sampleInput": "Pass1234",
     "sampleOutput": "Valid password.",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "import java.util.Scanner;\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "import java.util.Scanner;\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
     "testCases": [
       {
@@ -913,8 +913,8 @@
     "sampleInput": "Sample input provided in description.",
     "sampleOutput": "Sample output provided in description.",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    // Define attributes and constructor here\n\n    public String getMessage() {\n        // Write your code here\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static long power(int n, int p) throws CustomException {\n        // Write your code here\n    }\n}",
-    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    // Define attributes and constructor here\n\n    public String getMessage() {\n        // Write your code here\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static long power(int n, int p) throws CustomException {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    private String msg;\n\n    public CustomException(String message) {\n        msg = message;\n    }\n\n    public String getMessage() {\n        return msg;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static long power(int n, int p) throws CustomException {\n        // Write your code here\n    }\n}",
+    "standardStarter": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    private String msg;\n\n    public CustomException(String message) {\n        msg = message;\n    }\n\n    public String getMessage() {\n        return msg;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static long power(int n, int p) throws CustomException {\n        // Write your code here\n    }\n}",
     "footerCode": "",
     "testCases": [
       {
@@ -938,8 +938,8 @@
     "sampleInput": "Sample input provided in description.",
     "sampleOutput": "Sample output provided in description.",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "standardStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n}",
     "footerCode": "",
     "testCases": [
       {
