@@ -1870,75 +1870,99 @@
     "title": "Rectangle Area",
     "category": "Classes & Objects",
     "difficulty": "Medium",
-    "description": "Implement the solution for: Rectangle Area.\nSample driver usage:\nRectangle r = new Rectangle(10, 5);\nSystem.out.println(r.area());",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "Rectangle r = new Rectangle(10, 5);",
+    "description": "Design a class named Rectangle to represent a rectangle and calculate its area.\n\nImplementation Details:\n1. Fields / Attributes:\n   - int length: represents the length of the rectangle.\n   - int width: represents the width of the rectangle.\n2. Constructor:\n   - public Rectangle(int length, int width): initializes the length and width.\n3. Methods:\n   - public int area(): returns the area of the rectangle (length * width).\n   - public int getArea(): returns the area of the rectangle.",
+    "inputFormat": "A single line containing length and width separated by space.",
+    "outputFormat": "Single integer representing area.",
+    "constraints": "1 <= length, width <= 10^5",
+    "sampleInput": "10 5",
     "sampleOutput": "50",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "class Rectangle {\n    // Define attributes here\n\n    public Rectangle(int length, int breadth) {\n        // Write your code here\n    }\n\n    public int getArea() {\n        // Write your code here\n    }\n}",
-    "standardStarter": "class Rectangle {\n    // Define attributes here\n\n    public Rectangle(int length, int breadth) {\n        // Write your code here\n    }\n\n    public int getArea() {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "class Rectangle {\n    // Declare attributes\n    int length;\n    int width;\n\n    // Parameterized constructor\n    public Rectangle(int length, int width) {\n        // Write your code here\n    }\n\n    // Method to calculate area\n    public int area() {\n        // Write your code here\n    }\n\n    public int getArea() {\n        return area();\n    }\n}",
+    "standardStarter": "class Rectangle {\n    // Declare attributes\n    int length;\n    int width;\n\n    // Parameterized constructor\n    public Rectangle(int length, int width) {\n        // Write your code here\n    }\n\n    // Method to calculate area\n    public int area() {\n        // Write your code here\n    }\n\n    public int getArea() {\n        return area();\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int length = sc.nextInt();\n            int width = sc.nextInt();\n            Rectangle r = new Rectangle(length, width);\n            System.out.println(r.area());\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "10 5",
+        "output": "50"
+      },
+      {
+        "input": "20 15",
+        "output": "300"
+      },
+      {
+        "input": "7 7",
+        "output": "49"
       }
     ],
-    "solCode": "// Main demonstration\n// Rectangle r = new Rectangle(10, 5);\nSystem.out.println(r.area());\n\n// Solution implementation\nclass Rectangle {\nint length;\nint width;\nRectangle(int length, int width) {\nthis.length = length;\nthis.width = width;\n}\nint area() {\nreturn length * width;\n}\n}",
-    "scenario": "Rectangle Area.\nSample driver usage:\nRectangle r = new Rectangle(10, 5);\nSystem.out.println(r.area());",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
+    "solCode": "class Rectangle {\n    int length;\n    int width;\n\n    public Rectangle(int length, int width) {\n        this.length = length;\n        this.width = width;\n    }\n\n    public int area() {\n        return length * width;\n    }\n\n    public int getArea() {\n        return area();\n    }\n}",
+    "scenario": "Design a class named Rectangle to represent a rectangle and calculate its area.\n\nImplementation Details:\n1. Fields / Attributes:\n   - int length: represents the length of the rectangle.\n   - int width: represents the width of the rectangle.\n2. Constructor:\n   - public Rectangle(int length, int width): initializes the length and width.\n3. Methods:\n   - public int area(): returns the area of the rectangle (length * width).\n   - public int getArea(): returns the area of the rectangle.",
+    "taskDetails": "Design a class named Rectangle to represent a rectangle and calculate its area.\n\nImplementation Details:\n1. Fields / Attributes:\n   - int length: represents the length of the rectangle.\n   - int width: represents the width of the rectangle.\n2. Constructor:\n   - public Rectangle(int length, int width): initializes the length and width.\n3. Methods:\n   - public int area(): returns the area of the rectangle (length * width).\n   - public int getArea(): returns the area of the rectangle."
   },
   {
     "id": "68",
     "title": "Bank Account",
     "category": "Classes & Objects",
     "difficulty": "Medium",
-    "description": "Implement the solution for: Bank Account.\nSample driver usage:\nBankAccount account = new BankAccount(\"Himanshu\", 10000);\naccount.deposit(5000);\nSystem.out.println(account.getBalance());",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "BankAccount account = new BankAccount(\"Himanshu\", 10000); account.deposit(5000);",
+    "description": "Design a class named BankAccount to model a basic bank account with deposit, withdrawal, and balance tracking operations.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the account holder's name.\n   - double balance: represents the current account balance.\n2. Constructor:\n   - public BankAccount(String name, double balance): initializes the account holder's name and opening balance.\n3. Methods:\n   - public void deposit(double amount): adds amount to the current balance.\n   - public void withdraw(double amount): deducts amount from the balance if amount <= balance, otherwise prints \"Insufficient Balance\".\n   - public double getBalance(): returns the current balance.",
+    "inputFormat": "Name, opening balance, deposit amount, and withdrawal amount across lines.",
+    "outputFormat": "Final balance as double.",
+    "constraints": "balance >= 0, depositAmount >= 0, withdrawAmount >= 0",
+    "sampleInput": "Himanshu\n10000\n5000\n0",
     "sampleOutput": "15000.0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "class BankAccount {\n    // Define attributes here\n\n    public BankAccount(String accountNumber, double balance) {\n        // Write your code here\n    }\n\n    public void deposit(double amount) {\n        // Write your code here\n    }\n\n    public void withdraw(double amount) {\n        // Write your code here\n    }\n\n    public double getBalance() {\n        // Write your code here\n    }\n}",
-    "standardStarter": "class BankAccount {\n    // Define attributes here\n\n    public BankAccount(String accountNumber, double balance) {\n        // Write your code here\n    }\n\n    public void deposit(double amount) {\n        // Write your code here\n    }\n\n    public void withdraw(double amount) {\n        // Write your code here\n    }\n\n    public double getBalance() {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "class BankAccount {\n    // Declare attributes\n    String name;\n    double balance;\n\n    // Parameterized constructor\n    public BankAccount(String name, double balance) {\n        // Write your code here\n    }\n\n    // Method to deposit money\n    public void deposit(double amount) {\n        // Write your code here\n    }\n\n    // Method to withdraw money\n    public void withdraw(double amount) {\n        // Write your code here\n    }\n\n    // Method to get current balance\n    public double getBalance() {\n        // Write your code here\n    }\n}",
+    "standardStarter": "class BankAccount {\n    // Declare attributes\n    String name;\n    double balance;\n\n    // Parameterized constructor\n    public BankAccount(String name, double balance) {\n        // Write your code here\n    }\n\n    // Method to deposit money\n    public void deposit(double amount) {\n        // Write your code here\n    }\n\n    // Method to withdraw money\n    public void withdraw(double amount) {\n        // Write your code here\n    }\n\n    // Method to get current balance\n    public double getBalance() {\n        // Write your code here\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            double balance = sc.nextDouble();\n            double depositAmt = sc.nextDouble();\n            double withdrawAmt = sc.nextDouble();\n\n            BankAccount account = new BankAccount(name, balance);\n            account.deposit(depositAmt);\n            if (withdrawAmt > 0) {\n                account.withdraw(withdrawAmt);\n            }\n            System.out.println(account.getBalance());\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "Himanshu\n10000\n5000\n0",
+        "output": "15000.0"
+      },
+      {
+        "input": "Sneha\n20000\n10000\n5000",
+        "output": "25000.0"
+      },
+      {
+        "input": "Rahul\n5000\n1000\n7000",
+        "output": "Insufficient Balance\n6000.0"
       }
     ],
-    "solCode": "// Main demonstration\n// BankAccount account = new BankAccount(\"Himanshu\", 10000);\naccount.deposit(5000);\nSystem.out.println(account.getBalance());\n\n// Solution implementation\nclass BankAccount {\nString name;\ndouble balance;\nBankAccount(String name, double balance) {\nthis.name = name;\nthis.balance = balance;\n}\nvoid deposit(double amount) {\nbalance = balance + amount;\n}\ndouble getBalance() {\nreturn balance;\n}\n}\n▶ Output\n15000.0",
-    "scenario": "Bank Account.\nSample driver usage:\nBankAccount account = new BankAccount(\"Himanshu\", 10000);\naccount.deposit(5000);\nSystem.out.println(account.getBalance());",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
+    "solCode": "class BankAccount {\n    String name;\n    double balance;\n\n    public BankAccount(String name, double balance) {\n        this.name = name;\n        this.balance = balance;\n    }\n\n    public void deposit(double amount) {\n        this.balance += amount;\n    }\n\n    public void withdraw(double amount) {\n        if (amount <= this.balance) {\n            this.balance -= amount;\n        } else {\n            System.out.println(\"Insufficient Balance\");\n        }\n    }\n\n    public double getBalance() {\n        return this.balance;\n    }\n}",
+    "scenario": "Design a class named BankAccount to model a basic bank account with deposit, withdrawal, and balance tracking operations.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the account holder's name.\n   - double balance: represents the current account balance.\n2. Constructor:\n   - public BankAccount(String name, double balance): initializes the account holder's name and opening balance.\n3. Methods:\n   - public void deposit(double amount): adds amount to the current balance.\n   - public void withdraw(double amount): deducts amount from the balance if amount <= balance, otherwise prints \"Insufficient Balance\".\n   - public double getBalance(): returns the current balance.",
+    "taskDetails": "Design a class named BankAccount to model a basic bank account with deposit, withdrawal, and balance tracking operations.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the account holder's name.\n   - double balance: represents the current account balance.\n2. Constructor:\n   - public BankAccount(String name, double balance): initializes the account holder's name and opening balance.\n3. Methods:\n   - public void deposit(double amount): adds amount to the current balance.\n   - public void withdraw(double amount): deducts amount from the balance if amount <= balance, otherwise prints \"Insufficient Balance\".\n   - public double getBalance(): returns the current balance."
   },
   {
     "id": "69",
     "title": "Product Discount",
     "category": "Classes & Objects",
     "difficulty": "Medium",
-    "description": "Implement the solution for: Product Discount.\nSample driver usage:\nProduct p = new Product(\"Laptop\", 50000);\nSystem.out.println(p.finalPrice(10));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "Product p = new Product(\"Laptop\", 50000); p.finalPrice(10);",
+    "description": "Design a class named Product to represent a commercial item and calculate its final price after applying a percentage discount.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the name of the product.\n   - double price: represents the original price of the product.\n2. Constructor:\n   - public Product(String name, double price): initializes the product name and original price.\n3. Methods:\n   - public double finalPrice(double discount): calculates and returns the final price after discount percentage.\n     Formula: discountAmount = (price * discount) / 100.0, finalPrice = price - discountAmount.",
+    "inputFormat": "Product name, original price, and discount percentage across lines.",
+    "outputFormat": "Final price after discount as double.",
+    "constraints": "price > 0, 0 <= discount <= 100",
+    "sampleInput": "Laptop\n50000\n10",
     "sampleOutput": "45000.0",
-    "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static double calculateFinalPrice(double price, double discount) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static double calculateFinalPrice(double price, double discount) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n",
+    "leetcodeStarter": "class Product {\n    // Declare attributes\n    String name;\n    double price;\n\n    // Parameterized constructor\n    public Product(String name, double price) {\n        // Write your code here\n    }\n\n    // Method to calculate final discounted price\n    public double finalPrice(double discount) {\n        // Write your code here\n    }\n}",
+    "standardStarter": "class Product {\n    // Declare attributes\n    String name;\n    double price;\n\n    // Parameterized constructor\n    public Product(String name, double price) {\n        // Write your code here\n    }\n\n    // Method to calculate final discounted price\n    public double finalPrice(double discount) {\n        // Write your code here\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            double price = sc.nextDouble();\n            double discount = sc.nextDouble();\n\n            Product p = new Product(name, price);\n            System.out.println(p.finalPrice(discount));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "Laptop\n50000\n10",
+        "output": "45000.0"
+      },
+      {
+        "input": "Smartphone\n20000\n25",
+        "output": "15000.0"
+      },
+      {
+        "input": "Headphones\n2500\n0",
+        "output": "2500.0"
       }
     ],
-    "solCode": "// Main demonstration\n// Product p = new Product(\"Laptop\", 50000);\nSystem.out.println(p.finalPrice(10));\n\n// Solution implementation\nclass Product {\nString name;\ndouble price;\nProduct(String name, double price) {\nthis.name = name;\nthis.price = price;\n}\ndouble finalPrice(double discount) {\ndouble discountAmount = price * discount / 100;\nreturn price - discountAmount;\n}\n}\n▶ Output\n45000.0\n⭐Additional Practice\nA1. Find Maximum in ArrayList\nEasy\nWrite a function that takes an ArrayList<Integer> and returns the maximum element.\nMain.java\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(25); list.add(7);\nlist.add(40); list.add(15);\nSystem.out.println(findMax(list));\nSolution.java\nstatic int findMax(ArrayList<Integer> list) {\nint max = list.get(0);\nfor (int x : list) {\nif (x > max) {\nmax = x;\n}\n}\nreturn max;\n}\n▶ Output\n40\nA2. Count Even Numbers in ArrayList\nEasy\nReturn the number of even elements.\nMain.java\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(15); list.add(20);\nlist.add(7); list.add(8);\nSystem.out.println(countEven(list));\nSolution.java\nstatic int countEven(ArrayList<Integer> list) {\nint count = 0;\nfor (int x : list) {\nif (x % 2 == 0) {\ncount++;\n}\n}\nreturn count;\n}\nA3. Reverse an ArrayList\nEasy\nReturn the ArrayList in reverse order.\nMain.java\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(reverseList(list));\nSolution.java\nstatic ArrayList<Integer> reverseList(ArrayList<Integer> list) {\nArrayList<Integer> result = new ArrayList<>();\nfor (int i = list.size() - 1; i >= 0; i--) {\nresult.add(list.get(i));\n}\nreturn result;\n}\nA4. Remove Duplicates\nEasy / Medium\nRemove duplicate elements from an ArrayList.\nMain.java\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(10);\nlist.add(30); list.add(20);\nSystem.out.println(removeDuplicates(list));\nSolution.java\nstatic ArrayList<Integer> removeDuplicates(ArrayList<Integer> list) {\nArrayList<Integer> result = new ArrayList<>();\nfor (int x : list) {\nif (!result.contains(x)) {\nresult.add(x);\n}\n}\nreturn result;\n}\n▶ Output\n[10, 20, 30]\nA5. Count Frequency Using HashMap\nMedium\nReturn the frequency of every number.\nMain.java\nint[] arr = {10, 20, 10, 30, 20, 10};\nSystem.out.println(frequency(arr));\nSolution.java\nstatic HashMap<Integer, Integer> frequency(int[] arr) {\nHashMap<Integer, Integer> map = new HashMap<>();\nfor (int x : arr) {\nmap.put(x, map.getOrDefault(x, 0) + 1);\n}\nreturn map;\n}\n▶ Output\n{10=3, 20=2, 30=1}\nLogic: map.getOrDefault(x, 0) -> if x exists, get its value, otherwise use 0\nA6. First Non-Repeating Character\nMedium\nReturn the first character that appears only once.\nMain.java\nString str = \"aabbcde\";\nSystem.out.println(firstNonRepeating(str));\nSolution.java\nstatic char firstNonRepeating(String str) {\nHashMap<Character, Integer> map = new HashMap<>();\nfor (char ch : str.toCharArray()) {\nmap.put(ch, map.getOrDefault(ch, 0) + 1);\n}\nfor (char ch : str.toCharArray()) {\nif (map.get(ch) == 1) {\nreturn ch;\n}\n}\nreturn '-';\n}\n▶ Output\nc\nA7. Reverse a String\nEasy\nMain.java\nString str = \"hello\";\nSystem.out.println(reverse(str));\nSolution.java\nstatic String reverse(String str) {\nString result = \"\";\nfor (int i = str.length() - 1; i >= 0; i--) {\nresult += str.charAt(i);\n}\nreturn result;\n}\n▶ Output\nolleh\nA8. Check Palindrome\nEasy\nCheck whether a string reads the same from both sides. (Solution was cut off in the source notes — finish it as practice.)\nMain.java\nString str = \"madam\";\nSystem.out.println(isPalindrome(str));\nSolution.java\nstatic boolean isPalindrome(String str) {\nint left = 0;\n// .... continue this yourself as revision practice\n}\n— end of revision set —",
-    "scenario": "Product Discount.\nSample driver usage:\nProduct p = new Product(\"Laptop\", 50000);\nSystem.out.println(p.finalPrice(10));",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
+    "solCode": "class Product {\n    String name;\n    double price;\n\n    public Product(String name, double price) {\n        this.name = name;\n        this.price = price;\n    }\n\n    public double finalPrice(double discount) {\n        double discountAmount = (price * discount) / 100.0;\n        return price - discountAmount;\n    }\n}",
+    "scenario": "Design a class named Product to represent a commercial item and calculate its final price after applying a percentage discount.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the name of the product.\n   - double price: represents the original price of the product.\n2. Constructor:\n   - public Product(String name, double price): initializes the product name and original price.\n3. Methods:\n   - public double finalPrice(double discount): calculates and returns the final price after discount percentage.\n     Formula: discountAmount = (price * discount) / 100.0, finalPrice = price - discountAmount.",
+    "taskDetails": "Design a class named Product to represent a commercial item and calculate its final price after applying a percentage discount.\n\nImplementation Details:\n1. Fields / Attributes:\n   - String name: represents the name of the product.\n   - double price: represents the original price of the product.\n2. Constructor:\n   - public Product(String name, double price): initializes the product name and original price.\n3. Methods:\n   - public double finalPrice(double discount): calculates and returns the final price after discount percentage.\n     Formula: discountAmount = (price * discount) / 100.0, finalPrice = price - discountAmount."
   },
   {
     "id": "70",
