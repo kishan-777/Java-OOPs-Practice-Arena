@@ -143,35 +143,50 @@ export default function App() {
     return new Set();
   });
 
-  const DATASET_VERSION = 'v7_dual_approach_system';
+  const isSyncInitialized = useRef(false);
 
   useEffect(() => {
-    // Check if dataset was updated to avoid false pre-tick marks from old submissions
-    try {
-      if (localStorage.getItem('java_oops_dataset_version') !== DATASET_VERSION) {
-        localStorage.removeItem('java_oops_solved');
-        localStorage.removeItem('java_oops_submissions');
-        localStorage.removeItem('java_oops_drafts');
-        localStorage.setItem('java_oops_dataset_version', DATASET_VERSION);
-        setSolvedQuestions(new Set());
-        setSubmissionsMap({});
-        setDraftsMap({});
-      }
-    } catch(e) {}
-
-    fetch('/src/data/questions.json')
-      .then(res => res.json())
-      .then(data => {
+    Promise.all([
+      fetch('/src/data/questions.json').then(res => res.json()),
+      fetch('http://localhost:3001/api/sync-user-code').then(res => res.json()).catch(() => null)
+    ])
+      .then(([data, serverProgress]) => {
         setQuestions(data);
         const validQIdx = Math.min(currentQIndex, Math.max(0, data.length - 1));
         setCurrentQIndex(validQIdx);
 
-        // Restore solved checkmarks ONLY for questions with passed submissions in this dataset
-        const savedSubs = localStorage.getItem('java_oops_submissions');
-        const subsMap = savedSubs ? JSON.parse(savedSubs) : {};
+        let localDrafts = {};
+        let localSubs = {};
+        let localNotes = {};
+        try {
+          localDrafts = JSON.parse(localStorage.getItem('java_oops_drafts') || '{}');
+          localSubs = JSON.parse(localStorage.getItem('java_oops_submissions') || '{}');
+          localNotes = JSON.parse(localStorage.getItem('java_oops_notes') || '{}');
+        } catch (e) {}
+
+        const serverDrafts = serverProgress?.drafts || {};
+        const serverSubs = serverProgress?.submissions || {};
+        const serverNotes = serverProgress?.notes || {};
+
+        // Merge: server work is merged with local, preserving completed questions across devices
+        const mergedDrafts = { ...serverDrafts, ...localDrafts };
+        const mergedSubs = { ...serverSubs, ...localSubs };
+        const mergedNotes = { ...serverNotes, ...localNotes };
+
+        setDraftsMap(mergedDrafts);
+        setSubmissionsMap(mergedSubs);
+        setNotesMap(mergedNotes);
+
+        try {
+          localStorage.setItem('java_oops_drafts', JSON.stringify(mergedDrafts));
+          localStorage.setItem('java_oops_submissions', JSON.stringify(mergedSubs));
+          localStorage.setItem('java_oops_notes', JSON.stringify(mergedNotes));
+        } catch (e) {}
+
+        // Restore solved checkmarks for questions with passed submissions
         const passedIds = [];
         data.forEach(q => {
-          const list = subsMap[q.id] || [];
+          const list = mergedSubs[q.id] || [];
           if (list.some(s => s.success === true || s.allPassed === true)) {
             passedIds.push(Number(q.id));
           }
@@ -184,11 +199,14 @@ export default function App() {
 
         if (data.length > 0) {
           const q = data[validQIdx];
-          const savedDraft = draftsMap[q.id];
+          const savedDraft = mergedDrafts[q.id];
           setCode(savedDraft !== undefined ? savedDraft : (q.leetcodeStarter || ''));
+          setCurrentNote(mergedNotes[q.id] || '');
         }
+
+        isSyncInitialized.current = true;
       })
-      .catch(err => console.error('Error loading questions:', err));
+      .catch(err => console.error('Error loading questions or user progress:', err));
   }, []);
 
   // Save session states to localStorage
@@ -209,6 +227,7 @@ export default function App() {
   }, [activeTab]);
 
   useEffect(() => {
+    if (!isSyncInitialized.current) return;
     localStorage.setItem('java_oops_drafts', JSON.stringify(draftsMap));
     try {
       fetch('http://localhost:3001/api/sync-user-code', {
@@ -216,11 +235,12 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           drafts: draftsMap,
-          submissions: submissionsMap
+          submissions: submissionsMap,
+          notes: notesMap
         })
       }).catch(() => {});
     } catch(e) {}
-  }, [draftsMap, submissionsMap]);
+  }, [draftsMap, submissionsMap, notesMap]);
 
   useEffect(() => {
     localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(submittedMcqs));

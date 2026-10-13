@@ -24,6 +24,12 @@ if %errorlevel% neq 0 (
     echo.
 )
 
+if not exist node_modules (
+    echo [INFO] Installing required packages (first time only, please wait)...
+    call npm install
+    echo.
+)
+
 echo [1/3] Starting Java Compiler Backend Server (Port 3001)...
 start "Java Backend Server" cmd /k "node server.js"
 timeout /t 2 /nobreak > nul

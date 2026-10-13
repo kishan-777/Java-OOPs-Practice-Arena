@@ -33,13 +33,66 @@ if (!fs.existsSync(TEMP_DIR)) {
 }
 
 // API Routes
+app.get('/api/sync-user-code', (req, res) => {
+  try {
+    const filePath = path.join(__dirname, 'user_synced_code.json');
+    if (fs.existsSync(filePath)) {
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      return res.json(data);
+    }
+    res.json({ drafts: {}, submissions: {}, notes: {}, mcqs: {} });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 app.post('/api/sync-user-code', (req, res) => {
   try {
-    const { drafts, submissions } = req.body;
-    const syncData = { drafts, submissions, timestamp: new Date().toISOString() };
-    fs.writeFileSync(path.join(__dirname, 'user_synced_code.json'), JSON.stringify(syncData, null, 2), 'utf-8');
-    console.log("Successfully synced user browser code drafts & submissions!");
-    res.json({ success: true });
+    const filePath = path.join(__dirname, 'user_synced_code.json');
+    let existingData = { drafts: {}, submissions: {}, notes: {}, mcqs: {} };
+    if (fs.existsSync(filePath)) {
+      try {
+        existingData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      } catch (err) {}
+    }
+
+    const incomingDrafts = req.body.drafts || {};
+    const incomingSubmissions = req.body.submissions || {};
+    const incomingNotes = req.body.notes || {};
+    const incomingMcqs = req.body.mcqs || {};
+
+    // Merge safely so existing completed work is never erased
+    const mergedDrafts = { ...(existingData.drafts || {}) };
+    for (const [k, v] of Object.entries(incomingDrafts)) {
+      if (typeof v === 'string' && v.trim().length > 0) {
+        mergedDrafts[k] = v;
+      }
+    }
+
+    const mergedSubmissions = { ...(existingData.submissions || {}) };
+    for (const [k, v] of Object.entries(incomingSubmissions)) {
+      if (Array.isArray(v) && v.length > 0) {
+        mergedSubmissions[k] = v;
+      }
+    }
+
+    const mergedNotes = { ...(existingData.notes || {}), ...incomingNotes };
+    const mergedMcqs = { ...(existingData.mcqs || {}), ...incomingMcqs };
+
+    const syncData = {
+      drafts: mergedDrafts,
+      submissions: mergedSubmissions,
+      notes: mergedNotes,
+      mcqs: mergedMcqs,
+      timestamp: new Date().toISOString()
+    };
+
+    fs.writeFileSync(filePath, JSON.stringify(syncData, null, 2), 'utf-8');
+    res.json({
+      success: true,
+      draftCount: Object.keys(mergedDrafts).length,
+      submissionCount: Object.keys(mergedSubmissions).length
+    });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

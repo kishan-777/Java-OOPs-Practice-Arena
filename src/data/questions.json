@@ -1695,23 +1695,35 @@
     "title": "Count Even Numbers",
     "category": "2D Arrays & Matrices",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Even Numbers.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(countEven(arr));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "description": "Given a 2D integer matrix, count the total number of even numbers in the matrix.\n\nImplementation Details:\n• Method Signature: public static int countEven(int[][] matrix)\n• Returns the total count of even numbers.",
+    "inputFormat": "First line contains two space-separated integers r and c representing rows and columns.\nNext r lines contain c space-separated integers representing the matrix elements.",
+    "outputFormat": "Print a single integer representing the count of even numbers.",
+    "constraints": "1 <= r, c <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.countEven(matrix));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9",
+        "output": "4"
+      },
+      {
+        "input": "2 2\n2 4\n6 8",
+        "output": "4"
+      },
+      {
+        "input": "2 3\n1 3 5\n7 9 11",
+        "output": "0"
+      },
+      {
+        "input": "1 4\n10 21 32 43",
+        "output": "2"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(countEven(arr));\n\n// Solution implementation\nstatic int countEven(int[][] arr) {\nint count = 0;\nfor (int i = 0; i < arr.length; i++) {\nfor (int j = 0; j < arr[i].length; j++) {\nif (arr[i][j] % 2 == 0) {\ncount++;\n}\n}\n}\nreturn count;\n}",
+    "solCode": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        int count = 0;\n        for (int i = 0; i < matrix.length; i++) {\n            for (int j = 0; j < matrix[i].length; j++) {\n                if (matrix[i][j] % 2 == 0) {\n                    count++;\n                }\n            }\n        }\n        return count;\n    }\n}",
     "scenario": "Count Even Numbers.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(countEven(arr));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1720,23 +1732,31 @@
     "title": "Search Element in 2D Array",
     "category": "2D Arrays & Matrices",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Search Element in 2D Array.\nSample driver usage:\nint[][] arr = { {10,20,30}, {40,50,60}, {70,80,90} };\nSystem.out.println(search(arr, 50));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[10, 20, 30], [40, 50, 60], [70, 80, 90]], target = 50",
+    "description": "Given a 2D integer matrix and a target value, determine whether the target exists in the matrix.\n\nImplementation Details:\n• Method Signature: public static boolean searchMatrix(int[][] matrix, int target)\n• Returns true if target is found, false otherwise.",
+    "inputFormat": "First line contains two space-separated integers r and c representing rows and columns.\nNext r lines contain c space-separated integers.\nNext line contains an integer target.",
+    "outputFormat": "Print true if found, false otherwise.",
+    "constraints": "1 <= r, c <= 100\n-10^4 <= matrix[i][j], target <= 10^4",
+    "sampleInput": "3 3\n10 20 30\n40 50 60\n70 80 90\n50",
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int target = sc.nextInt();\n            System.out.println(Solution.searchMatrix(matrix, target));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3 3\n10 20 30\n40 50 60\n70 80 90\n50",
+        "output": "true"
+      },
+      {
+        "input": "3 3\n10 20 30\n40 50 60\n70 80 90\n99",
+        "output": "false"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n1",
+        "output": "true"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {10,20,30}, {40,50,60}, {70,80,90} };\nSystem.out.println(search(arr, 50));\n\n// Solution implementation\nstatic boolean search(int[][] arr, int target) {\nfor (int i = 0; i < arr.length; i++) {\nfor (int j = 0; j < arr[i].length; j++) {\nif (arr[i][j] == target) {\nreturn true;\n}\n}\n}\nreturn false;\n}",
+    "solCode": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        for (int i = 0; i < matrix.length; i++) {\n            for (int j = 0; j < matrix[i].length; j++) {\n                if (matrix[i][j] == target) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}",
     "scenario": "Search Element in 2D Array.\nSample driver usage:\nint[][] arr = { {10,20,30}, {40,50,60}, {70,80,90} };\nSystem.out.println(search(arr, 50));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1744,24 +1764,32 @@
     "id": "62",
     "title": "Largest Row Sum",
     "category": "2D Arrays & Matrices",
-    "difficulty": "Medium",
-    "description": "Implement the solution for: Largest Row Sum.\nSample driver usage:\nint[][] arr = { {1,2,3}, {10,20,30}, {4,5,6} };\nSystem.out.println(largestRowSum(arr));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[1, 2, 3], [10, 20, 30], [4, 5, 6]]",
+    "difficulty": "Easy",
+    "description": "Given a 2D integer matrix, find the maximum sum among all rows.\n\nImplementation Details:\n• Method Signature: public static int largestRowSum(int[][] matrix)\n• Returns the maximum row sum.",
+    "inputFormat": "First line contains two space-separated integers r and c.\nNext r lines contain c space-separated integers representing matrix elements.",
+    "outputFormat": "Print a single integer representing the largest row sum.",
+    "constraints": "1 <= r, c <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "3 3\n1 2 3\n10 20 30\n4 5 6",
     "sampleOutput": "60",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.largestRowSum(matrix));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3 3\n1 2 3\n10 20 30\n4 5 6",
+        "output": "60"
+      },
+      {
+        "input": "2 2\n-5 -2\n-1 -3",
+        "output": "-4"
+      },
+      {
+        "input": "1 3\n7 8 9",
+        "output": "24"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {1,2,3}, {10,20,30}, {4,5,6} };\nSystem.out.println(largestRowSum(arr));\n\n// Solution implementation\nstatic int largestRowSum(int[][] arr) {\nint max = Integer.MIN_VALUE;\nfor (int i = 0; i < arr.length; i++) {\nint sum = 0;\nfor (int j = 0; j < arr[i].length; j++) {\nsum += arr[i][j];\n}\nif (sum > max) {\nmax = sum;\n}\n}\nreturn max;\n}\n▶ Output\n60",
+    "solCode": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        int max = Integer.MIN_VALUE;\n        for (int i = 0; i < matrix.length; i++) {\n            int sum = 0;\n            for (int j = 0; j < matrix[i].length; j++) {\n                sum += matrix[i][j];\n            }\n            if (sum > max) {\n                max = sum;\n            }\n        }\n        return max;\n    }\n}",
     "scenario": "Largest Row Sum.\nSample driver usage:\nint[][] arr = { {1,2,3}, {10,20,30}, {4,5,6} };\nSystem.out.println(largestRowSum(arr));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1769,24 +1797,32 @@
     "id": "63",
     "title": "Secondary Diagonal Sum",
     "category": "2D Arrays & Matrices",
-    "difficulty": "Medium",
-    "description": "Implement the solution for: Secondary Diagonal Sum.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(secondaryDiagonal(arr));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "difficulty": "Easy",
+    "description": "Given a square matrix of size n x n, calculate the sum of elements along its secondary diagonal (from top-right to bottom-left).\n\nImplementation Details:\n• Method Signature: public static int secondaryDiagonalSum(int[][] matrix)\n• Returns the sum of elements where matrix[i][n - 1 - i].",
+    "inputFormat": "First line contains an integer n.\nNext n lines contain n space-separated integers.",
+    "outputFormat": "Print a single integer representing the secondary diagonal sum.",
+    "constraints": "1 <= n <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "15",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.secondaryDiagonalSum(matrix));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3\n1 2 3\n4 5 6\n7 8 9",
+        "output": "15"
+      },
+      {
+        "input": "2\n1 2\n3 4",
+        "output": "5"
+      },
+      {
+        "input": "1\n42",
+        "output": "42"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(secondaryDiagonal(arr));\n\n// Solution implementation\nstatic int secondaryDiagonal(int[][] arr) {\nint sum = 0;\nint n = arr.length;\nfor (int i = 0; i < n; i++) {\nsum += arr[i][n - 1 - i];\n}\nreturn sum;\n}\n▶ Output\n15",
+    "solCode": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        int sum = 0;\n        int n = matrix.length;\n        for (int i = 0; i < n; i++) {\n            sum += matrix[i][n - 1 - i];\n        }\n        return sum;\n    }\n}",
     "scenario": "Secondary Diagonal Sum.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(secondaryDiagonal(arr));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1794,24 +1830,32 @@
     "id": "64",
     "title": "Diagonal Difference",
     "category": "2D Arrays & Matrices",
-    "difficulty": "Medium",
-    "description": "Implement the solution for: Diagonal Difference.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(diagonalDifference(arr));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "difficulty": "Easy",
+    "description": "Given a square matrix of size n x n, calculate the absolute difference between the sums of its diagonals.\n\nImplementation Details:\n• Method Signature: public static int diagonalDifference(int[][] matrix)\n• Returns |sum(primary diagonal) - sum(secondary diagonal)|.",
+    "inputFormat": "First line contains an integer n.\nNext n lines contain n space-separated integers.",
+    "outputFormat": "Print a single integer representing the absolute difference.",
+    "constraints": "1 <= n <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.diagonalDifference(matrix));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3\n1 2 3\n4 5 6\n7 8 9",
+        "output": "0"
+      },
+      {
+        "input": "3\n11 2 4\n4 5 6\n10 8 -12",
+        "output": "15"
+      },
+      {
+        "input": "2\n1 5\n9 2",
+        "output": "11"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(diagonalDifference(arr));\n\n// Solution implementation\nstatic int diagonalDifference(int[][] arr) {\nint primary = 0;\nint secondary = 0;\nint n = arr.length;\nfor (int i = 0; i < n; i++) {\nprimary += arr[i][i];\nsecondary += arr[i][n - 1 - i];\n}\nreturn Math.abs(primary - secondary);\n}",
+    "solCode": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        int primary = 0;\n        int secondary = 0;\n        int n = matrix.length;\n        for (int i = 0; i < n; i++) {\n            primary += matrix[i][i];\n            secondary += matrix[i][n - 1 - i];\n        }\n        return Math.abs(primary - secondary);\n    }\n}",
     "scenario": "Diagonal Difference.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6}, {7,8,9} };\nSystem.out.println(diagonalDifference(arr));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1819,24 +1863,32 @@
     "id": "65",
     "title": "Transpose Matrix",
     "category": "2D Arrays & Matrices",
-    "difficulty": "Medium",
-    "description": "Implement the solution for: Transpose Matrix.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6} };\nint[][] result = transpose(arr);\nfor (int i = 0; i < result.length; i++) {\nSystem.out.println(Arrays.toString(result[i]));\n}",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[1, 2, 3], [4, 5, 6]]",
-    "sampleOutput": "[1, 4]\n[2, 5]\n[3, 6]",
+    "difficulty": "Easy",
+    "description": "Given a 2D matrix of dimensions r x c, return its transpose (dimensions c x r).\n\nImplementation Details:\n• Method Signature: public static int[][] transpose(int[][] matrix)\n• Returns the transposed 2D integer array where res[j][i] = matrix[i][j].",
+    "inputFormat": "First line contains two space-separated integers r and c.\nNext r lines contain c space-separated integers.",
+    "outputFormat": "Print the transposed matrix with each row on a new line and space-separated elements.",
+    "constraints": "1 <= r, c <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "2 3\n1 2 3\n4 5 6",
+    "sampleOutput": "1 4\n2 5\n3 6",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[][] res = Solution.transpose(matrix);\n            for (int i = 0; i < res.length; i++) {\n                for (int j = 0; j < res[i].length; j++) {\n                    System.out.print(res[i][j] + (j == res[i].length - 1 ? \"\" : \" \"));\n                }\n                System.out.println();\n            }\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "2 3\n1 2 3\n4 5 6",
+        "output": "1 4\n2 5\n3 6"
+      },
+      {
+        "input": "2 2\n1 2\n3 4",
+        "output": "1 3\n2 4"
+      },
+      {
+        "input": "1 3\n10 20 30",
+        "output": "10\n20\n30"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {1,2,3}, {4,5,6} };\nint[][] result = transpose(arr);\nfor (int i = 0; i < result.length; i++) {\nSystem.out.println(Arrays.toString(result[i]));\n}\n\n// Solution implementation\nstatic int[][] transpose(int[][] arr) {\nint rows = arr.length;\nint cols = arr[0].length;\nint[][] result = new int[cols][rows];\nfor (int i = 0; i < rows; i++) {\nfor (int j = 0; j < cols; j++) {\nresult[j][i] = arr[i][j];\n}\n}\nreturn result;\n}\n▶ Output\n[1, 4]\n[2, 5]\n[3, 6]",
+    "solCode": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        int rows = matrix.length;\n        int cols = matrix[0].length;\n        int[][] res = new int[cols][rows];\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                res[j][i] = matrix[i][j];\n            }\n        }\n        return res;\n    }\n}",
     "scenario": "Transpose Matrix.\nSample driver usage:\nint[][] arr = { {1,2,3}, {4,5,6} };\nint[][] result = transpose(arr);\nfor (int i = 0; i < result.length; i++) {\nSystem.out.println(Arrays.toString(result[i]));\n}",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
@@ -1844,24 +1896,32 @@
     "id": "66",
     "title": "Count Positive and Negative",
     "category": "2D Arrays & Matrices",
-    "difficulty": "Medium",
-    "description": "Implement the solution for: Count Positive and Negative.\nSample driver usage:\nint[][] arr = { {10,-2,5}, {-4,8,-9} };\nint[] result = count(arr);\nSystem.out.println(\"Positive = \" + result[0]);\nSystem.out.println(\"Negative = \" + result[1]);",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "arr = [[10, -2, 5], [-4, 8, -9]]",
+    "difficulty": "Easy",
+    "description": "Given a 2D integer matrix, count the number of positive and negative elements.\n\nImplementation Details:\n• Method Signature: public static int[] countPosNeg(int[][] matrix)\n• Returns an int array of length 2 where index 0 is positive count, and index 1 is negative count (zeros are ignored).",
+    "inputFormat": "First line contains two space-separated integers r and c.\nNext r lines contain c space-separated integers.",
+    "outputFormat": "Print 'Positive = X' and 'Negative = Y' on separate lines.",
+    "constraints": "1 <= r, c <= 100\n-10^4 <= matrix[i][j] <= 10^4",
+    "sampleInput": "2 3\n10 -2 5\n-4 8 -9",
     "sampleOutput": "Positive = 3\nNegative = 3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[] res = Solution.countPosNeg(matrix);\n            System.out.println(\"Positive = \" + res[0]);\n            System.out.println(\"Negative = \" + res[1]);\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "2 3\n10 -2 5\n-4 8 -9",
+        "output": "Positive = 3\nNegative = 3"
+      },
+      {
+        "input": "2 2\n1 2\n3 4",
+        "output": "Positive = 4\nNegative = 0"
+      },
+      {
+        "input": "1 3\n-1 -2 0",
+        "output": "Positive = 0\nNegative = 2"
       }
     ],
-    "solCode": "// Main demonstration\n// int[][] arr = { {10,-2,5}, {-4,8,-9} };\nint[] result = count(arr);\nSystem.out.println(\"Positive = \" + result[0]);\nSystem.out.println(\"Negative = \" + result[1]);\n\n// Solution implementation\nstatic int[] count(int[][] arr) {\nint positive = 0;\nint negative = 0;\nfor (int i = 0; i < arr.length; i++) {\nfor (int j = 0; j < arr[i].length; j++) {\nif (arr[i][j] > 0) {\npositive++;\n} else if (arr[i][j] < 0) {\nnegative++;\n}\n}\n}\nreturn new int[]{positive, negative};\n}\n\u0003 Class, Object &amp; Constructor",
+    "solCode": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        int pos = 0, neg = 0;\n        for (int i = 0; i < matrix.length; i++) {\n            for (int j = 0; j < matrix[i].length; j++) {\n                if (matrix[i][j] > 0) pos++;\n                else if (matrix[i][j] < 0) neg++;\n            }\n        }\n        return new int[]{pos, neg};\n    }\n}",
     "scenario": "Count Positive and Negative.\nSample driver usage:\nint[][] arr = { {10,-2,5}, {-4,8,-9} };\nint[] result = count(arr);\nSystem.out.println(\"Positive = \" + result[0]);\nSystem.out.println(\"Negative = \" + result[1]);",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },

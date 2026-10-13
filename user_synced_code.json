@@ -1,0 +1,1127 @@
+{
+  "drafts": {
+    "1": "// Note: CustomException class is pre-written and already provided.\r\n// Do not rewrite CustomException.\r\n\r\nclass Main {\r\n    static int power(int num, int exp) throws CustomException {\r\n        // Write your code here\r\n       \r\n        if (num < 0 || exp < 0) {\r\n            throw new CustomException(\"Negative numbers not allowed\");\r\n        }\r\n        if (num == 0 && exp == 0) {\r\n            throw new CustomException(\"Both can never be zero\");\r\n        }\r\n        return (int) Math.pow(num, exp);\r\n    }\r\n    }\r\n",
+    "2": "// DO NOT CHANGE CLASS NAME\r\nclass PasswordException extends Exception {\r\n    public PasswordException() {\r\n        super();\r\n    }\r\n}\r\n\r\n// DO NOT CHANGE CLASS NAME\r\npublic class Main {\r\n    static void validatePassword(String password) {\r\n        try {\r\n            // Rule 1: Length must be at least 6 characters\r\n            if (password == null || password.length() < 6) {\r\n                throw new PasswordException();\r\n            }\r\n            \r\n            boolean hasLetter = false;\r\n            boolean hasDigit = false;\r\n            \r\n            for (int i = 0; i < password.length(); i++) {\r\n                char ch = password.charAt(i);\r\n                if (Character.isLetter(ch)) {\r\n                    hasLetter = true;\r\n                } else if (Character.isDigit(ch)) {\r\n                    hasDigit = true;\r\n                }\r\n            }\r\n            \r\n            // Rule 2 & 3: Must contain at least one letter and one digit\r\n            if (!hasLetter || !hasDigit) {\r\n                throw new PasswordException();\r\n            }\r\n            \r\n            // If all rules pass\r\n            System.out.println(1);\r\n            \r\n        } catch (PasswordException e) {\r\n            // If exception is caught\r\n            System.out.println(0);\r\n        }\r\n    }\r\n}",
+    "3": "// DO NOT CHANGE CLASS NAME\nclass EmailException extends Exception {\n    public EmailException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\npublic class Main {\n    static void isValidEmail(String email) {\n        try {\n            if (email == null) {\n                throw new EmailException();\n            }\n\n            int atIndex = -1;\n            int dotIndex = -1;\n            int atCount = 0;\n            int dotCount = 0;\n\n            for (int i = 0; i < email.length(); i++) {\n                char ch = email.charAt(i);\n                if (ch == '@') {\n                    atCount++;\n                    atIndex = i;\n                } else if (ch == '.') {\n                    dotCount++;\n                    dotIndex = i;\n                }\n            }\n\n            // Exactly one '@' symbol\n            // Exactly one '.' (dot) symbol\n            // The '.' appears after '@'\n            // There is at least one character between '@' and '.'\n            if (atCount != 1 || dotCount != 1 || dotIndex <= atIndex + 1) {\n                throw new EmailException();\n            }\n\n            // If valid\n            System.out.println(1);\n\n        } catch (EmailException e) {\n            // If invalid\n            System.out.println(0);\n        }\n    }\n}",
+    "4": "// DO NOT CHANGE CLASS NAME\nclass MyException extends Exception {\n    int code;\n\n    public MyException(int code) {\n        this.code = code;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void power(int n, int p) {\n        try {\n            if (n < 0 || p < 0) {\n                throw new MyException(-1);\n            } else if (n == 0 && p == 0) {\n                throw new MyException(-2);\n            } else {\n                System.out.println((int) Math.pow(n, p));\n            }\n        } catch (MyException e) {\n            System.out.println(e.code);\n        }\n    }\n}",
+    "5": "public class Main {\n    public static void validatePassword(String password) {\n        try {\n            // Rule 1: Length must be >= 8\n            if (password == null || password.length() < 8) {\n                throw new Exception(\"d\");\n            }\n            \n            boolean hasUpper = false;\n            boolean hasLower = false;\n            boolean hasDigit = false;\n            \n            for (int i = 0; i < password.length(); i++) {\n                char ch = password.charAt(i);\n                if (Character.isUpperCase(ch)) {\n                    hasUpper = true;\n                } else if (Character.isLowerCase(ch)) {\n                    hasLower = true;\n                } else if (Character.isDigit(ch)) {\n                    hasDigit = true;\n                }\n            }\n            \n            // Rule 2: Must contain at least one uppercase, lowercase, and digit\n            if (!hasUpper || !hasLower || !hasDigit) {\n                throw new Exception(\"s\");\n            }\n            \n            // If valid\n            System.out.println(\"Valid password.\");\n            \n        } catch (Exception e) {\n            String msg = e.getMessage();\n            if (\"d\".equals(msg)) {\n                System.out.println(\"Password must be at least 8 characters long.\");\n            } else if (\"s\".equals(msg)) {\n                System.out.println(\"Password must contain at least one uppercase letter, one lowercase letter, and one digit.\");\n            } else {\n                System.out.println(msg);\n            }\n        }\n    }\n}",
+    "6": "class Library {\n    protected String libraryName;\n    protected String location;\n\n    public Library(String libraryName, String location) {\n        this.libraryName = libraryName;\n        this.location = location;\n    }\n\n    public String getLibraryName() {\n        return libraryName;\n    }\n\n    public String getLocation() {\n        return location;\n    }\n}\n\nclass Section extends Library {\n    protected String sectionName;\n\n    public Section(String libraryName, String location, String sectionName) {\n        super(libraryName, location);\n        this.sectionName = sectionName;\n    }\n\n    public String getSectionName() {\n        return sectionName;\n    }\n}\n\nclass Book extends Section {\n    private String bookTitle;\n    private String bookAuthor;\n    private int price;\n    private static int totalPrice = 0;\n\n    public Book(String libraryName, String location, String sectionName, String bookTitle, String bookAuthor, int price) {\n        super(libraryName, location, sectionName);\n        this.bookTitle = bookTitle;\n        this.bookAuthor = bookAuthor;\n        this.price = price;\n        totalPrice += price;\n    }\n\n    public String getBookTitle() {\n        return bookTitle;\n    }\n\n    public String getBookAuthor() {\n        return bookAuthor;\n    }\n\n    public int getPrice() {\n        return price;\n    }\n\n    public static int getTotalPrice() {\n        return totalPrice;\n    }\n}",
+    "7": "class University {\n    private String universityName = \"Chitkara\";\n\n    public String getUniversityName() {\n        return universityName;\n    }\n}\n\nclass Department extends University {\n    private String departmentName;\n\n    public Department(String departmentName) {\n        this.departmentName = departmentName;\n    }\n\n    public String getDepartmentName() {\n        return departmentName;\n    }\n}\n\nclass Section extends Department {\n    private String sectionName;\n\n    public Section(String departmentName, String sectionName) {\n        super(departmentName);\n        this.sectionName = sectionName;\n    }\n\n    public String getSectionName() {\n        return sectionName;\n    }\n}\n\nclass Student extends Section {\n    private String studentName;\n    private int age;\n    private int fees;\n    private static int totalFees = 0;\n\n    public Student(String studentName, int age, String departmentName, String sectionName, int fees) {\n        super(departmentName, sectionName);\n        this.studentName = studentName;\n        this.age = age;\n        this.fees = fees;\n        totalFees += fees;\n    }\n\n    public String getName() {\n        return studentName;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public int getFees() {\n        return fees;\n    }\n\n    public static int getTotalFees() {\n        return totalFees;\n    }\n}",
+    "8": "class UniversityEmployee {\n    protected int id;\n    protected String name;\n    protected double salary;\n\n    public UniversityEmployee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n\n    public void addSalary(double amount) {\n        this.salary += amount;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n\n    @Override\n    public String toString() {\n        return \"Name: \" + name + \"\\nid: \" + id + \"\\nSalary: \" + salary;\n    }\n}\n\nclass CollegeEmployee extends UniversityEmployee {\n    protected String collegeName;\n\n    public CollegeEmployee(int id, String name, double salary, String collegeName) {\n        super(id, name, salary);\n        this.collegeName = collegeName;\n    }\n\n    public String getCollegeName() {\n        return collegeName;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \"\\nCollege Name: \" + collegeName;\n    }\n}\n\nclass Department extends CollegeEmployee {\n    protected String DeptName;\n    protected String HeadOfDept;\n    public static double tSalary = 0;\n\n    public Department(int id, String name, double salary, String collegeName, String DeptName, String HeadOfDept) {\n        super(id, name, salary, collegeName);\n        this.DeptName = DeptName;\n        this.HeadOfDept = HeadOfDept;\n        tSalary += salary;\n    }\n\n    public static double calculateTotalSalaryOfDepartmentEmployee() {\n        return tSalary;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \"\\nDepartment: \" + DeptName + \"\\nDepartment Head: \" + HeadOfDept;\n    }\n}",
+    "9": "class Shape {\n    public void area() {\n        // Base class area method\n    }\n}\n\nclass Rectangle extends Shape {\n    private int length;\n    private int breadth;\n\n    public Rectangle(int length, int breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n\n    @Override\n    public void area() {\n        System.out.println(\"Area of Rectangle is \" + (length * breadth));\n    }\n}\n\nclass Triangle extends Shape {\n    private int base;\n    private int height;\n\n    public Triangle(int base, int height) {\n        this.base = base;\n        this.height = height;\n    }\n\n    @Override\n    public void area() {\n        System.out.println(\"Area of Triangle is \" + ((base * height) / 2));\n    }\n}",
+    "10": "class Person {\n    protected String name;\n    protected int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n}\n\nclass Father extends Person {\n    protected String job;\n\n    public Father(String name, int age, String job) {\n        super(name, age);\n        this.job = job;\n    }\n\n    public String getJob() {\n        return job;\n    }\n}\n\nclass Child extends Father {\n    private String school;\n    private int fees;\n    private static int tf = 0;\n\n    public Child(String father_name, int age, String job, String school, int fees) {\n        super(father_name, age, job);\n        this.school = school;\n        this.fees = fees;\n        tf += fees;\n    }\n\n    public String getSchool() {\n        return school;\n    }\n\n    public int getFees() {\n        return fees;\n    }\n\n    public static int getTotalFees() {\n        return tf;\n    }\n}",
+    "12": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n        int n = sc.nextInt();\n        int sum = 0;\n        for(int i = 0; i < n; i++){\n            for(int j = 0; j < n; j++){\n                int val = sc.nextInt();\n                if(j <= i){\n                    sum += val;\n                }\n            }\n        }\n        System.out.println(sum);\n    }\n}",
+    "13": "import java.util.Scanner;\n\npublic class Main {\n    public static int mainDiagonalSum(int[][] matrix, int m) {\n        // Write your code here\n        int sum = 0;\n        for(int i = 0; i < m; i++){\n            sum += matrix[i][i];\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
+    "14": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] matrix = new int[r][c];\n\n        for(int i = 0; i < r; i++){\n            for(int j = 0; j < c; j++){\n                matrix[i][j] = sc.nextInt();\n            }\n        }\n        int k = sc.nextInt();\n        int sum = 0;\n        for(int j = 0; j < c; j++){\n            sum += matrix[k][j];\n        }\n        System.out.println(sum); \n    }\n}",
+    "15": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int r = sc.nextInt();\r\n        int c = sc.nextInt();\r\n        int [][] matrix = new int[r][c];\r\n        \r\n        int max = matrix[0][0];\r\n        for(int i = 0; i < r; i++){\r\n            for(int j = 0; j < c; j++){\r\n                matrix[i][j] = sc.nextInt();\r\n\r\n                if(matrix[i][j] > max){\r\n                    max = matrix[i][j];\r\n                }\r\n            }\r\n        }\r\n        System.out.println(max); \r\n    }\r\n}",
+    "17": "import java.util.*;\r\n\r\npublic class Main {\r\n    static void processMatrix(int[][] a, int[][] b, int m, int n) {\r\n        // Write your code \r\n        boolean res = true;\r\n        for(int i = 0; i < m; i++){\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i][j] != b[i][j]){\r\n                    res = false;\r\n                }\r\n            }\r\n           \r\n        }\r\n         for(int i = 0; i < m; i++){\r\n                for(int j = 0; j < n; j++){\r\n                    if (j > 0){\r\n                        System.out.print(\" \");\r\n                    }\r\n                    if(res){\r\n                        System.out.print(a[i][j] + b[i][j]);\r\n                    }\r\n                    else{\r\n                        System.out.print(a[i][j] - b[i][j]); \r\n                    }        \r\n\r\n                }\r\n                System.out.println();\r\n            }\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        int m = sc.nextInt();\r\n        int n = sc.nextInt();\r\n        int[][] a = new int[m][n];\r\n        for (int i = 0; i < m; i++) {\r\n            for (int j = 0; j < n; j++) {\r\n                a[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        int[][] b = new int[m][n];\r\n        for (int i = 0; i < m; i++) {\r\n            for (int j = 0; j < n; j++) {\r\n                b[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        processMatrix(a, b, m, n);\r\n        sc.close();\r\n    }\r\n}",
+    "18": "import java.util.*;\r\n\r\npublic class Main {\r\n    static int columnSum(int[][] matrix, int rows, int col) {\r\n        // Write your code here\r\n        int sum = 0;\r\n        for(int i = 0; i < rows; i++){\r\n            sum += matrix[i][col];\r\n        }\r\n        return sum;\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        int r = sc.nextInt();\r\n        int c = sc.nextInt();\r\n        int[][] matrix = new int[r][c];\r\n        for (int i = 0; i < r; i++) {\r\n            for (int j = 0; j < c; j++) {\r\n                matrix[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        int col = sc.nextInt();\r\n        System.out.println(columnSum(matrix, r, col));\r\n        sc.close();\r\n    }\r\n} ",
+    "19": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static int remainSame(String message) {\r\n        // Write your code here\r\n        StringBuilder sb = new StringBuilder(message);\r\n        if(sb.reverse().toString().equals(message)){\r\n            return 1;\r\n        }\r\n        return 0;\r\n        \r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        if (sc.hasNext()) {\r\n            System.out.println(remainSame(sc.next()));\r\n        }\r\n        sc.close();\r\n    }\r\n}",
+    "20": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr [i] -= 32; \r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
+    "21": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr[i] += 32;\r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
+    "22": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        \r\n    }\r\n}",
+    "29": "class Box {\n    private int length;\n    private int breadth;\n    private int height;\n\n    public Box() {\n        this.length = 0;\n        this.breadth = 0;\n        this.height = 0;\n    }\n\n    public Box(int length, int breadth, int height) {\n        this.length = length;\n        this.breadth = breadth;\n        this.height = height;\n    }\n\n    public Box(Box b) {\n        this.length = b.length;\n        this.breadth = b.breadth;\n        this.height = b.height;\n    }\n\n    public int getLength() {\n        return length;\n    }\n\n    public int getBreadth() {\n        return breadth;\n    }\n\n    public int getHeight() {\n        return height;\n    }\n\n    public long calculateVolume() {\n        return (long) length * breadth * height;\n    }\n}",
+    "30": "class Date {\n    private int month;\n    private int date;\n\n    public Date() {\n        this.month = 1;\n        this.date = 1;\n    }\n\n    public Date(int m, int d) {\n        this.month = m;\n        this.date = d;\n    }\n\n    public int daysInMonth() {\n        if (month == 2) {\n            return 28;\n        } else if (month == 4 || month == 6 || month == 9 || month == 11) {\n            return 30;\n        } else {\n            return 31;\n        }\n    }\n\n    public int getDay() {\n        return date;\n    }\n\n    public int getMonth() {\n        return month;\n    }\n\n    public void nextDay() {\n        date++;\n        if (date > daysInMonth()) {\n            date = 1;\n            month++;\n            if (month > 12) {\n                month = 1;\n            }\n        }\n    }\n}",
+    "31": "class Employee {\n    private int e_Id;\n    private String name;\n    private int[] salary = new int[6];\n\n    public void getValues(int id, String name, int[] salary) {\n        this.e_Id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n\n    public void printValues() {\n        System.out.println(e_Id);\n        System.out.println(name);\n        for (int i = 0; i < salary.length; i++) {\n            System.out.print(salary[i] + (i == salary.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalSalary() {\n        int total = 0;\n        for (int s : salary) {\n            total += s;\n        }\n        return total;\n    }\n\n    public int maxSalary() {\n        int maxIndex = 0;\n        int maxVal = salary[0];\n        for (int i = 1; i < salary.length; i++) {\n            if (salary[i] > maxVal) {\n                maxVal = salary[i];\n                maxIndex = i;\n            }\n        }\n        return maxIndex + 1; // 1-based index for the month\n    }\n}",
+    "32": "class Tricycle {\n    private int speed;\n\n    public Tricycle() {\n        this.speed = 5;\n    }\n\n    public Tricycle(Tricycle t) {\n        this.speed = t.speed;\n    }\n\n    public void setSpeed(int s) {\n        if (s >= 0) {\n            this.speed = s;\n        }\n    }\n\n    public int getSpeed() {\n        return speed;\n    }\n\n    public void incr() {\n        speed++;\n    }\n\n    public void brake() {\n        if (speed > 0) {\n            speed--;\n        }\n    }\n}",
+    "33": "import java.util.Arrays;\n\nclass Student {\n    private int studentId;\n    private String name;\n    private int[] marks = new int[5];\n\n    public Student(int studentId, String name, int[] marks) {\n        this.studentId = studentId;\n        this.name = name;\n        this.marks = marks;\n    }\n\n    public void printValues() {\n        System.out.println(studentId);\n        System.out.println(name);\n        for (int i = 0; i < marks.length; i++) {\n            System.out.print(marks[i] + (i == marks.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalMarks() {\n        int total = 0;\n        for (int m : marks) {\n            total += m;\n        }\n        return total;\n    }\n\n    public int secondMaxMarks() {\n        int[] sortedMarks = marks.clone();\n        Arrays.sort(sortedMarks);\n        return sortedMarks[sortedMarks.length - 2];\n    }\n}",
+    "60": "static class Solution {\r\n    public static int countEven(int[][] matrix) {\r\n        // Write your code here\r\n        int eve = 0;\r\n        for(int i = 0; i < matrix.length; i++){\r\n            for(int j = 0; j < matrix[i].length; j++){\r\n                if(matrix[i][j] % 2 == 0){\r\n                   eve++;\r\n                }\r\n            }\r\n        }\r\n        return eve;\r\n    }\r\n}",
+    "67": "class Rectangle {\r\n    // Declare attributes\r\n    int length;\r\n    int width;\r\n\r\n    // Parameterized constructor\r\n    public Rectangle(int length, int width) {\r\n        this.length = length;\r\n        this.width = width;\r\n    }\r\n\r\n    // Method to calculate area\r\n    public int area() {\r\n        return length * width;\r\n    }\r\n\r\n    public int getArea() {\r\n        return area();\r\n    }\r\n}",
+    "68": "class BankAccount {\r\n    // Declare attributes\r\n    String name;\r\n    double balance;\r\n\r\n    // Parameterized constructor\r\n    public BankAccount(String name, double balance) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.balance = balance;\r\n\r\n    }\r\n\r\n    // Method to deposit money\r\n    public void deposit(double amount) {\r\n        // Write your code here\r\n        balance += amount;\r\n    }\r\n\r\n    // Method to withdraw money\r\n    public void withdraw(double amount) {\r\n        // Write your code here\r\n        if(amount <= balance){\r\n            balance -= amount;\r\n        }\r\n        else{\r\n            System.out.println(\"Insufficient Balance\");\r\n        }\r\n    }\r\n\r\n    // Method to get current balance\r\n    public double getBalance() {\r\n        // Write your code here\r\n        return balance;\r\n    }\r\n}",
+    "69": "class Product {\r\n    // Declare attributes\r\n    String name;\r\n    double price;\r\n\r\n    // Parameterized constructor\r\n    public Product(String name, double price) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.price = price;\r\n    }\r\n\r\n    // Method to calculate final discounted price\r\n    public double finalPrice(double discount) {\r\n        // Write your code here\r\n        double discountAmount = (price * discount)/100.0;\r\n        return price - discountAmount;\r\n    }\r\n}"
+  },
+  "submissions": {
+    "1": [
+      {
+        "id": 1791915075199,
+        "timestamp": "23:41:15",
+        "date": "13/10/2026",
+        "code": "static int power(int num, int exp) throws CustomException {\r\n        if (num < 0 || exp < 0) {\r\n            throw new CustomException(\"Negative numbers not allowed\");\r\n        }\r\n        if (num == 0 && exp == 0) {\r\n            throw new CustomException(\"Both can never be zero\");\r\n        }\r\n        return (int) Math.pow(num, exp);\r\n    }",
+        "success": false,
+        "isCompileError": true,
+        "compileError": "C:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\b0d5e0ebb490ccfd\\Main.java:35: error: class, interface, annotation type, enum, record, method or field expected\r\n}\r\n^\r\n1 error\r\n",
+        "results": []
+      },
+      {
+        "id": 1791819438942,
+        "timestamp": "21:07:18",
+        "date": "12/10/2026",
+        "code": "// DO NOT CHANGE CLASS NAME\nclass CustomException extends Exception {\n    private String msg;\n\n    public CustomException(String message) {\n        this.msg = message;\n    }\n\n    @Override\n    public String getMessage() {\n        return msg;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        if (num < 0 || exp < 0) {\n            throw new CustomException(\"Negative numbers not allowed\");\n        } else if (num == 0 && exp == 0) {\n            throw new CustomException(\"Both can never be zero\");\n        } else {\n            return (int) Math.pow(num, exp);\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "2 3",
+            "expectedOutput": "8\r\n",
+            "actualOutput": "8\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 125,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "-2 3",
+            "expectedOutput": "Negative numbers not allowed\r\n",
+            "actualOutput": "Negative numbers not allowed\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 126,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "0 0",
+            "expectedOutput": "Both can never be zero\r\n",
+            "actualOutput": "Both can never be zero\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 129,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "id": 1791819470702,
+        "timestamp": "21:07:50",
+        "date": "12/10/2026",
+        "code": "// DO NOT CHANGE CLASS NAME\nclass PasswordException extends Exception {\n    public PasswordException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\npublic class Main {\n    static void validatePassword(String password) {\n        try {\n            // Rule 1: Length must be at least 6 characters\n            if (password == null || password.length() < 6) {\n                throw new PasswordException();\n            }\n            \n            boolean hasLetter = false;\n            boolean hasDigit = false;\n            \n            for (int i = 0; i < password.length(); i++) {\n                char ch = password.charAt(i);\n                if (Character.isLetter(ch)) {\n                    hasLetter = true;\n                } else if (Character.isDigit(ch)) {\n                    hasDigit = true;\n                }\n            }\n            \n            // Rule 2 & 3: Must contain at least one letter and one digit\n            if (!hasLetter || !hasDigit) {\n                throw new PasswordException();\n            }\n            \n            // If all rules pass\n            System.out.println(1);\n            \n        } catch (PasswordException e) {\n            // If exception is caught\n            System.out.println(0);\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Arun123",
+            "expectedOutput": "1\r\n",
+            "actualOutput": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 123,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "abc",
+            "expectedOutput": "0\r\n",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 119,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "abcdefgh",
+            "expectedOutput": "0\r\n",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 120,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "id": 1791819507035,
+        "timestamp": "21:08:27",
+        "date": "12/10/2026",
+        "code": "// DO NOT CHANGE CLASS NAME\nclass EmailException extends Exception {\n    public EmailException() {\n        super();\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\npublic class Main {\n    static void isValidEmail(String email) {\n        try {\n            if (email == null) {\n                throw new EmailException();\n            }\n\n            int atIndex = -1;\n            int dotIndex = -1;\n            int atCount = 0;\n            int dotCount = 0;\n\n            for (int i = 0; i < email.length(); i++) {\n                char ch = email.charAt(i);\n                if (ch == '@') {\n                    atCount++;\n                    atIndex = i;\n                } else if (ch == '.') {\n                    dotCount++;\n                    dotIndex = i;\n                }\n            }\n\n            // Exactly one '@' symbol\n            // Exactly one '.' (dot) symbol\n            // The '.' appears after '@'\n            // There is at least one character between '@' and '.'\n            if (atCount != 1 || dotCount != 1 || dotIndex <= atIndex + 1) {\n                throw new EmailException();\n            }\n\n            // If valid\n            System.out.println(1);\n\n        } catch (EmailException e) {\n            // If invalid\n            System.out.println(0);\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "user@chitkara.edu",
+            "expectedOutput": "1\r\n",
+            "actualOutput": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 126,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "user@.com",
+            "expectedOutput": "0\r\n",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 123,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "user.com",
+            "expectedOutput": "0\r\n",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 121,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "4": [
+      {
+        "id": 1791819529414,
+        "timestamp": "21:08:49",
+        "date": "12/10/2026",
+        "code": "// DO NOT CHANGE CLASS NAME\nclass MyException extends Exception {\n    int code;\n\n    public MyException(int code) {\n        this.code = code;\n    }\n}\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    static void power(int n, int p) {\n        try {\n            if (n < 0 || p < 0) {\n                throw new MyException(-1);\n            } else if (n == 0 && p == 0) {\n                throw new MyException(-2);\n            } else {\n                System.out.println((int) Math.pow(n, p));\n            }\n        } catch (MyException e) {\n            System.out.println(e.code);\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "2 3",
+            "expectedOutput": "8\r\n",
+            "actualOutput": "8\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 129,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "-1 2",
+            "expectedOutput": "-1\r\n",
+            "actualOutput": "-1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 123,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "0 0",
+            "expectedOutput": "-2\r\n",
+            "actualOutput": "-2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 124,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "5": [
+      {
+        "id": 1791819601326,
+        "timestamp": "21:10:01",
+        "date": "12/10/2026",
+        "code": "public class Main {\n    public static void validatePassword(String password) {\n        try {\n            // Rule 1: Length must be >= 8\n            if (password == null || password.length() < 8) {\n                throw new Exception(\"d\");\n            }\n            \n            boolean hasUpper = false;\n            boolean hasLower = false;\n            boolean hasDigit = false;\n            \n            for (int i = 0; i < password.length(); i++) {\n                char ch = password.charAt(i);\n                if (Character.isUpperCase(ch)) {\n                    hasUpper = true;\n                } else if (Character.isLowerCase(ch)) {\n                    hasLower = true;\n                } else if (Character.isDigit(ch)) {\n                    hasDigit = true;\n                }\n            }\n            \n            // Rule 2: Must contain at least one uppercase, lowercase, and digit\n            if (!hasUpper || !hasLower || !hasDigit) {\n                throw new Exception(\"s\");\n            }\n            \n            // If valid\n            System.out.println(\"Valid password.\");\n            \n        } catch (Exception e) {\n            String msg = e.getMessage();\n            if (\"d\".equals(msg)) {\n                System.out.println(\"Password must be at least 8 characters long.\");\n            } else if (\"s\".equals(msg)) {\n                System.out.println(\"Password must contain at least one uppercase letter, one lowercase letter, and one digit.\");\n            } else {\n                System.out.println(msg);\n            }\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Pass1234",
+            "expectedOutput": "Valid password.\r\n",
+            "actualOutput": "Valid password.\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 120,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "short",
+            "expectedOutput": "Password must be at least 8 characters long.\r\n",
+            "actualOutput": "Password must be at least 8 characters long.\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 121,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "6": [
+      {
+        "id": 1791897815452,
+        "timestamp": "18:53:35",
+        "date": "13/10/2026",
+        "code": "class Library {\n    protected String libraryName;\n    protected String location;\n\n    public Library(String libraryName, String location) {\n        this.libraryName = libraryName;\n        this.location = location;\n    }\n\n    public String getLibraryName() {\n        return libraryName;\n    }\n\n    public String getLocation() {\n        return location;\n    }\n}\n\nclass Section extends Library {\n    protected String sectionName;\n\n    public Section(String libraryName, String location, String sectionName) {\n        super(libraryName, location);\n        this.sectionName = sectionName;\n    }\n\n    public String getSectionName() {\n        return sectionName;\n    }\n}\n\nclass Book extends Section {\n    private String bookTitle;\n    private String bookAuthor;\n    private int price;\n    private static int totalPrice = 0;\n\n    public Book(String libraryName, String location, String sectionName, String bookTitle, String bookAuthor, int price) {\n        super(libraryName, location, sectionName);\n        this.bookTitle = bookTitle;\n        this.bookAuthor = bookAuthor;\n        this.price = price;\n        totalPrice += price;\n    }\n\n    public String getBookTitle() {\n        return bookTitle;\n    }\n\n    public String getBookAuthor() {\n        return bookAuthor;\n    }\n\n    public int getPrice() {\n        return price;\n    }\n\n    public static int getTotalPrice() {\n        return totalPrice;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "CentralLib BlockA CS JavaBasics James 500",
+            "expectedOutput": "Title: JavaBasics, Author: James, Price: 500\r\nTotal Price: 500\r\n",
+            "actualOutput": "Title: JavaBasics, Author: James, Price: 500\r\nTotal Price: 500\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 230,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "CityLib Floor2 Math Calculus Newton 750",
+            "expectedOutput": "Title: Calculus, Author: Newton, Price: 750\r\nTotal Price: 750\r\n",
+            "actualOutput": "Title: Calculus, Author: Newton, Price: 750\r\nTotal Price: 750\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 231,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "7": [
+      {
+        "id": 1791897835552,
+        "timestamp": "18:53:55",
+        "date": "13/10/2026",
+        "code": "class University {\n    private String universityName = \"Chitkara\";\n\n    public String getUniversityName() {\n        return universityName;\n    }\n}\n\nclass Department extends University {\n    private String departmentName;\n\n    public Department(String departmentName) {\n        this.departmentName = departmentName;\n    }\n\n    public String getDepartmentName() {\n        return departmentName;\n    }\n}\n\nclass Section extends Department {\n    private String sectionName;\n\n    public Section(String departmentName, String sectionName) {\n        super(departmentName);\n        this.sectionName = sectionName;\n    }\n\n    public String getSectionName() {\n        return sectionName;\n    }\n}\n\nclass Student extends Section {\n    private String studentName;\n    private int age;\n    private int fees;\n    private static int totalFees = 0;\n\n    public Student(String studentName, int age, String departmentName, String sectionName, int fees) {\n        super(departmentName, sectionName);\n        this.studentName = studentName;\n        this.age = age;\n        this.fees = fees;\n        totalFees += fees;\n    }\n\n    public String getName() {\n        return studentName;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public int getFees() {\n        return fees;\n    }\n\n    public static int getTotalFees() {\n        return totalFees;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Aman 20 CSE G1 50000",
+            "expectedOutput": "University: Chitkara\r\nDepartment: CSE\r\nSection: G1\r\nStudent: Aman Age: 20 Fees: 50000\r\nTotal Fees: 50000\r\n",
+            "actualOutput": "University: Chitkara\r\nDepartment: CSE\r\nSection: G1\r\nStudent: Aman Age: 20 Fees: 50000\r\nTotal Fees: 50000\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 226,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "Rohan 19 ECE A2 65000",
+            "expectedOutput": "University: Chitkara\r\nDepartment: ECE\r\nSection: A2\r\nStudent: Rohan Age: 19 Fees: 65000\r\nTotal Fees: 65000\r\n",
+            "actualOutput": "University: Chitkara\r\nDepartment: ECE\r\nSection: A2\r\nStudent: Rohan Age: 19 Fees: 65000\r\nTotal Fees: 65000\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 223,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "8": [
+      {
+        "id": 1791897861890,
+        "timestamp": "18:54:21",
+        "date": "13/10/2026",
+        "code": "class UniversityEmployee {\n    protected int id;\n    protected String name;\n    protected double salary;\n\n    public UniversityEmployee(int id, String name, double salary) {\n        this.id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n\n    public void addSalary(double amount) {\n        this.salary += amount;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n\n    @Override\n    public String toString() {\n        return \"Name: \" + name + \"\\nid: \" + id + \"\\nSalary: \" + salary;\n    }\n}\n\nclass CollegeEmployee extends UniversityEmployee {\n    protected String collegeName;\n\n    public CollegeEmployee(int id, String name, double salary, String collegeName) {\n        super(id, name, salary);\n        this.collegeName = collegeName;\n    }\n\n    public String getCollegeName() {\n        return collegeName;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \"\\nCollege Name: \" + collegeName;\n    }\n}\n\nclass Department extends CollegeEmployee {\n    protected String DeptName;\n    protected String HeadOfDept;\n    public static double tSalary = 0;\n\n    public Department(int id, String name, double salary, String collegeName, String DeptName, String HeadOfDept) {\n        super(id, name, salary, collegeName);\n        this.DeptName = DeptName;\n        this.HeadOfDept = HeadOfDept;\n        tSalary += salary;\n    }\n\n    public static double calculateTotalSalaryOfDepartmentEmployee() {\n        return tSalary;\n    }\n\n    @Override\n    public String toString() {\n        return super.toString() + \"\\nDepartment: \" + DeptName + \"\\nDepartment Head: \" + HeadOfDept;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "101 Alice 60000 Chitkara CSE DrSharma",
+            "expectedOutput": "Name: Alice\r\nid: 101\r\nSalary: 60000.0\r\nCollege Name: Chitkara\r\nDepartment: CSE\r\nDepartment Head: DrSharma\r\nTotal Department Salary: 60000.0\r\n",
+            "actualOutput": "Name: Alice\nid: 101\nSalary: 60000.0\nCollege Name: Chitkara\nDepartment: CSE\nDepartment Head: DrSharma\r\nTotal Department Salary: 60000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 239,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "9": [
+      {
+        "id": 1791897892367,
+        "timestamp": "18:54:52",
+        "date": "13/10/2026",
+        "code": "class Shape {\n    public void area() {\n        // Base class area method\n    }\n}\n\nclass Rectangle extends Shape {\n    private int length;\n    private int breadth;\n\n    public Rectangle(int length, int breadth) {\n        this.length = length;\n        this.breadth = breadth;\n    }\n\n    @Override\n    public void area() {\n        System.out.println(\"Area of Rectangle is \" + (length * breadth));\n    }\n}\n\nclass Triangle extends Shape {\n    private int base;\n    private int height;\n\n    public Triangle(int base, int height) {\n        this.base = base;\n        this.height = height;\n    }\n\n    @Override\n    public void area() {\n        System.out.println(\"Area of Triangle is \" + ((base * height) / 2));\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "1 10 20",
+            "expectedOutput": "Area of Rectangle is 200\r\n",
+            "actualOutput": "Area of Rectangle is 200\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 214,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 10 5",
+            "expectedOutput": "Area of Triangle is 25\r\n",
+            "actualOutput": "Area of Triangle is 25\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 1791897874868,
+        "timestamp": "18:54:34",
+        "date": "13/10/2026",
+        "code": "class Shape {\n    public void area() {\n        // Base area implementation\n    }\n}\n\nclass Rectangle extends Shape {\n    // Define attributes here\n\n    public Rectangle(int length, int breadth) {\n        // Write your code here\n    }\n\n    @Override\n    public void area() {\n        // Write your code here\n    }\n}\n\nclass Triangle extends Shape {\n    // Define attributes here\n\n    public Triangle(int base, int height) {\n        // Write your code here\n    }\n\n    @Override\n    public void area() {\n        // Write your code here\n    }\n}",
+        "success": false,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "1 10 20",
+            "expectedOutput": "Area of Rectangle is 200\r\n",
+            "actualOutput": "",
+            "stderr": "",
+            "passed": false,
+            "isHidden": false,
+            "executionTimeMs": 215,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 10 5",
+            "expectedOutput": "Area of Triangle is 25\r\n",
+            "actualOutput": "",
+            "stderr": "",
+            "passed": false,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "10": [
+      {
+        "id": 1791897960931,
+        "timestamp": "18:56:00",
+        "date": "13/10/2026",
+        "code": "class Person {\n    protected String name;\n    protected int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n}\n\nclass Father extends Person {\n    protected String job;\n\n    public Father(String name, int age, String job) {\n        super(name, age);\n        this.job = job;\n    }\n\n    public String getJob() {\n        return job;\n    }\n}\n\nclass Child extends Father {\n    private String school;\n    private int fees;\n    private static int tf = 0;\n\n    public Child(String father_name, int age, String job, String school, int fees) {\n        super(father_name, age, job);\n        this.school = school;\n        this.fees = fees;\n        tf += fees;\n    }\n\n    public String getSchool() {\n        return school;\n    }\n\n    public int getFees() {\n        return fees;\n    }\n\n    public static int getTotalFees() {\n        return tf;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Ramesh 45 Engineer DPS 25000",
+            "expectedOutput": "Father: Ramesh Age: 45 Job: Engineer\r\nSchool: DPS Fees: 25000\r\nTotal Fees: 25000\r\n",
+            "actualOutput": "Father: Ramesh Age: 45 Job: Engineer\r\nSchool: DPS Fees: 25000\r\nTotal Fees: 25000\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 233,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "11": [
+      {
+        "id": 1791898031892,
+        "timestamp": "18:57:11",
+        "date": "13/10/2026",
+        "code": "class BankAccount {\n    private int number;\n    private int balance;\n\n    public BankAccount(int number, int balance) {\n        this.number = number;\n        this.balance = balance;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public void deposit(int amt) {\n        if (amt > 0) {\n            balance += amt;\n        }\n    }\n\n    public void withdraw(int amt) {\n        if (amt > 0 && balance >= amt) {\n            balance -= amt;\n        }\n    }\n}\n\nclass MinMaxAccount extends BankAccount {\n    private int minBalance;\n    private int maxBalance;\n\n    public MinMaxAccount(int number, int balance) {\n        super(number, balance);\n        this.minBalance = balance;\n        this.maxBalance = balance;\n    }\n\n    @Override\n    public void deposit(int amt) {\n        super.deposit(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    @Override\n    public void withdraw(int amt) {\n        super.withdraw(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    public int getMin() {\n        return minBalance;\n    }\n\n    public int getMax() {\n        return maxBalance;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "1001 500 200 100",
+            "expectedOutput": "Balance: 600\r\nMin: 500\r\nMax: 700\r\n",
+            "actualOutput": "Balance: 600\r\nMin: 500\r\nMax: 700\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 216,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 1791897992892,
+        "timestamp": "18:56:32",
+        "date": "13/10/2026",
+        "code": "class MinMaxAccount extends BankAccount {\n    private int minBalance;\n    private int maxBalance;\n\n    public MinMaxAccount(int number, int balance) {\n        super(number, balance);\n        this.minBalance = balance;\n        this.maxBalance = balance;\n    }\n\n    @Override\n    public void deposit(int amt) {\n        super.deposit(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    @Override\n    public void withdraw(int amt) {\n        super.withdraw(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    public int getMin() {\n        return minBalance;\n    }\n\n    public int getMax() {\n        return maxBalance;\n    }\n}",
+        "success": false,
+        "isCompileError": true,
+        "compileError": "C:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:4: error: cannot find symbol\r\nclass MinMaxAccount extends BankAccount {\r\n                            ^\r\n  symbol: class BankAccount\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:14: error: deposit(int) in MinMaxAccount does not override or implement a method from a supertype\r\n    @Override\r\n    ^\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:16: error: cannot find symbol\r\n        super.deposit(amt);\r\n        ^\r\n  symbol:   variable super\r\n  location: class MinMaxAccount\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:17: error: cannot find symbol\r\n        int currentBalance = getBalance();\r\n                             ^\r\n  symbol:   method getBalance()\r\n  location: class MinMaxAccount\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:26: error: withdraw(int) in MinMaxAccount does not override or implement a method from a supertype\r\n    @Override\r\n    ^\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:28: error: cannot find symbol\r\n        super.withdraw(amt);\r\n        ^\r\n  symbol:   variable super\r\n  location: class MinMaxAccount\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:29: error: cannot find symbol\r\n        int currentBalance = getBalance();\r\n                             ^\r\n  symbol:   method getBalance()\r\n  location: class MinMaxAccount\r\nC:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\5c69825526950ec1\\Main.java:58: error: cannot find symbol\r\n        System.out.println(\"Balance: \" + mma.getBalance());\r\n                                            ^\r\n  symbol:   method getBalance()\r\n  location: variable mma of type MinMaxAccount\r\n8 errors\r\n",
+        "results": []
+      },
+      {
+        "id": 1791897981734,
+        "timestamp": "18:56:21",
+        "date": "13/10/2026",
+        "code": "class MinMaxAccount extends BankAccount {\n    private int minBalance;\n    private int maxBalance;\n\n    public MinMaxAccount(int number, int balance) {\n        super(number, balance);\n        this.minBalance = balance;\n        this.maxBalance = balance;\n    }\n\n    @Override\n    public void deposit(int amt) {\n        super.deposit(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    @Override\n    public void withdraw(int amt) {\n        super.withdraw(amt);\n        int currentBalance = getBalance();\n        if (currentBalance < minBalance) {\n            minBalance = currentBalance;\n        }\n        if (currentBalance > maxBalance) {\n            maxBalance = currentBalance;\n        }\n    }\n\n    public int getMin() {\n        return minBalance;\n    }\n\n    public int getMax() {\n        return maxBalance;\n    }\n}v",
+        "success": false,
+        "isCompileError": true,
+        "compileError": "C:\\Users\\Kishan\\.gemini\\antigravity\\scratch\\java-leetcode-practice\\temp_runs\\f5a531f034da5297\\Main.java:45: error: class, interface, annotation type, enum, record, method or field expected\r\n}v\r\n ^\r\n1 error\r\n",
+        "results": []
+      }
+    ],
+    "12": [
+      {
+        "id": 1791913247386,
+        "timestamp": "23:10:47",
+        "date": "13/10/2026",
+        "code": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n        int n = sc.nextInt();\n        int sum = 0;\n        for(int i = 0; i < n; i++){\n            for(int j = 0; j < n; j++){\n                int val = sc.nextInt();\n                if(j <= i){\n                    sum += val;\n                }\n            }\n        }\n        System.out.println(sum);\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3\n1 2 3\n4 5 6\n7 8 9",
+            "expectedOutput": "34",
+            "actualOutput": "34\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 198,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2\n1 2\n3 4",
+            "expectedOutput": "8",
+            "actualOutput": "8\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 209,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "1\n5",
+            "expectedOutput": "5",
+            "actualOutput": "5\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 199,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 1791912924577,
+        "timestamp": "23:05:24",
+        "date": "13/10/2026",
+        "code": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n        int n = sc.nextInt(); // Read N first\n        int sum = 0;\n        \n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                int val = sc.nextInt();\n                if (j <= i) {\n                    sum += val;\n                }\n            }\n        }\n        \n        System.out.println(sum);\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3\n1 2 3\n4 5 6\n7 8 9",
+            "expectedOutput": "34",
+            "actualOutput": "34\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2\n1 2\n3 4",
+            "expectedOutput": "8",
+            "actualOutput": "8\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 207,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "1\n5",
+            "expectedOutput": "5",
+            "actualOutput": "5\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 185,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "14": [
+      {
+        "id": 1791914129068,
+        "timestamp": "23:25:29",
+        "date": "13/10/2026",
+        "code": "import java.util.Scanner;\n\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] matrix = new int[r][c];\n\n        for(int i = 0; i < r; i++){\n            for(int j = 0; j < c; j++){\n                matrix[i][j] = sc.nextInt();\n            }\n        }\n        int k = sc.nextInt();\n        int sum = 0;\n        for(int j = 0; j < c; j++){\n            sum += matrix[k][j];\n        }\n        System.out.println(sum); \n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3\n3\n1 2 3\n4 5 6\n7 8 9\n1",
+            "expectedOutput": "15",
+            "actualOutput": "15\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 205,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2\n3\n10 20 30\n5 15 25\n0",
+            "expectedOutput": "60",
+            "actualOutput": "60\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 202,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "2\n2\n1 2\n3 4\n1",
+            "expectedOutput": "7",
+            "actualOutput": "7\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "15": [
+      {
+        "id": 1791915808401,
+        "timestamp": "23:53:28",
+        "date": "13/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int r = sc.nextInt();\r\n        int c = sc.nextInt();\r\n        int [][] matrix = new int[r][c];\r\n        \r\n        int max = matrix[0][0];\r\n        for(int i = 0; i < r; i++){\r\n            for(int j = 0; j < c; j++){\r\n                matrix[i][j] = sc.nextInt();\r\n\r\n                if(matrix[i][j] > max){\r\n                    max = matrix[i][j];\r\n                }\r\n            }\r\n        }\r\n        System.out.println(max); \r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3 3\n1 5 3\n8 2 4\n6 9 7",
+            "expectedOutput": "9",
+            "actualOutput": "9\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 202,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 2\n5 2\n10 30",
+            "expectedOutput": "30",
+            "actualOutput": "30\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 214,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "1 4\n10 80 30 50",
+            "expectedOutput": "80",
+            "actualOutput": "80\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 201,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "17": [
+      {
+        "id": 1791917819909,
+        "timestamp": "00:26:59",
+        "date": "14/10/2026",
+        "code": "import java.util.*;\r\n\r\npublic class Main {\r\n    static void processMatrix(int[][] a, int[][] b, int m, int n) {\r\n        // Write your code \r\n        boolean res = true;\r\n        for(int i = 0; i < m; i++){\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i][j] != b[i][j]){\r\n                    res = false;\r\n                }\r\n            }\r\n           \r\n        }\r\n         for(int i = 0; i < m; i++){\r\n                for(int j = 0; j < n; j++){\r\n                    if (j > 0){\r\n                        System.out.print(\" \");\r\n                    }\r\n                    if(res){\r\n                        System.out.print(a[i][j] + b[i][j]);\r\n                    }\r\n                    else{\r\n                        System.out.print(a[i][j] - b[i][j]); \r\n                    }        \r\n\r\n                }\r\n                System.out.println();\r\n            }\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        int m = sc.nextInt();\r\n        int n = sc.nextInt();\r\n        int[][] a = new int[m][n];\r\n        for (int i = 0; i < m; i++) {\r\n            for (int j = 0; j < n; j++) {\r\n                a[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        int[][] b = new int[m][n];\r\n        for (int i = 0; i < m; i++) {\r\n            for (int j = 0; j < n; j++) {\r\n                b[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        processMatrix(a, b, m, n);\r\n        sc.close();\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "2 2\n1 2\n3 4\n1 2\n3 4",
+            "expectedOutput": "2 4\n6 8",
+            "actualOutput": "2 4\r\n6 8\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 227,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 2\n5 6\n7 8\n1 2\n3 4",
+            "expectedOutput": "4 4\n4 4",
+            "actualOutput": "4 4\r\n4 4\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "18": [
+      {
+        "id": 1791918185866,
+        "timestamp": "00:33:05",
+        "date": "14/10/2026",
+        "code": "import java.util.*;\r\n\r\npublic class Main {\r\n    static int columnSum(int[][] matrix, int rows, int col) {\r\n        // Write your code here\r\n        int sum = 0;\r\n        for(int i = 0; i < rows; i++){\r\n            sum += matrix[i][col];\r\n        }\r\n        return sum;\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        int r = sc.nextInt();\r\n        int c = sc.nextInt();\r\n        int[][] matrix = new int[r][c];\r\n        for (int i = 0; i < r; i++) {\r\n            for (int j = 0; j < c; j++) {\r\n                matrix[i][j] = sc.nextInt();\r\n            }\r\n        }\r\n        int col = sc.nextInt();\r\n        System.out.println(columnSum(matrix, r, col));\r\n        sc.close();\r\n    }\r\n} ",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n1",
+            "expectedOutput": "15",
+            "actualOutput": "15\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 221,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 2\n10 20\n30 40\n0",
+            "expectedOutput": "40",
+            "actualOutput": "40\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 218,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "19": [
+      {
+        "id": 1791919232545,
+        "timestamp": "00:50:32",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static int remainSame(String message) {\r\n        // Write your code here\r\n        StringBuilder sb = new StringBuilder(message);\r\n        if(sb.reverse().toString().equals(message)){\r\n            return 1;\r\n        }\r\n        return 0;\r\n        \r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        if (sc.hasNext()) {\r\n            System.out.println(remainSame(sc.next()));\r\n        }\r\n        sc.close();\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "racecar",
+            "expectedOutput": "1",
+            "actualOutput": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 201,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "hello",
+            "expectedOutput": "0",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 179,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "madam",
+            "expectedOutput": "1",
+            "actualOutput": "1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 194,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "20": [
+      {
+        "id": 1791919952751,
+        "timestamp": "01:02:32",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr [i] -= 32; \r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "hello",
+            "expectedOutput": "HELLO",
+            "actualOutput": "HELLO\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "programming",
+            "expectedOutput": "PROGRAMMING",
+            "actualOutput": "PROGRAMMING\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 206,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "java",
+            "expectedOutput": "JAVA",
+            "actualOutput": "JAVA\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 203,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "21": [
+      {
+        "id": 1791919943262,
+        "timestamp": "01:02:23",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr[i] += 32;\r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "HELLO",
+            "expectedOutput": "hello",
+            "actualOutput": "hello\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 211,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "WORLD",
+            "expectedOutput": "world",
+            "actualOutput": "world\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 207,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "JAVA",
+            "expectedOutput": "java",
+            "actualOutput": "java\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 202,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "29": [
+      {
+        "id": 1791903823422,
+        "timestamp": "20:33:43",
+        "date": "13/10/2026",
+        "code": "class Box {\n    private int length;\n    private int breadth;\n    private int height;\n\n    public Box() {\n        this.length = 0;\n        this.breadth = 0;\n        this.height = 0;\n    }\n\n    public Box(int length, int breadth, int height) {\n        this.length = length;\n        this.breadth = breadth;\n        this.height = height;\n    }\n\n    public Box(Box b) {\n        this.length = b.length;\n        this.breadth = b.breadth;\n        this.height = b.height;\n    }\n\n    public int getLength() {\n        return length;\n    }\n\n    public int getBreadth() {\n        return breadth;\n    }\n\n    public int getHeight() {\n        return height;\n    }\n\n    public long calculateVolume() {\n        return (long) length * breadth * height;\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "2 3 4",
+            "expectedOutput": "2\r\n3\r\n4\r\n24\r\n",
+            "actualOutput": "2\r\n3\r\n4\r\n24\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 228,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "30": [
+      {
+        "id": 1791903868084,
+        "timestamp": "20:34:28",
+        "date": "13/10/2026",
+        "code": "class Date {\n    private int month;\n    private int date;\n\n    public Date() {\n        this.month = 1;\n        this.date = 1;\n    }\n\n    public Date(int m, int d) {\n        this.month = m;\n        this.date = d;\n    }\n\n    public int daysInMonth() {\n        if (month == 2) {\n            return 28;\n        } else if (month == 4 || month == 6 || month == 9 || month == 11) {\n            return 30;\n        } else {\n            return 31;\n        }\n    }\n\n    public int getDay() {\n        return date;\n    }\n\n    public int getMonth() {\n        return month;\n    }\n\n    public void nextDay() {\n        date++;\n        if (date > daysInMonth()) {\n            date = 1;\n            month++;\n            if (month > 12) {\n                month = 1;\n            }\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "1 31",
+            "expectedOutput": "1/31\r\n2/1\r\n",
+            "actualOutput": "1/31\r\n2/1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 208,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "12 31",
+            "expectedOutput": "12/31\r\n1/1\r\n",
+            "actualOutput": "12/31\r\n1/1\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 206,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "31": [
+      {
+        "id": 1791903894992,
+        "timestamp": "20:34:54",
+        "date": "13/10/2026",
+        "code": "class Employee {\n    private int e_Id;\n    private String name;\n    private int[] salary = new int[6];\n\n    public void getValues(int id, String name, int[] salary) {\n        this.e_Id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n\n    public void printValues() {\n        System.out.println(e_Id);\n        System.out.println(name);\n        for (int i = 0; i < salary.length; i++) {\n            System.out.print(salary[i] + (i == salary.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalSalary() {\n        int total = 0;\n        for (int s : salary) {\n            total += s;\n        }\n        return total;\n    }\n\n    public int maxSalary() {\n        int maxIndex = 0;\n        int maxVal = salary[0];\n        for (int i = 1; i < salary.length; i++) {\n            if (salary[i] > maxVal) {\n                maxVal = salary[i];\n                maxIndex = i;\n            }\n        }\n        return maxIndex + 1; // 1-based index for the month\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "101 John 1000 2000 1500 3000 2500 1800",
+            "expectedOutput": "101\r\nJohn\r\n1000 2000 1500 3000 2500 1800 \r\n11800\r\n4\r\n",
+            "actualOutput": "101\r\nJohn\r\n1000 2000 1500 3000 2500 1800\r\n11800\r\n4\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 216,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "32": [
+      {
+        "id": 1791903934359,
+        "timestamp": "20:35:34",
+        "date": "13/10/2026",
+        "code": "class Tricycle {\n    private int speed;\n\n    public Tricycle() {\n        this.speed = 5;\n    }\n\n    public Tricycle(Tricycle t) {\n        this.speed = t.speed;\n    }\n\n    public void setSpeed(int s) {\n        if (s >= 0) {\n            this.speed = s;\n        }\n    }\n\n    public int getSpeed() {\n        return speed;\n    }\n\n    public void incr() {\n        speed++;\n    }\n\n    public void brake() {\n        if (speed > 0) {\n            speed--;\n        }\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "10",
+            "expectedOutput": "11\r\n10\r\n",
+            "actualOutput": "11\r\n10\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 206,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "33": [
+      {
+        "id": 1791903963372,
+        "timestamp": "20:36:03",
+        "date": "13/10/2026",
+        "code": "import java.util.Arrays;\n\nclass Student {\n    private int studentId;\n    private String name;\n    private int[] marks = new int[5];\n\n    public Student(int studentId, String name, int[] marks) {\n        this.studentId = studentId;\n        this.name = name;\n        this.marks = marks;\n    }\n\n    public void printValues() {\n        System.out.println(studentId);\n        System.out.println(name);\n        for (int i = 0; i < marks.length; i++) {\n            System.out.print(marks[i] + (i == marks.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalMarks() {\n        int total = 0;\n        for (int m : marks) {\n            total += m;\n        }\n        return total;\n    }\n\n    public int secondMaxMarks() {\n        int[] sortedMarks = marks.clone();\n        Arrays.sort(sortedMarks);\n        return sortedMarks[sortedMarks.length - 2];\n    }\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "201 Priya 85 90 78 92 88",
+            "expectedOutput": "201\r\nPriya\r\n85 90 78 92 88 \r\n433\r\n90\r\n",
+            "actualOutput": "201\r\nPriya\r\n85 90 78 92 88\r\n433\r\n90\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "67": [
+      {
+        "id": 1791921413105,
+        "timestamp": "01:26:53",
+        "date": "14/10/2026",
+        "code": "class Rectangle {\r\n    // Declare attributes\r\n    int length;\r\n    int width;\r\n\r\n    // Parameterized constructor\r\n    public Rectangle(int length, int width) {\r\n        this.length = length;\r\n        this.width = width;\r\n    }\r\n\r\n    // Method to calculate area\r\n    public int area() {\r\n        return length * width;\r\n    }\r\n\r\n    public int getArea() {\r\n        return area();\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "10 5",
+            "expectedOutput": "50",
+            "actualOutput": "50\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 219,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "20 15",
+            "expectedOutput": "300",
+            "actualOutput": "300\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "7 7",
+            "expectedOutput": "49",
+            "actualOutput": "49\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 229,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "68": [
+      {
+        "id": 1791922549934,
+        "timestamp": "01:45:49",
+        "date": "14/10/2026",
+        "code": "class BankAccount {\r\n    // Declare attributes\r\n    String name;\r\n    double balance;\r\n\r\n    // Parameterized constructor\r\n    public BankAccount(String name, double balance) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.balance = balance;\r\n\r\n    }\r\n\r\n    // Method to deposit money\r\n    public void deposit(double amount) {\r\n        // Write your code here\r\n        balance += amount;\r\n    }\r\n\r\n    // Method to withdraw money\r\n    public void withdraw(double amount) {\r\n        // Write your code here\r\n        if(amount <= balance){\r\n            balance -= amount;\r\n        }\r\n        else{\r\n            System.out.println(\"Insufficient Balance\");\r\n        }\r\n    }\r\n\r\n    // Method to get current balance\r\n    public double getBalance() {\r\n        // Write your code here\r\n        return balance;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Himanshu\n10000\n5000\n0",
+            "expectedOutput": "15000.0",
+            "actualOutput": "15000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 239,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "Sneha\n20000\n10000\n5000",
+            "expectedOutput": "25000.0",
+            "actualOutput": "25000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 205,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "Rahul\n5000\n1000\n7000",
+            "expectedOutput": "Insufficient Balance\n6000.0",
+            "actualOutput": "Insufficient Balance\r\n6000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 199,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "69": [
+      {
+        "id": 1791922709296,
+        "timestamp": "01:48:29",
+        "date": "14/10/2026",
+        "code": "class Product {\r\n    // Declare attributes\r\n    String name;\r\n    double price;\r\n\r\n    // Parameterized constructor\r\n    public Product(String name, double price) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.price = price;\r\n    }\r\n\r\n    // Method to calculate final discounted price\r\n    public double finalPrice(double discount) {\r\n        // Write your code here\r\n        double discountAmount = (price * discount)/100.0;\r\n        return price - discountAmount;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "Laptop\n50000\n10",
+            "expectedOutput": "45000.0",
+            "actualOutput": "45000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 209,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "Smartphone\n20000\n25",
+            "expectedOutput": "15000.0",
+            "actualOutput": "15000.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 215,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "Headphones\n2500\n0",
+            "expectedOutput": "2500.0",
+            "actualOutput": "2500.0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {},
+  "mcqs": {},
+  "timestamp": "2026-10-13T20:33:25.085Z"
+}
