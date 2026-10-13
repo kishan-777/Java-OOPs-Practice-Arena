@@ -112,6 +112,15 @@ app.post('/api/run', async (req, res) => {
         });
       }
 
+      let effectiveHeader = header;
+      const userClasses = [...processedCode.matchAll(/class\s+([A-Za-z_]\w*)/g)].map(m => m[1]);
+      for (const cls of userClasses) {
+        if (cls !== 'Main') {
+          const classRegex = new RegExp(`class\\s+${cls}\\s*\\{[\\s\\S]*?\\n\\}`, 'g');
+          effectiveHeader = effectiveHeader.replace(classRegex, '');
+        }
+      }
+
       // If user code defines class Main without main method, and footer provides main method
       if (/class\s+Main\b/.test(code) && !/public\s+static\s+void\s+main/.test(code) && footer) {
         let footerBody = footer.trim();
@@ -123,12 +132,12 @@ app.post('/api/run', async (req, res) => {
         }
         const lastBrace = processedCode.lastIndexOf('}');
         if (lastBrace !== -1) {
-          fullCode = `${header}\n${processedCode.substring(0, lastBrace)}\n${footerBody}\n}\n`;
+          fullCode = `${effectiveHeader}\n${processedCode.substring(0, lastBrace)}\n${footerBody}\n}\n`;
         } else {
-          fullCode = `${header}\n${processedCode}\n${footer}`;
+          fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
         }
       } else {
-        fullCode = `${header}\n${processedCode}\n${footer}`;
+        fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
       }
     }
   }
