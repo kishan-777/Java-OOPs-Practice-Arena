@@ -15,4 +15,4 @@ user_exact_submissions.json
 Fix_Windows_Apps.bat
 Remove_Bloatware.bat
 scanned_pages/
-.DS_Store
+*.pdf

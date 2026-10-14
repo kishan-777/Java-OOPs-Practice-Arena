@@ -20,15 +20,31 @@
     "20": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr [i] -= 32; \r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
     "21": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        char[] arr = sc.next().toCharArray();\r\n        for(int i = 0; i < arr.length; i++){\r\n            arr[i] += 32;\r\n        }\r\n        System.out.println(arr);\r\n    }\r\n}",
     "22": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        \r\n    }\r\n}",
+    "26": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        String s = sc.nextLine();\r\n        int vow = 0;\r\n        int cons = 0;\r\n        for(int i = 0; i < s.length(); i++){\r\n            char ch = Character.toLowerCase(s.charAt(i));\r\n            if(ch >= 'a' && ch <= 'z'){\r\n                if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u'){\r\n                    vow++;\r\n                }\r\n                else{\r\n                    cons++;\r\n                }\r\n            }\r\n        }\r\n        System.out.print(vow + \" \");\r\n         System.out.print(cons);\r\n    }\r\n}",
     "29": "class Box {\n    private int length;\n    private int breadth;\n    private int height;\n\n    public Box() {\n        this.length = 0;\n        this.breadth = 0;\n        this.height = 0;\n    }\n\n    public Box(int length, int breadth, int height) {\n        this.length = length;\n        this.breadth = breadth;\n        this.height = height;\n    }\n\n    public Box(Box b) {\n        this.length = b.length;\n        this.breadth = b.breadth;\n        this.height = b.height;\n    }\n\n    public int getLength() {\n        return length;\n    }\n\n    public int getBreadth() {\n        return breadth;\n    }\n\n    public int getHeight() {\n        return height;\n    }\n\n    public long calculateVolume() {\n        return (long) length * breadth * height;\n    }\n}",
     "30": "class Date {\n    private int month;\n    private int date;\n\n    public Date() {\n        this.month = 1;\n        this.date = 1;\n    }\n\n    public Date(int m, int d) {\n        this.month = m;\n        this.date = d;\n    }\n\n    public int daysInMonth() {\n        if (month == 2) {\n            return 28;\n        } else if (month == 4 || month == 6 || month == 9 || month == 11) {\n            return 30;\n        } else {\n            return 31;\n        }\n    }\n\n    public int getDay() {\n        return date;\n    }\n\n    public int getMonth() {\n        return month;\n    }\n\n    public void nextDay() {\n        date++;\n        if (date > daysInMonth()) {\n            date = 1;\n            month++;\n            if (month > 12) {\n                month = 1;\n            }\n        }\n    }\n}",
     "31": "class Employee {\n    private int e_Id;\n    private String name;\n    private int[] salary = new int[6];\n\n    public void getValues(int id, String name, int[] salary) {\n        this.e_Id = id;\n        this.name = name;\n        this.salary = salary;\n    }\n\n    public void printValues() {\n        System.out.println(e_Id);\n        System.out.println(name);\n        for (int i = 0; i < salary.length; i++) {\n            System.out.print(salary[i] + (i == salary.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalSalary() {\n        int total = 0;\n        for (int s : salary) {\n            total += s;\n        }\n        return total;\n    }\n\n    public int maxSalary() {\n        int maxIndex = 0;\n        int maxVal = salary[0];\n        for (int i = 1; i < salary.length; i++) {\n            if (salary[i] > maxVal) {\n                maxVal = salary[i];\n                maxIndex = i;\n            }\n        }\n        return maxIndex + 1; // 1-based index for the month\n    }\n}",
     "32": "class Tricycle {\n    private int speed;\n\n    public Tricycle() {\n        this.speed = 5;\n    }\n\n    public Tricycle(Tricycle t) {\n        this.speed = t.speed;\n    }\n\n    public void setSpeed(int s) {\n        if (s >= 0) {\n            this.speed = s;\n        }\n    }\n\n    public int getSpeed() {\n        return speed;\n    }\n\n    public void incr() {\n        speed++;\n    }\n\n    public void brake() {\n        if (speed > 0) {\n            speed--;\n        }\n    }\n}",
     "33": "import java.util.Arrays;\n\nclass Student {\n    private int studentId;\n    private String name;\n    private int[] marks = new int[5];\n\n    public Student(int studentId, String name, int[] marks) {\n        this.studentId = studentId;\n        this.name = name;\n        this.marks = marks;\n    }\n\n    public void printValues() {\n        System.out.println(studentId);\n        System.out.println(name);\n        for (int i = 0; i < marks.length; i++) {\n            System.out.print(marks[i] + (i == marks.length - 1 ? \"\" : \" \"));\n        }\n        System.out.println();\n    }\n\n    public int calTotalMarks() {\n        int total = 0;\n        for (int m : marks) {\n            total += m;\n        }\n        return total;\n    }\n\n    public int secondMaxMarks() {\n        int[] sortedMarks = marks.clone();\n        Arrays.sort(sortedMarks);\n        return sortedMarks[sortedMarks.length - 2];\n    }\n}",
+    "37": "static class Solution {\r\n    public static void printUnique(int[] a, int n) {\r\n        // Write your code here\r\n        String res = \"\";\r\n        for(int i = 0; i < n; i++){\r\n            int count = 0;\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i] == a[j]){\r\n                   count++;\r\n                }\r\n            }\r\n            if(count == 1){\r\n                System.out.print(res + a[i]);\r\n                res = \" \";\r\n            }\r\n        }\r\n    }\r\n}",
+    "38": "static class Solution {\r\n    public static void printDuplicates(int[] a, int n) {\r\n        String space = \"\";\r\n        \r\n        for (int i = 0; i < n; i++) {\r\n            // Count how many times a[i] appears in the array\r\n            int count = 0;\r\n            for (int j = 0; j < n; j++) {\r\n                if (a[j] == a[i]) {\r\n                    count++;\r\n                }\r\n            }\r\n            \r\n            // If it appears more than once, it is a duplicate\r\n            if (count > 1) {\r\n                // To print each duplicate value ONLY ONCE, we check if this is \r\n                // the first time we are encountering this number in the array.\r\n                boolean isFirstOccurrence = true;\r\n                for (int k = 0; k < i; k++) {\r\n                    if (a[k] == a[i]) {\r\n                        isFirstOccurrence = false;\r\n                        break;\r\n                    }\r\n                }\r\n                \r\n                // Print only on its first occurrence\r\n                if (isFirstOccurrence) {\r\n                    System.out.print(space + a[i]);\r\n                    space = \" \";\r\n                }\r\n            }\r\n        }\r\n    }\r\n}",
+    "39": "static class Solution {\r\n    public static void printFrequencies(int[] a, int n) {\r\n        // Write your code here\r\n        String space = \"\";\r\n\r\n        for(int i = 0; i < n; i++ ){\r\n            int count = 0;\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i] == a[j]){\r\n                    count++;\r\n                }\r\n            }\r\n            if(count > 1){\r\n                int FirstInd = i;\r\n                for(int k = 0; k < i; k++){\r\n                    if(a[k] == a[i]){\r\n                        FirstInd = k;\r\n                        break;\r\n                    }\r\n                   \r\n                }\r\n                 if(FirstInd == i){\r\n                    System.out.println(a[i] + \": \" + count);\r\n                }\r\n                \r\n            }\r\n        }\r\n\r\n    }\r\n} ",
+    "40": "static class Solution {\r\n    public static int findMin(ArrayList<Integer> list) {\r\n        \r\n        int min = list.get(0);\r\n        \r\n        for (int i : list) {\r\n            if (i < min) {\r\n                min = i;\r\n            }\r\n        }\r\n        \r\n        return min;\r\n    }\r\n}",
+    "42": "static class Solution {\r\n    public static int countPositive(ArrayList<Integer> list) {\r\n        // Write your code here\r\n        int pos = 0;\r\n        for(int i : list){\r\n            if(i > 0){\r\n                pos++;\r\n            }\r\n        }\r\n        return pos;\r\n    }\r\n}",
     "60": "static class Solution {\r\n    public static int countEven(int[][] matrix) {\r\n        // Write your code here\r\n        int eve = 0;\r\n        for(int i = 0; i < matrix.length; i++){\r\n            for(int j = 0; j < matrix[i].length; j++){\r\n                if(matrix[i][j] % 2 == 0){\r\n                   eve++;\r\n                }\r\n            }\r\n        }\r\n        return eve;\r\n    }\r\n}",
+    "61": "static class Solution {\r\n    public static boolean searchMatrix(int[][] matrix, int target) {\r\n        // Write your code here\r\n\r\n        for(int i = 0; i < matrix.length; i++){\r\n            for (int j = 0; j < matrix[i].length; j++){\r\n                if(matrix[i][j] == target){\r\n                    return true;\r\n                 }\r\n            }\r\n        }\r\n        return false;\r\n    }\r\n}",
+    "65": "static class Solution {\r\n    public static int[][] transpose(int[][] matrix) {\r\n        // Write your code here\r\n        int n = sc.nextInt();\r\n        \r\n    }\r\n}",
+    "66": "static class Solution {\r\n    public static int[] countPosNeg(int[][] matrix) {\r\n        int pos = 0;\r\n        int neg = 0;\r\n        \r\n        for (int i = 0; i < matrix.length; i++) {\r\n            for (int j = 0; j < matrix[i].length; j++) {\r\n                if (matrix[i][j] > 0) {\r\n                    pos++;\r\n                } else if (matrix[i][j] < 0) {\r\n                    neg++;\r\n                }\r\n            }\r\n        }\r\n        \r\n        return new int[] { pos, neg };\r\n    }\r\n}",
     "67": "class Rectangle {\r\n    // Declare attributes\r\n    int length;\r\n    int width;\r\n\r\n    // Parameterized constructor\r\n    public Rectangle(int length, int width) {\r\n        this.length = length;\r\n        this.width = width;\r\n    }\r\n\r\n    // Method to calculate area\r\n    public int area() {\r\n        return length * width;\r\n    }\r\n\r\n    public int getArea() {\r\n        return area();\r\n    }\r\n}",
     "68": "class BankAccount {\r\n    // Declare attributes\r\n    String name;\r\n    double balance;\r\n\r\n    // Parameterized constructor\r\n    public BankAccount(String name, double balance) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.balance = balance;\r\n\r\n    }\r\n\r\n    // Method to deposit money\r\n    public void deposit(double amount) {\r\n        // Write your code here\r\n        balance += amount;\r\n    }\r\n\r\n    // Method to withdraw money\r\n    public void withdraw(double amount) {\r\n        // Write your code here\r\n        if(amount <= balance){\r\n            balance -= amount;\r\n        }\r\n        else{\r\n            System.out.println(\"Insufficient Balance\");\r\n        }\r\n    }\r\n\r\n    // Method to get current balance\r\n    public double getBalance() {\r\n        // Write your code here\r\n        return balance;\r\n    }\r\n}",
-    "69": "class Product {\r\n    // Declare attributes\r\n    String name;\r\n    double price;\r\n\r\n    // Parameterized constructor\r\n    public Product(String name, double price) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.price = price;\r\n    }\r\n\r\n    // Method to calculate final discounted price\r\n    public double finalPrice(double discount) {\r\n        // Write your code here\r\n        double discountAmount = (price * discount)/100.0;\r\n        return price - discountAmount;\r\n    }\r\n}"
+    "69": "class Product {\r\n    // Declare attributes\r\n    String name;\r\n    double price;\r\n\r\n    // Parameterized constructor\r\n    public Product(String name, double price) {\r\n        // Write your code here\r\n        this.name = name;\r\n        this.price = price;\r\n    }\r\n\r\n    // Method to calculate final discounted price\r\n    public double finalPrice(double discount) {\r\n        // Write your code here\r\n        double discountAmount = (price * discount)/100.0;\r\n        return price - discountAmount;\r\n    }\r\n}",
+    "70": "static class Result {\r\n    static int maxMarks(int[] marks, int N) {\r\n        // Write your code here\r\n        int max = marks[0];\r\n        for(int i = 0; i < N; i++){\r\n            if(marks[i] > max){\r\n                max = marks[i];\r\n            }\r\n        }\r\n        return max;\r\n    }\r\n}",
+    "71": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int n = sc.nextInt();\r\n        for(int i = n; i >= 1; i--){\r\n            for(int j = 1; j <= i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            System.out.println();\r\n        }\r\n    }\r\n}",
+    "72": "static class Solution {\r\n    public static int count(int[] a, int T) {\r\n        // Write your code here\r\n        int neg = 0;\r\n        for(int i = 0; i < T; i++){\r\n            if (a[i] < 0){\r\n                neg++;\r\n            }\r\n        }\r\n        return neg;\r\n    }\r\n}",
+    "73": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int n = sc.nextInt();\r\n        for(int i = 1; i <= n; i++ ){\r\n            for(int j = 1; j <= n - i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            for(int k = 1; k <= i; k++){\r\n            System.out.print(k);\r\n        }\r\n        System.out.println();\r\n        } \r\n    }\r\n}",
+    "74": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int pos = 0;\r\n        int neg = 0;\r\n        int eve = 0;\r\n        int odd = 0;\r\n        for(int i = 0; i < 10; i++){\r\n            int val = sc.nextInt();\r\n            if(val >= 0){\r\n                pos++;\r\n            }\r\n            else if(val < 0){\r\n                neg++;\r\n            }\r\n            if(val % 2 == 0){\r\n                eve++;\r\n            }\r\n            else{\r\n                odd++;\r\n            }\r\n        }\r\n        System.out.println(pos);\r\n        System.out.println(neg);\r\n        System.out.println(eve);\r\n        System.out.println(odd);\r\n    }\r\n}",
+    "75": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n           int n = sc.nextInt();\r\n        for(int i = 1; i <= n; i++ ){\r\n            for(int j = 1; j <= n - i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            for(int k = i; k >= 1; k--){\r\n            System.out.print(k);\r\n        }\r\n        System.out.println();\r\n        } \r\n    }\r\n}",
+    "80": "static class Result {\r\n    static int findMax(int[] arr, int N) {\r\n        // Write your code here\r\n        int max = 0;\r\n        for(int i = 0; i < N; i++){\r\n            if(arr[i] > max){\r\n                max = arr[i];\r\n            }\r\n        }\r\n        return max;\r\n    }\r\n}"
   },
   "submissions": {
     "1": [
@@ -859,6 +875,94 @@
         ]
       }
     ],
+    "26": [
+      {
+        "id": 1791979338526,
+        "timestamp": "17:32:18",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        String s = sc.nextLine();\r\n        int vow = 0;\r\n        int cons = 0;\r\n        for(int i = 0; i < s.length(); i++){\r\n            char ch = Character.toLowerCase(s.charAt(i));\r\n            if(ch >= 'a' && ch <= 'z'){\r\n                if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u'){\r\n                    vow++;\r\n                }\r\n                else{\r\n                    cons++;\r\n                }\r\n            }\r\n        }\r\n        System.out.print(vow + \" \");\r\n         System.out.print(cons);\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "hello",
+            "expectedOutput": "2 3",
+            "actualOutput": "2 3",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 207,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "aeiou",
+            "expectedOutput": "5 0",
+            "actualOutput": "5 0",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 207,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "bcdfgh",
+            "expectedOutput": "0 6",
+            "actualOutput": "0 6",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 203,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 1791927157846,
+        "timestamp": "03:02:37",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\nclass Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        String s = sc.next();\r\n        int vow = 0;\r\n        int cons = 0;\r\n        \r\n        for (int i = 0; i < s.length(); i++) {\r\n            char ch = Character.toLowerCase(s.charAt(i));\r\n            if (ch >= 'a' && ch <= 'z') {\r\n                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\r\n                    vow++;\r\n                } else {\r\n                    cons++;\r\n                }\r\n            }\r\n        }\r\n        \r\n        System.out.println(vow + \" \" + cons);\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "hello",
+            "expectedOutput": "2 3",
+            "actualOutput": "2 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 205,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "aeiou",
+            "expectedOutput": "5 0",
+            "actualOutput": "5 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 201,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "bcdfgh",
+            "expectedOutput": "0 6",
+            "actualOutput": "0 6\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 199,
+            "error": null
+          }
+        ]
+      }
+    ],
     "29": [
       {
         "id": 1791903823422,
@@ -980,6 +1084,355 @@
             "passed": true,
             "isHidden": false,
             "executionTimeMs": 212,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "37": [
+      {
+        "id": 1791980620033,
+        "timestamp": "17:53:40",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static void printUnique(int[] a, int n) {\r\n        // Write your code here\r\n        String res = \"\";\r\n        for(int i = 0; i < n; i++){\r\n            int count = 0;\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i] == a[j]){\r\n                   count++;\r\n                }\r\n            }\r\n            if(count == 1){\r\n                System.out.print(res + a[i]);\r\n                res = \" \";\r\n            }\r\n        }\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "5\n1 2 2 3 4",
+            "expectedOutput": "1 3 4",
+            "actualOutput": "1 3 4",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 225,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "4\n5 5 5 5",
+            "expectedOutput": "",
+            "actualOutput": "",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 215,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "3\n10 20 30",
+            "expectedOutput": "10 20 30",
+            "actualOutput": "10 20 30",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 232,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "38": [
+      {
+        "id": 1791982650149,
+        "timestamp": "18:27:30",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static void printDuplicates(int[] a, int n) {\r\n        String space = \"\";\r\n        \r\n        for (int i = 0; i < n; i++) {\r\n            // Count how many times a[i] appears in the array\r\n            int count = 0;\r\n            for (int j = 0; j < n; j++) {\r\n                if (a[j] == a[i]) {\r\n                    count++;\r\n                }\r\n            }\r\n            \r\n            // If it appears more than once, it is a duplicate\r\n            if (count > 1) {\r\n                // To print each duplicate value ONLY ONCE, we check if this is \r\n                // the first time we are encountering this number in the array.\r\n                boolean isFirstOccurrence = true;\r\n                for (int k = 0; k < i; k++) {\r\n                    if (a[k] == a[i]) {\r\n                        isFirstOccurrence = false;\r\n                        break;\r\n                    }\r\n                }\r\n                \r\n                // Print only on its first occurrence\r\n                if (isFirstOccurrence) {\r\n                    System.out.print(space + a[i]);\r\n                    space = \" \";\r\n                }\r\n            }\r\n        }\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "6\n1 2 3 2 1 4",
+            "expectedOutput": "1 2",
+            "actualOutput": "1 2",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 235,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "4\n10 20 30 40",
+            "expectedOutput": "",
+            "actualOutput": "",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "39": [
+      {
+        "id": 1791984040038,
+        "timestamp": "18:50:40",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static void printFrequencies(int[] a, int n) {\r\n        // Write your code here\r\n        String space = \"\";\r\n\r\n        for(int i = 0; i < n; i++ ){\r\n            int count = 0;\r\n            for(int j = 0; j < n; j++){\r\n                if(a[i] == a[j]){\r\n                    count++;\r\n                }\r\n            }\r\n            if(count > 1){\r\n                int FirstInd = i;\r\n                for(int k = 0; k < i; k++){\r\n                    if(a[k] == a[i]){\r\n                        FirstInd = k;\r\n                        break;\r\n                    }\r\n                   \r\n                }\r\n                 if(FirstInd == i){\r\n                    System.out.println(a[i] + \": \" + count);\r\n                }\r\n                \r\n            }\r\n        }\r\n\r\n    }\r\n} ",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "7\n10 20 20 10 10 30 40",
+            "expectedOutput": "10: 3\r\n20: 2\r\n",
+            "actualOutput": "10: 3\r\n20: 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 224,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "40": [
+      {
+        "id": 1791986452649,
+        "timestamp": "19:30:52",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static int findMin(ArrayList<Integer> list) {\r\n        \r\n        int min = list.get(0);\r\n        \r\n        for (int i : list) {\r\n            if (i < min) {\r\n                min = i;\r\n            }\r\n        }\r\n        \r\n        return min;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "5\n20 5 15 2 30",
+            "expectedOutput": "2",
+            "actualOutput": "2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 212,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "4\n10 20 30 40",
+            "expectedOutput": "10",
+            "actualOutput": "10\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 203,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "3\n-5 -20 -1",
+            "expectedOutput": "-20",
+            "actualOutput": "-20\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
+            "error": null
+          },
+          {
+            "id": 4,
+            "input": "1\n42",
+            "expectedOutput": "42",
+            "actualOutput": "42\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 211,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "42": [
+      {
+        "id": 1791986437997,
+        "timestamp": "19:30:37",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static int countPositive(ArrayList<Integer> list) {\r\n        // Write your code here\r\n        int pos = 0;\r\n        for(int i : list){\r\n            if(i > 0){\r\n                pos++;\r\n            }\r\n        }\r\n        return pos;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "5\n-10 20 -5 30 40",
+            "expectedOutput": "3",
+            "actualOutput": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 231,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "3\n-1 -2 -3",
+            "expectedOutput": "0",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 222,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "3\n1 2 3",
+            "expectedOutput": "3",
+            "actualOutput": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 234,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "60": [
+      {
+        "id": 1791924337184,
+        "timestamp": "02:15:37",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static int countEven(int[][] matrix) {\r\n        // Write your code here\r\n        int eve = 0;\r\n        for(int i = 0; i < matrix.length; i++){\r\n            for(int j = 0; j < matrix[i].length; j++){\r\n                if(matrix[i][j] % 2 == 0){\r\n                   eve++;\r\n                }\r\n            }\r\n        }\r\n        return eve;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3 3\n1 2 3\n4 5 6\n7 8 9",
+            "expectedOutput": "4",
+            "actualOutput": "4\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 208,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 2\n2 4\n6 8",
+            "expectedOutput": "4",
+            "actualOutput": "4\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "2 3\n1 3 5\n7 9 11",
+            "expectedOutput": "0",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 213,
+            "error": null
+          },
+          {
+            "id": 4,
+            "input": "1 4\n10 21 32 43",
+            "expectedOutput": "2",
+            "actualOutput": "2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "61": [
+      {
+        "id": 1791924691279,
+        "timestamp": "02:21:31",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static boolean searchMatrix(int[][] matrix, int target) {\r\n        // Write your code here\r\n\r\n        for(int i = 0; i < matrix.length; i++){\r\n            for (int j = 0; j < matrix[i].length; j++){\r\n                if(matrix[i][j] == target){\r\n                    return true;\r\n                 }\r\n            }\r\n        }\r\n        return false;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3 3\n10 20 30\n40 50 60\n70 80 90\n50",
+            "expectedOutput": "true",
+            "actualOutput": "true\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 217,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "3 3\n10 20 30\n40 50 60\n70 80 90\n99",
+            "expectedOutput": "false",
+            "actualOutput": "false\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 204,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "2 2\n1 2\n3 4\n1",
+            "expectedOutput": "true",
+            "actualOutput": "true\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "66": [
+      {
+        "id": 1791926829036,
+        "timestamp": "02:57:09",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static int[] countPosNeg(int[][] matrix) {\r\n        int pos = 0;\r\n        int neg = 0;\r\n        \r\n        for (int i = 0; i < matrix.length; i++) {\r\n            for (int j = 0; j < matrix[i].length; j++) {\r\n                if (matrix[i][j] > 0) {\r\n                    pos++;\r\n                } else if (matrix[i][j] < 0) {\r\n                    neg++;\r\n                }\r\n            }\r\n        }\r\n        \r\n        return new int[] { pos, neg };\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "2 3\n10 -2 5\n-4 8 -9",
+            "expectedOutput": "Positive = 3\nNegative = 3",
+            "actualOutput": "Positive = 3\r\nNegative = 3\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 242,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "2 2\n1 2\n3 4",
+            "expectedOutput": "Positive = 4\nNegative = 0",
+            "actualOutput": "Positive = 4\r\nNegative = 0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 200,
+            "error": null
+          },
+          {
+            "id": 3,
+            "input": "1 3\n-1 -2 0",
+            "expectedOutput": "Positive = 0\nNegative = 2",
+            "actualOutput": "Positive = 0\r\nNegative = 2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
             "error": null
           }
         ]
@@ -1119,9 +1572,490 @@
           }
         ]
       }
+    ],
+    "70": [
+      {
+        "id": 1791983225768,
+        "timestamp": "18:37:05",
+        "date": "14/10/2026",
+        "code": "static class Result {\r\n    static int maxMarks(int[] marks, int N) {\r\n        // Write your code here\r\n        int max = marks[0];\r\n        for(int i = 0; i < N; i++){\r\n            if(marks[i] > max){\r\n                max = marks[i];\r\n            }\r\n        }\r\n        return max;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "7\n20 30 93 71 18 82 66",
+            "expectedOutput": "93",
+            "actualOutput": "93\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 233,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "4\n-10 -5 -20 -2",
+            "expectedOutput": "-2",
+            "actualOutput": "-2\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 202,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "71": [
+      {
+        "id": 1791925185269,
+        "timestamp": "02:29:45",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int n = sc.nextInt();\r\n        for(int i = n; i >= 1; i--){\r\n            for(int j = 1; j <= i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            System.out.println();\r\n        }\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "4",
+            "expectedOutput": "****\r\n***\r\n**\r\n*\r\n",
+            "actualOutput": "****\r\n***\r\n**\r\n*\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 220,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "3",
+            "expectedOutput": "***\r\n**\r\n*\r\n",
+            "actualOutput": "***\r\n**\r\n*\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 198,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "72": [
+      {
+        "id": 1791982971638,
+        "timestamp": "18:32:51",
+        "date": "14/10/2026",
+        "code": "static class Solution {\r\n    public static int count(int[] a, int T) {\r\n        // Write your code here\r\n        int neg = 0;\r\n        for(int i = 0; i < T; i++){\r\n            if (a[i] < 0){\r\n                neg++;\r\n            }\r\n        }\r\n        return neg;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "5\n10 -5 20 -3 -1",
+            "expectedOutput": "3",
+            "actualOutput": "3\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 246,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "3\n1 2 3",
+            "expectedOutput": "0",
+            "actualOutput": "0\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 209,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "73": [
+      {
+        "id": 1791925859630,
+        "timestamp": "02:40:59",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int n = sc.nextInt();\r\n        for(int i = 1; i <= n; i++ ){\r\n            for(int j = 1; j <= n - i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            for(int k = 1; k <= i; k++){\r\n            System.out.print(k);\r\n        }\r\n        System.out.println();\r\n        } \r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3",
+            "expectedOutput": "**1\r\n*12\r\n123\r\n",
+            "actualOutput": "**1\r\n*12\r\n123\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 197,
+            "error": null
+          },
+          {
+            "id": 2,
+            "input": "4",
+            "expectedOutput": "***1\r\n**12\r\n*123\r\n1234\r\n",
+            "actualOutput": "***1\r\n**12\r\n*123\r\n1234\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 185,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "74": [
+      {
+        "id": 1791926342162,
+        "timestamp": "02:49:02",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n        int pos = 0;\r\n        int neg = 0;\r\n        int eve = 0;\r\n        int odd = 0;\r\n        for(int i = 0; i < 10; i++){\r\n            int val = sc.nextInt();\r\n            if(val >= 0){\r\n                pos++;\r\n            }\r\n            else if(val < 0){\r\n                neg++;\r\n            }\r\n            if(val % 2 == 0){\r\n                eve++;\r\n            }\r\n            else{\r\n                odd++;\r\n            }\r\n        }\r\n        System.out.println(pos);\r\n        System.out.println(neg);\r\n        System.out.println(eve);\r\n        System.out.println(odd);\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "1 -2 3 -4 5 -6 7 -8 9 0",
+            "expectedOutput": "6\r\n4\r\n5\r\n5\r\n",
+            "actualOutput": "6\r\n4\r\n5\r\n5\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 201,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "75": [
+      {
+        "id": 1791925944908,
+        "timestamp": "02:42:24",
+        "date": "14/10/2026",
+        "code": "import java.util.Scanner;\r\n\r\npublic class Main {\r\n    public static void main(String[] args) {\r\n        Scanner sc = new Scanner(System.in);\r\n        // Write your code here\r\n           int n = sc.nextInt();\r\n        for(int i = 1; i <= n; i++ ){\r\n            for(int j = 1; j <= n - i; j++){\r\n                System.out.print(\"*\");\r\n            }\r\n            for(int k = i; k >= 1; k--){\r\n            System.out.print(k);\r\n        }\r\n        System.out.println();\r\n        } \r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "3",
+            "expectedOutput": "**1\r\n*21\r\n321\r\n",
+            "actualOutput": "**1\r\n*21\r\n321\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 222,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "80": [
+      {
+        "id": 1791982874363,
+        "timestamp": "18:31:14",
+        "date": "14/10/2026",
+        "code": "static class Result {\r\n    static int findMax(int[] arr, int N) {\r\n        // Write your code here\r\n        int max = 0;\r\n        for(int i = 0; i < N; i++){\r\n            if(arr[i] > max){\r\n                max = arr[i];\r\n            }\r\n        }\r\n        return max;\r\n    }\r\n}",
+        "success": true,
+        "isCompileError": false,
+        "results": [
+          {
+            "id": 1,
+            "input": "5\n12 45 67 23 9",
+            "expectedOutput": "67",
+            "actualOutput": "67\r\n",
+            "stderr": "",
+            "passed": true,
+            "isHidden": false,
+            "executionTimeMs": 224,
+            "error": null
+          }
+        ]
+      }
     ]
   },
   "notes": {},
-  "mcqs": {},
-  "timestamp": "2026-10-13T20:33:25.085Z"
+  "mcqs": {
+    "mcq_1": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_2": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_3": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_4": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_5": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_6": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_7": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_8": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_9": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_10": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_11": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_12": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_13": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_14": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_15": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_16": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_17": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_18": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_19": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_20": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_21": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_22": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_23": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_24": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_25": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_26": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_27": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_28": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_29": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_30": {
+      "selectedOption": 2,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_31": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_32": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_33": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_34": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_35": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_36": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_37": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_38": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_40": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_41": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_42": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_43": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_44": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_45": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_46": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_47": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_48": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_49": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_50": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_39": {
+      "selectedOption": 0,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_51": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_52": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_53": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_54": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    },
+    "mcq_55": {
+      "selectedOption": 1,
+      "isSubmitted": true,
+      "isCorrect": true
+    }
+  },
+  "timestamp": "2026-10-14T18:57:38.522Z"
 }

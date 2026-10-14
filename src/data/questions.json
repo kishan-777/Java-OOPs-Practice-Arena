@@ -1075,15 +1075,15 @@
     "title": "Calculate Average with Exception Handling",
     "category": "Exceptions & Error Handling",
     "difficulty": "Easy",
-    "description": "Calculate average of student marks: sum / n. Use try-catch to catch ArithmeticException (division by zero if n ==\n0), print e and return -1.",
-    "inputFormat": "Size n followed by array elements.",
-    "outputFormat": "Average value or exception output.",
-    "constraints": "0 <= n <= 100",
+    "description": "You are required to calculate the average of student marks using exception handling in Java.\n\nWhen calculating the average marks for a batch of student submissions, dividing the total sum of marks by the total number of students (n) can lead to a division by zero error if the batch is empty (n = 0). You must handle this scenario gracefully using a try-catch block.\n\nTask:\nWrite a method named calculateAverage in class Main that computes the integer average of student marks and catches ArithmeticException when division by zero occurs.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int calculateAverage(int[] arr, int n)\n• Steps:\n  1. Calculate the sum of all elements in the array arr.\n  2. Inside a try block, compute and return the integer division: sum / n.\n  3. Inside a catch (ArithmeticException e) block:\n     - Print the exception object e using System.out.println(e).\n     - Return -1.",
+    "inputFormat": "The first line contains an integer n representing the number of student marks.\nIf n > 0, the second line contains n space-separated integers representing the marks.",
+    "outputFormat": "Print the calculated integer average. If an ArithmeticException occurs (when n = 0), print the exception message followed by -1 on the next line.",
+    "constraints": "0 <= n <= 100\n0 <= arr[i] <= 100",
     "sampleInput": "4\n10 20 30 40",
     "sampleOutput": "25",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
-    "leetcodeStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n    }\n}",
+    "leetcodeStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "import java.util.*;\n\npublic class Main {\n    public static int calculateAverage(int[] arr, int n) {\n        // Write your code here\n        \n    }\n}",
     "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] arr = new int[n];\n            for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n            System.out.println(calculateAverage(arr, n));\n        }\n    }\n}",
     "testCases": [
       {
@@ -1100,8 +1100,8 @@
       }
     ],
     "solCode": "import java.util.*;\npublic class Main {\npublic static int calculateAverage(int[] arr, int n) {\nint sum = 0;\nfor(int i = 0; i < arr.length; i++){\nsum += arr[i];\n}\ntry{\nreturn sum/n;\n}catch(ArithmeticException e){\nSystem.out.println(e);\nreturn -1;\n}\n}\n}",
-    "scenario": "Calculate average of student marks: sum / n. Use try-catch to catch ArithmeticException (division by zero if n ==\n0), print e and return -1.",
-    "taskDetails": "In class `Main`, implement method:\n`public static int calculateAverage(int[] arr, int n)`\n- Calculate sum of array elements.\n- In a `try` block, compute `sum / n`.\n- In `catch (ArithmeticException e)`, print `e` and return `-1`."
+    "scenario": "You are required to calculate the average of student marks using exception handling in Java.\n\nWhen calculating the average marks for a batch of student submissions, dividing the total sum of marks by the total number of students (n) can lead to a division by zero error if the batch is empty (n = 0). You must handle this scenario gracefully using a try-catch block.\n\nTask:\nWrite a method named calculateAverage in class Main that computes the integer average of student marks and catches ArithmeticException when division by zero occurs.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int calculateAverage(int[] arr, int n)\n• Steps:\n  1. Calculate the sum of all elements in the array arr.\n  2. Inside a try block, compute and return the integer division: sum / n.\n  3. Inside a catch (ArithmeticException e) block:\n     - Print the exception object e using System.out.println(e).\n     - Return -1.",
+    "taskDetails": "You are required to calculate the average of student marks using exception handling in Java.\n\nWhen calculating the average marks for a batch of student submissions, dividing the total sum of marks by the total number of students (n) can lead to a division by zero error if the batch is empty (n = 0). You must handle this scenario gracefully using a try-catch block.\n\nTask:\nWrite a method named calculateAverage in class Main that computes the integer average of student marks and catches ArithmeticException when division by zero occurs.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int calculateAverage(int[] arr, int n)\n• Steps:\n  1. Calculate the sum of all elements in the array arr.\n  2. Inside a try block, compute and return the integer division: sum / n.\n  3. Inside a catch (ArithmeticException e) block:\n     - Print the exception object e using System.out.println(e).\n     - Return -1."
   },
   {
     "title": "Unique Elements in Array",
