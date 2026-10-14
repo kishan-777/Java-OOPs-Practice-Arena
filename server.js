@@ -195,8 +195,14 @@ app.post('/api/run', async (req, res) => {
         }
       } else {
         let finalFooter = footer;
-        if (/public\s+static\s+void\s+main/.test(footer) && !/class\s+Main\b/.test(footer)) {
-          finalFooter = `public class Main {\n${footer}`;
+        if (isInnerClass) {
+          if (/public\s+class\s+Main\s*\{/.test(finalFooter)) {
+            finalFooter = finalFooter.replace(/public\s+class\s+Main\s*\{/, '');
+          }
+        } else {
+          if (/public\s+static\s+void\s+main/.test(finalFooter) && !/class\s+Main\b/.test(finalFooter)) {
+            finalFooter = `public class Main {\n${finalFooter}`;
+          }
         }
         fullCode = `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
       }
