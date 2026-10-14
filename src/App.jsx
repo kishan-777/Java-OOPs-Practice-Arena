@@ -158,29 +158,37 @@ export default function App() {
         let localDrafts = {};
         let localSubs = {};
         let localNotes = {};
+        let localMcqs = {};
         try {
           localDrafts = JSON.parse(localStorage.getItem('java_oops_drafts') || '{}');
           localSubs = JSON.parse(localStorage.getItem('java_oops_submissions') || '{}');
           localNotes = JSON.parse(localStorage.getItem('java_oops_notes') || '{}');
+          localMcqs = JSON.parse(localStorage.getItem('java_oops_mcq_submitted') || '{}');
         } catch (e) {}
 
         const serverDrafts = serverProgress?.drafts || {};
         const serverSubs = serverProgress?.submissions || {};
         const serverNotes = serverProgress?.notes || {};
+        const serverMcqs = serverProgress?.mcqs || {};
 
         // Merge: server work is merged with local, preserving completed questions across devices
         const mergedDrafts = { ...serverDrafts, ...localDrafts };
         const mergedSubs = { ...serverSubs, ...localSubs };
         const mergedNotes = { ...serverNotes, ...localNotes };
+        const mergedMcqs = { ...serverMcqs, ...localMcqs };
 
         setDraftsMap(mergedDrafts);
         setSubmissionsMap(mergedSubs);
         setNotesMap(mergedNotes);
+        if (Object.keys(mergedMcqs).length > 0) {
+          setSubmittedMcqs(mergedMcqs);
+        }
 
         try {
           localStorage.setItem('java_oops_drafts', JSON.stringify(mergedDrafts));
           localStorage.setItem('java_oops_submissions', JSON.stringify(mergedSubs));
           localStorage.setItem('java_oops_notes', JSON.stringify(mergedNotes));
+          localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(mergedMcqs));
         } catch (e) {}
 
         // Restore solved checkmarks for questions with passed submissions
@@ -236,14 +244,26 @@ export default function App() {
         body: JSON.stringify({
           drafts: draftsMap,
           submissions: submissionsMap,
-          notes: notesMap
+          notes: notesMap,
+          mcqs: submittedMcqs
         })
       }).catch(() => {});
     } catch(e) {}
-  }, [draftsMap, submissionsMap, notesMap]);
+  }, [draftsMap, submissionsMap, notesMap, submittedMcqs]);
 
   useEffect(() => {
     localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(submittedMcqs));
+    if (Object.keys(submittedMcqs).length > 0) {
+      try {
+        fetch('http://localhost:3001/api/sync-user-code', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mcqs: submittedMcqs
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
   }, [submittedMcqs]);
 
   useEffect(() => {

@@ -1104,18 +1104,18 @@
     "taskDetails": "In class `Main`, implement method:\n`public static int calculateAverage(int[] arr, int n)`\n- Calculate sum of array elements.\n- In a `try` block, compute `sum / n`.\n- In `catch (ArithmeticException e)`, print `e` and return `-1`."
   },
   {
-    "title": "Unique Elements in Array and Matrix",
-    "category": "Arrays & Logic",
+    "title": "Unique Elements in Array",
+    "category": "Arrays",
     "difficulty": "Easy",
-    "description": "Given an array of size n (or 2D matrix r x c), print all unique elements (elements whose frequency of occurrence is exactly 1) in the order they appear.",
-    "inputFormat": "First line contains n (array size). Second line contains n space-separated integers.\n(For matrix mode: r, c followed by r x c integers).",
-    "outputFormat": "Print elements whose frequency is exactly 1 separated by spaces.",
-    "constraints": "1 <= n <= 1000\n-10000 <= arr[i] <= 10000",
+    "description": "Given an integer array of size n, find and print all the unique elements (elements that appear exactly once) separated by spaces.\n\nImplementation Details:\n• Method Signature: public static void printUnique(int[] a, int n)\n• Prints unique elements separated by space.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print unique elements separated by space.",
+    "constraints": "1 <= n <= 1000",
     "sampleInput": "5\n1 2 2 3 4",
     "sampleOutput": "1 3 4",
-    "headerCode": "import java.util.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n    }\n}",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
+    "leetcodeStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printUnique(a, n);\n        }\n    }\n}",
     "testCases": [
       {
@@ -1131,36 +1131,40 @@
         "output": "10 20 30"
       }
     ],
-    "solCode": "import java.util.Scanner;\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        for (int i = 0; i < n; i++) {\n            int count = 0;\n            for (int j = 0; j < n; j++) {\n                if (a[i] == a[j]) count++;\n            }\n            if (count == 1) System.out.print(a[i] + \" \");\n        }\n    }\n}",
+    "solCode": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        for (int i = 0; i < n; i++) {\n            int count = 0;\n            for (int j = 0; j < n; j++) {\n                if (a[i] == a[j]) count++;\n            }\n            if (count == 1) System.out.print(a[i] + \" \");\n        }\n    }\n}",
     "id": "37",
     "scenario": "Given an array of size n (or 2D matrix r x c), print all unique elements (elements whose frequency of occurrence is exactly 1) in the order they appear.",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
-    "title": "Duplicate Elements in Array and Matrix",
-    "category": "Arrays & Logic",
+    "title": "Duplicate Elements in Array",
+    "category": "Arrays",
     "difficulty": "Easy",
-    "description": "Given an array of size n, identify and print all duplicate elements. Each duplicate value must be printed only once.",
-    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
-    "outputFormat": "Print each duplicate value once, separated by space.",
+    "description": "Given an integer array of size n, find and print all duplicate elements (elements that appear more than once) separated by spaces.\n\nImplementation Details:\n• Method Signature: public static void printDuplicates(int[] a, int n)\n• Prints duplicate elements separated by space.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print duplicate elements separated by space.",
     "constraints": "1 <= n <= 1000",
-    "sampleInput": "6\n1 2 3 2 1 4",
-    "sampleOutput": "1 2",
-    "headerCode": "import java.util.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n    }\n}",
+    "sampleInput": "5\n1 2 2 3 3",
+    "sampleOutput": "2 3",
+    "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
+    "leetcodeStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
     "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printDuplicates(a, n);\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "6\n1 2 3 2 1 4",
-        "output": "1 2"
+        "input": "5\n1 2 2 3 3",
+        "output": "2 3"
       },
       {
-        "input": "4\n10 20 30 40",
+        "input": "4\n1 2 3 4",
         "output": ""
+      },
+      {
+        "input": "4\n9 9 9 9",
+        "output": "9"
       }
     ],
-    "solCode": "import java.util.Scanner;\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        boolean[] visited = new boolean[n];\n        for (int i = 0; i < n; i++) {\n            if (visited[i]) continue;\n            int count = 0;\n            for (int j = 0; j < n; j++) {\n                if (a[i] == a[j]) {\n                    count++;\n                    if (j > i) visited[j] = true;\n                }\n            }\n            if (count > 1) System.out.print(a[i] + \" \");\n        }\n    }\n}",
+    "solCode": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        boolean[] visited = new boolean[n];\n        for (int i = 0; i < n; i++) {\n            if (visited[i]) continue;\n            int count = 0;\n            for (int j = 0; j < n; j++) {\n                if (a[i] == a[j]) {\n                    count++;\n                    if (j > i) visited[j] = true;\n                }\n            }\n            if (count > 1) System.out.print(a[i] + \" \");\n        }\n    }\n}",
     "id": "38",
     "scenario": "Given an array of size n, identify and print all duplicate elements. Each duplicate value must be printed only once.",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
@@ -1193,500 +1197,640 @@
   {
     "id": "40",
     "title": "Find Minimum in ArrayList",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Find Minimum in ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(20); list.add(5); list.add(15);\nlist.add(2); list.add(30);\nSystem.out.println(findMin(list));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [20, 5, 15, 2, 30]",
+    "description": "Given an ArrayList of integers, write a method to find and return the minimum element in the list.\n\nImplementation Details:\n• Method Signature: public static int findMin(ArrayList<Integer> list)\n• Returns the minimum integer value in list. If the list is empty, return -1.",
+    "inputFormat": "First line contains an integer n representing the size of the list.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the minimum integer element.",
+    "constraints": "1 <= n <= 1000\n-10^5 <= element <= 10^5",
+    "sampleInput": "5\n20 5 15 2 30",
     "sampleOutput": "2",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.findMin(list));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "5\n20 5 15 2 30",
+        "output": "2"
+      },
+      {
+        "input": "4\n10 20 30 40",
+        "output": "10"
+      },
+      {
+        "input": "3\n-5 -20 -1",
+        "output": "-20"
+      },
+      {
+        "input": "1\n42",
+        "output": "42"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(20); list.add(5); list.add(15);\nlist.add(2); list.add(30);\nSystem.out.println(findMin(list));\n\n// Solution implementation\nstatic int findMin(ArrayList<Integer> list) {\nint min = list.get(0);\nfor (int x : list) {\nif (x < min) {\nmin = x;\n}\n}\nreturn min;\n}",
+    "solCode": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        if (list == null || list.isEmpty()) return -1;\n        int min = list.get(0);\n        for (int x : list) {\n            if (x < min) min = x;\n        }\n        return min;\n    }\n}",
     "scenario": "Find Minimum in ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(20); list.add(5); list.add(15);\nlist.add(2); list.add(30);\nSystem.out.println(findMin(list));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "41",
     "title": "Calculate Sum of ArrayList",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Calculate Sum of ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(sum(list));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [10, 20, 30, 40]",
+    "description": "Given an ArrayList of integers, calculate and return the sum of all elements.\n\nImplementation Details:\n• Method Signature: public static int sum(ArrayList<Integer> list)\n• Returns the total sum of integers in list.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the total sum.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "4\n10 20 30 40",
     "sampleOutput": "100",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.sum(list));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "4\n10 20 30 40",
+        "output": "100"
+      },
+      {
+        "input": "3\n5 5 5",
+        "output": "15"
+      },
+      {
+        "input": "2\n-10 10",
+        "output": "0"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(sum(list));\n\n// Solution implementation\nstatic int sum(ArrayList<Integer> list) {\nint total = 0;\nfor (int x : list) {\ntotal += x;\n}\nreturn total;\n}",
+    "solCode": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        int total = 0;\n        for (int x : list) total += x;\n        return total;\n    }\n}",
     "scenario": "Calculate Sum of ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(sum(list));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "42",
     "title": "Count Positive Numbers",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Positive Numbers.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(-10); list.add(20); list.add(-5);\nlist.add(30); list.add(40);\nSystem.out.println(countPositive(list));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [-10, 20, -5, 30, 40]",
+    "description": "Given an ArrayList of integers, count and return how many numbers are strictly positive (> 0).\n\nImplementation Details:\n• Method Signature: public static int countPositive(ArrayList<Integer> list)\n• Returns count of elements strictly greater than 0.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the count of positive numbers.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "5\n-10 20 -5 30 40",
     "sampleOutput": "3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.countPositive(list));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "5\n-10 20 -5 30 40",
+        "output": "3"
+      },
+      {
+        "input": "3\n-1 -2 -3",
+        "output": "0"
+      },
+      {
+        "input": "3\n1 2 3",
+        "output": "3"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(-10); list.add(20); list.add(-5);\nlist.add(30); list.add(40);\nSystem.out.println(countPositive(list));\n\n// Solution implementation\nstatic int countPositive(ArrayList<Integer> list) {\nint count = 0;\nfor (int x : list) {\nif (x > 0) {\ncount++;\n}\n}\nreturn count;\n}",
+    "solCode": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        int count = 0;\n        for (int x : list) {\n            if (x > 0) count++;\n        }\n        return count;\n    }\n}",
     "scenario": "Count Positive Numbers.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(-10); list.add(20); list.add(-5);\nlist.add(30); list.add(40);\nSystem.out.println(countPositive(list));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "43",
     "title": "Find Average",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Find Average.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(average(list));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [10, 20, 30, 40]",
+    "description": "Given an ArrayList of integers, calculate and return the average of all elements as a double.\n\nImplementation Details:\n• Method Signature: public static double average(ArrayList<Integer> list)\n• Returns the double average.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the average as a double.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "4\n10 20 30 40",
     "sampleOutput": "25.0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.average(list));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "4\n10 20 30 40",
+        "output": "25.0"
+      },
+      {
+        "input": "2\n10 15",
+        "output": "12.5"
+      },
+      {
+        "input": "1\n50",
+        "output": "50.0"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(average(list));\n\n// Solution implementation\nstatic double average(ArrayList<Integer> list) {\nint sum = 0;\nfor (int x : list) {\nsum += x;\n}\nreturn (double) sum / list.size();\n}",
+    "solCode": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        int sum = 0;\n        for (int x : list) sum += x;\n        return (double) sum / list.size();\n    }\n}",
     "scenario": "Find Average.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(average(list));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "44",
     "title": "Search Element in ArrayList",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Search Element in ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(search(list, 30));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [10, 20, 30, 40], target = 30",
+    "description": "Given an ArrayList of integers and a target value, check if target is present in the list.\n\nImplementation Details:\n• Method Signature: public static boolean search(ArrayList<Integer> list, int target)\n• Returns true if target exists in list, false otherwise.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.\nThird line contains integer target.",
+    "outputFormat": "Print true if found, false otherwise.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "4\n10 20 30 40\n30",
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.search(list, target));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "4\n10 20 30 40\n30",
+        "output": "true"
+      },
+      {
+        "input": "4\n10 20 30 40\n50",
+        "output": "false"
+      },
+      {
+        "input": "1\n99\n99",
+        "output": "true"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(search(list, 30));\n\n// Solution implementation\nstatic boolean search(ArrayList<Integer> list, int target) {\nfor (int x : list) {\nif (x == target) {\nreturn true;\n}\n}\nreturn false;\n}",
+    "solCode": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        for (int x : list) {\n            if (x == target) return true;\n        }\n        return false;\n    }\n}",
     "scenario": "Search Element in ArrayList.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(30); list.add(40);\nSystem.out.println(search(list, 30));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "45",
     "title": "Count Occurrence of Number",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Occurrence of Number.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(10);\nlist.add(30); list.add(10);\nSystem.out.println(count(list, 10));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [10, 20, 10, 30, 10], target = 10",
+    "description": "Given an ArrayList of integers and a target value, count how many times target appears in the list.\n\nImplementation Details:\n• Method Signature: public static int countOccurrences(ArrayList<Integer> list, int target)\n• Returns frequency of target.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.\nThird line contains target.",
+    "outputFormat": "Print the frequency count.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "5\n10 20 10 30 10\n10",
     "sampleOutput": "3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.countOccurrences(list, target));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "5\n10 20 10 30 10\n10",
+        "output": "3"
+      },
+      {
+        "input": "4\n1 2 3 4\n5",
+        "output": "0"
+      },
+      {
+        "input": "3\n7 7 7\n7",
+        "output": "3"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(10);\nlist.add(30); list.add(10);\nSystem.out.println(count(list, 10));\n\n// Solution implementation\nstatic int count(ArrayList<Integer> list, int target) {\nint count = 0;\nfor (int x : list) {\nif (x == target) {\ncount++;\n}\n}\nreturn count;\n}",
+    "solCode": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        int count = 0;\n        for (int x : list) {\n            if (x == target) count++;\n        }\n        return count;\n    }\n}",
     "scenario": "Count Occurrence of Number.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(20); list.add(10);\nlist.add(30); list.add(10);\nSystem.out.println(count(list, 10));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "46",
     "title": "Separate Even and Odd",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Separate Even and Odd.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(15); list.add(20);\nlist.add(7); list.add(8);\nSystem.out.println(separateEven(list));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "list = [10, 15, 20, 7, 8]",
-    "sampleOutput": "[10, 20, 8]",
+    "description": "Given an ArrayList of integers, filter and return a new ArrayList containing only the even numbers in their original order.\n\nImplementation Details:\n• Method Signature: public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list)\n• Returns ArrayList containing only even numbers.",
+    "inputFormat": "First line contains an integer n.\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the even numbers separated by space.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "5\n10 15 20 7 8",
+    "sampleOutput": "10 20 8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.separateEvenOdd(list);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
+        "input": "5\n10 15 20 7 8",
+        "output": "10 20 8"
+      },
+      {
+        "input": "3\n1 3 5",
         "output": ""
+      },
+      {
+        "input": "4\n2 4 6 8",
+        "output": "2 4 6 8"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(15); list.add(20);\nlist.add(7); list.add(8);\nSystem.out.println(separateEven(list));\n\n// Solution implementation\nstatic ArrayList<Integer> separateEven(ArrayList<Integer> list) {\nArrayList<Integer> result = new ArrayList<>();\nfor (int x : list) {\nif (x % 2 == 0) {\nresult.add(x);\n}\n}\nreturn result;\n}",
+    "solCode": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        ArrayList<Integer> result = new ArrayList<>();\n        for (int x : list) {\n            if (x % 2 == 0) result.add(x);\n        }\n        return result;\n    }\n}",
     "scenario": "Separate Even and Odd.\nSample driver usage:\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10); list.add(15); list.add(20);\nlist.add(7); list.add(8);\nSystem.out.println(separateEven(list));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "47",
     "title": "Merge Two ArrayLists",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Merge Two ArrayLists.\nSample driver usage:\nArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20);\nb.add(30); b.add(40);\nSystem.out.println(merge(a, b));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "a = [10, 20], b = [30, 40]",
-    "sampleOutput": "[10, 20, 30, 40]",
+    "description": "Given two ArrayLists of integers, merge them into a single ArrayList and return it.\n\nImplementation Details:\n• Method Signature: public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2)\n• Returns merged ArrayList containing all elements of list1 followed by list2.",
+    "inputFormat": "First line contains n1.\nSecond line contains n1 space-separated integers.\nThird line contains n2.\nFourth line contains n2 space-separated integers.",
+    "outputFormat": "Print merged elements separated by space.",
+    "constraints": "1 <= n1, n2 <= 1000",
+    "sampleInput": "2\n10 20\n2\n30 40",
+    "sampleOutput": "10 20 30 40",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.merge(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "2\n10 20\n2\n30 40",
+        "output": "10 20 30 40"
+      },
+      {
+        "input": "1\n5\n1\n10",
+        "output": "5 10"
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20);\nb.add(30); b.add(40);\nSystem.out.println(merge(a, b));\n\n// Solution implementation\nstatic ArrayList<Integer> merge(ArrayList<Integer> a, ArrayList<Integer> b) {\nArrayList<Integer> result = new ArrayList<>();\nresult.addAll(a);\nresult.addAll(b);\nreturn result;\n}",
+    "solCode": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        ArrayList<Integer> res = new ArrayList<>(list1);\n        res.addAll(list2);\n        return res;\n    }\n}",
     "scenario": "Merge Two ArrayLists.\nSample driver usage:\nArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20);\nb.add(30); b.add(40);\nSystem.out.println(merge(a, b));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "48",
     "title": "Find Common Elements",
-    "category": "ArrayLists & Collections",
+    "category": "ArrayList",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Find Common Elements.\nSample driver usage:\nArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20); a.add(30); a.add(40);\nb.add(20); b.add(40); b.add(50);\nSystem.out.println(common(a, b));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "a = [10, 20, 30, 40], b = [20, 40, 50]",
-    "sampleOutput": "[20, 40]",
+    "description": "Given two ArrayLists of integers, return a new ArrayList containing elements common to both lists (without duplicates).\n\nImplementation Details:\n• Method Signature: public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2)\n• Returns list of common elements.",
+    "inputFormat": "First line contains n1.\nSecond line contains n1 integers.\nThird line contains n2.\nFourth line contains n2 integers.",
+    "outputFormat": "Print common elements separated by space.",
+    "constraints": "1 <= n1, n2 <= 1000",
+    "sampleInput": "4\n10 20 30 40\n3\n20 40 50",
+    "sampleOutput": "20 40",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.findCommon(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
+        "input": "4\n10 20 30 40\n3\n20 40 50",
+        "output": "20 40"
+      },
+      {
+        "input": "3\n1 2 3\n3\n4 5 6",
         "output": ""
       }
     ],
-    "solCode": "// Main demonstration\n// ArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20); a.add(30); a.add(40);\nb.add(20); b.add(40); b.add(50);\nSystem.out.println(common(a, b));\n\n// Solution implementation\nstatic ArrayList<Integer> common(ArrayList<Integer> a, ArrayList<Integer> b) {\nArrayList<Integer> result = new ArrayList<>();\nfor (int x : a) {\nif (b.contains(x) && !result.contains(x)) {\nresult.add(x);\n}\n}\nreturn result;\n}",
+    "solCode": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        ArrayList<Integer> res = new ArrayList<>();\n        for (int x : list1) {\n            if (list2.contains(x) && !res.contains(x)) res.add(x);\n        }\n        return res;\n    }\n}",
     "scenario": "Find Common Elements.\nSample driver usage:\nArrayList<Integer> a = new ArrayList<>();\nArrayList<Integer> b = new ArrayList<>();\na.add(10); a.add(20); a.add(30); a.add(40);\nb.add(20); b.add(40); b.add(50);\nSystem.out.println(common(a, b));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "49",
     "title": "HashMap — Find Value of Key",
-    "category": "ArrayLists & Collections",
+    "category": "HashMap",
     "difficulty": "Easy",
-    "description": "Implement the solution for: HashMap — Find Value of Key.\nSample driver usage:\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"Java\", 90); map.put(\"Python\", 80); map.put(\"C++\", 85);\nSystem.out.println(getMarks(map, \"Java\"));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "map = {\"Java\": 90, \"Python\": 80, \"C++\": 85}, key = \"Java\"",
+    "description": "Given a HashMap<String, Integer> and a search key, return the corresponding value. If key is not found, return -1.\n\nImplementation Details:\n• Method Signature: public static int getValue(HashMap<String, Integer> map, String key)\n• Returns map value or -1 if absent.",
+    "inputFormat": "First line contains n.\nNext n pairs of String and Integer.\nNext line contains search key.",
+    "outputFormat": "Print the mapped integer value or -1.",
+    "constraints": "1 <= n <= 1000",
+    "sampleInput": "3\nJava 90 Python 80 Cpp 85\nJava",
     "sampleOutput": "90",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            HashMap<String, Integer> map = new HashMap<>();\n            for (int i = 0; i < n; i++) {\n                String k = sc.next();\n                int v = sc.nextInt();\n                map.put(k, v);\n            }\n            String query = sc.next();\n            System.out.println(Solution.getValue(map, query));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "3\nJava 90 Python 80 Cpp 85\nJava",
+        "output": "90"
+      },
+      {
+        "input": "3\nJava 90 Python 80 Cpp 85\nRuby",
+        "output": "-1"
       }
     ],
-    "solCode": "// Main demonstration\n// HashMap<String, Integer> map = new HashMap<>();\nmap.put(\"Java\", 90); map.put(\"Python\", 80); map.put(\"C++\", 85);\nSystem.out.println(getMarks(map, \"Java\"));\n\n// Solution implementation\nstatic int getMarks(HashMap<String, Integer> map, String key) {\nreturn map.getOrDefault(key, -1);\n}\n\u0001 Strings",
+    "solCode": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        return map.getOrDefault(key, -1);\n    }\n}",
     "scenario": "HashMap — Find Value of Key.\nSample driver usage:\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"Java\", 90); map.put(\"Python\", 80); map.put(\"C++\", 85);\nSystem.out.println(getMarks(map, \"Java\"));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "50",
     "title": "Count Digits in String",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Digits in String.\nSample driver usage:\nString str = \"abc123xyz45\";\nSystem.out.println(countDigits(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"abc123xyz45\"",
+    "description": "Given a string, count and return the total number of numeric digit characters ('0'-'9') in it.\n\nImplementation Details:\n• Method Signature: public static int countDigits(String s)\n• Returns the count of digits.",
+    "inputFormat": "A single line of text.",
+    "outputFormat": "Print the count of digits.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "abc123xyz45",
     "sampleOutput": "5",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countDigits(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "abc123xyz45",
+        "output": "5"
+      },
+      {
+        "input": "hello",
+        "output": "0"
+      },
+      {
+        "input": "2026",
+        "output": "4"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"abc123xyz45\";\nSystem.out.println(countDigits(str));\n\n// Solution implementation\nstatic int countDigits(String str) {\nint count = 0;\nfor (char ch : str.toCharArray()) {\nif (Character.isDigit(ch)) {\ncount++;\n}\n}\nreturn count;\n}",
+    "solCode": "static class Solution {\n    public static int countDigits(String s) {\n        int count = 0;\n        for (char ch : s.toCharArray()) {\n            if (Character.isDigit(ch)) count++;\n        }\n        return count;\n    }\n}",
     "scenario": "Count Digits in String.\nSample driver usage:\nString str = \"abc123xyz45\";\nSystem.out.println(countDigits(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "51",
     "title": "Count Uppercase Characters",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Uppercase Characters.\nSample driver usage:\nString str = \"JavaPROGRAM\";\nSystem.out.println(countUppercase(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"JavaPROGRAM\"",
+    "description": "Given a string, count and return the total number of uppercase letters in it.\n\nImplementation Details:\n• Method Signature: public static int countUppercase(String s)\n• Returns the count of uppercase characters.",
+    "inputFormat": "A single line containing the string.",
+    "outputFormat": "Print the count of uppercase characters.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "JavaPROGRAM",
     "sampleOutput": "8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countUppercase(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "JavaPROGRAM",
+        "output": "8"
+      },
+      {
+        "input": "hello",
+        "output": "0"
+      },
+      {
+        "input": "OOP",
+        "output": "3"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"JavaPROGRAM\";\nSystem.out.println(countUppercase(str));\n\n// Solution implementation\nstatic int countUppercase(String str) {\nint count = 0;\nfor (char ch : str.toCharArray()) {\nif (Character.isUpperCase(ch)) {\ncount++;\n}\n}\nreturn count;\n}",
+    "solCode": "static class Solution {\n    public static int countUppercase(String s) {\n        int count = 0;\n        for (char ch : s.toCharArray()) {\n            if (Character.isUpperCase(ch)) count++;\n        }\n        return count;\n    }\n}",
     "scenario": "Count Uppercase Characters.\nSample driver usage:\nString str = \"JavaPROGRAM\";\nSystem.out.println(countUppercase(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "52",
     "title": "Remove Vowels",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Remove Vowels.\nSample driver usage:\nString str = \"education\";\nSystem.out.println(removeVowels(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"education\"",
+    "description": "Given a string, remove all vowels ('a','e','i','o','u','A','E','I','O','U') and return the resulting string.\n\nImplementation Details:\n• Method Signature: public static String removeVowels(String s)\n• Returns string without vowels.",
+    "inputFormat": "A single line containing the string.",
+    "outputFormat": "Print the string without vowels.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "education",
     "sampleOutput": "dctn",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeVowels(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "education",
+        "output": "dctn"
+      },
+      {
+        "input": "xyz",
+        "output": "xyz"
+      },
+      {
+        "input": "Java",
+        "output": "Jv"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"education\";\nSystem.out.println(removeVowels(str));\n\n// Solution implementation\nstatic String removeVowels(String str) {\nString result = \"\";\nfor (char ch : str.toCharArray()) {\nif (ch != 'a' && ch != 'e' &&\nch != 'i' && ch != 'o' &&\nch != 'u') {\nresult += ch;\n}\n}\nreturn result;\n}",
+    "solCode": "static class Solution {\n    public static String removeVowels(String s) {\n        StringBuilder sb = new StringBuilder();\n        for (char ch : s.toCharArray()) {\n            char low = Character.toLowerCase(ch);\n            if (low != 'a' && low != 'e' && low != 'i' && low != 'o' && low != 'u') {\n                sb.append(ch);\n            }\n        }\n        return sb.toString();\n    }\n}",
     "scenario": "Remove Vowels.\nSample driver usage:\nString str = \"education\";\nSystem.out.println(removeVowels(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "53",
     "title": "Toggle Case",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Toggle Case.\nSample driver usage:\nString str = \"JaVa\";\nSystem.out.println(toggleCase(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"JaVa\"",
+    "description": "Given a string, toggle the case of every character (convert uppercase to lowercase and vice-versa).\n\nImplementation Details:\n• Method Signature: public static String toggleCase(String s)\n• Returns string with inverted case.",
+    "inputFormat": "A single line containing the string.",
+    "outputFormat": "Print the toggled string.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "JaVa",
     "sampleOutput": "jAvA",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.toggleCase(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "JaVa",
+        "output": "jAvA"
+      },
+      {
+        "input": "HeLLo",
+        "output": "hEllO"
+      },
+      {
+        "input": "123",
+        "output": "123"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"JaVa\";\nSystem.out.println(toggleCase(str));\n\n// Solution implementation\nstatic String toggleCase(String str) {\nString result = \"\";\nfor (char ch : str.toCharArray()) {\nif (Character.isUpperCase(ch)) {\nresult += Character.toLowerCase(ch);\n} else {\nresult += Character.toUpperCase(ch);\n}\n}\nreturn result;\n}\n▶ Output\njAvA",
+    "solCode": "static class Solution {\n    public static String toggleCase(String s) {\n        StringBuilder sb = new StringBuilder();\n        for (char ch : s.toCharArray()) {\n            if (Character.isUpperCase(ch)) sb.append(Character.toLowerCase(ch));\n            else if (Character.isLowerCase(ch)) sb.append(Character.toUpperCase(ch));\n            else sb.append(ch);\n        }\n        return sb.toString();\n    }\n}",
     "scenario": "Toggle Case.\nSample driver usage:\nString str = \"JaVa\";\nSystem.out.println(toggleCase(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "54",
     "title": "Count Words",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Words.\nSample driver usage:\nString str = \"Java is very easy\";\nSystem.out.println(countWords(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"Java is very easy\"",
+    "description": "Given a sentence, count and return the total number of words separated by whitespace.\n\nImplementation Details:\n• Method Signature: public static int countWords(String s)\n• Returns word count.",
+    "inputFormat": "A single line containing the sentence.",
+    "outputFormat": "Print the word count integer.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "Java is very easy",
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countWords(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "Java is very easy",
+        "output": "4"
+      },
+      {
+        "input": "Hello",
+        "output": "1"
+      },
+      {
+        "input": "   Multiple   spaces   here  ",
+        "output": "3"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"Java is very easy\";\nSystem.out.println(countWords(str));\n\n// Solution implementation\nstatic int countWords(String str) {\nString[] words = str.trim().split(\"\\\\s+\");\nreturn words.length;\n}",
+    "solCode": "static class Solution {\n    public static int countWords(String s) {\n        if (s == null || s.trim().isEmpty()) return 0;\n        return s.trim().split(\"\\\\s+\").length;\n    }\n}",
     "scenario": "Count Words.\nSample driver usage:\nString str = \"Java is very easy\";\nSystem.out.println(countWords(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "55",
     "title": "Find Longest Word",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Find Longest Word.\nSample driver usage:\nString str = \"Java programming is interesting\";\nSystem.out.println(longestWord(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"Java programming is interesting\"",
+    "description": "Given a sentence, find and return the first longest word.\n\nImplementation Details:\n• Method Signature: public static String findLongestWord(String s)\n• Returns the longest word.",
+    "inputFormat": "A single line containing the sentence.",
+    "outputFormat": "Print the longest word.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "Java programming is interesting",
     "sampleOutput": "programming",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.findLongestWord(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "Java programming is interesting",
+        "output": "programming"
+      },
+      {
+        "input": "a bb ccc",
+        "output": "ccc"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"Java programming is interesting\";\nSystem.out.println(longestWord(str));\n\n// Solution implementation\nstatic String longestWord(String str) {\nString[] words = str.split(\" \");\nString longest = \"\";\nfor (String word : words) {\nif (word.length() > longest.length()) {\nlongest = word;\n}\n}\nreturn longest;\n}",
+    "solCode": "static class Solution {\n    public static String findLongestWord(String s) {\n        String[] words = s.trim().split(\"\\\\s+\");\n        String longest = \"\";\n        for (String w : words) {\n            if (w.length() > longest.length()) longest = w;\n        }\n        return longest;\n    }\n}",
     "scenario": "Find Longest Word.\nSample driver usage:\nString str = \"Java programming is interesting\";\nSystem.out.println(longestWord(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "56",
     "title": "Check String Contains Only Digits",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Check String Contains Only Digits.\nSample driver usage:\nString str = \"123456\";\nSystem.out.println(onlyDigits(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"123456\"",
+    "description": "Given a string, check if it contains only numeric digits.\n\nImplementation Details:\n• Method Signature: public static boolean containsOnlyDigits(String s)\n• Returns true if string consists exclusively of digits, false otherwise.",
+    "inputFormat": "A single line string.",
+    "outputFormat": "Print true or false.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "123456",
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.containsOnlyDigits(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "123456",
+        "output": "true"
+      },
+      {
+        "input": "12a34",
+        "output": "false"
+      },
+      {
+        "input": "abc",
+        "output": "false"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"123456\";\nSystem.out.println(onlyDigits(str));\n\n// Solution implementation\nstatic boolean onlyDigits(String str) {\nfor (char ch : str.toCharArray()) {\nif (!Character.isDigit(ch)) {\nreturn false;\n}\n}\nreturn true;\n}",
+    "solCode": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        if (s == null || s.isEmpty()) return false;\n        for (char ch : s.toCharArray()) {\n            if (!Character.isDigit(ch)) return false;\n        }\n        return true;\n    }\n}",
     "scenario": "Check String Contains Only Digits.\nSample driver usage:\nString str = \"123456\";\nSystem.out.println(onlyDigits(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "57",
     "title": "Remove Duplicate Characters",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Remove Duplicate Characters.\nSample driver usage:\nString str = \"programming\";\nSystem.out.println(removeDuplicates(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"programming\"",
-    "sampleOutput": "progamin",
+    "description": "Given a string, remove all duplicate characters, keeping only the first occurrence of each character.\n\nImplementation Details:\n• Method Signature: public static String removeDuplicates(String s)\n• Returns string with duplicate characters removed.",
+    "inputFormat": "A single line string.",
+    "outputFormat": "Print the string with duplicates removed.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "programming",
+    "sampleOutput": "progami",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeDuplicates(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "programming",
+        "output": "progamin"
+      },
+      {
+        "input": "banana",
+        "output": "ban"
+      },
+      {
+        "input": "abc",
+        "output": "abc"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"programming\";\nSystem.out.println(removeDuplicates(str));\n\n// Solution implementation\nstatic String removeDuplicates(String str) {\nString result = \"\";\nfor (char ch : str.toCharArray()) {\nif (result.indexOf(ch) == -1) {\nresult += ch;\n}\n}\nreturn result;\n}",
+    "solCode": "static class Solution {\n    public static String removeDuplicates(String s) {\n        StringBuilder sb = new StringBuilder();\n        for (char ch : s.toCharArray()) {\n            if (sb.indexOf(String.valueOf(ch)) == -1) {\n                sb.append(ch);\n            }\n        }\n        return sb.toString();\n    }\n}",
     "scenario": "Remove Duplicate Characters.\nSample driver usage:\nString str = \"programming\";\nSystem.out.println(removeDuplicates(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "58",
     "title": "Count Character Frequency",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Count Character Frequency.\nSample driver usage:\nString str = \"banana\";\nSystem.out.println(frequency(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"banana\"",
-    "sampleOutput": "{b=1, a=3, n=2}",
+    "description": "Given a string, count the frequency of each character and return a map of character frequencies.\n\nImplementation Details:\n• Method Signature: public static HashMap<Character, Integer> charFrequency(String s)\n• Returns HashMap mapping each character to its frequency count.",
+    "inputFormat": "A single line string.",
+    "outputFormat": "Print the character frequency map.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "banana",
+    "sampleOutput": "{a=3, b=1, n=2}",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            HashMap<Character, Integer> map = Solution.charFrequency(s);\n            TreeMap<Character, Integer> sorted = new TreeMap<>(map);\n            System.out.println(sorted);\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "banana",
+        "output": "{a=3, b=1, n=2}"
+      },
+      {
+        "input": "abc",
+        "output": "{a=1, b=1, c=1}"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"banana\";\nSystem.out.println(frequency(str));\n\n// Solution implementation\nstatic HashMap<Character, Integer> frequency(String str) {\nHashMap<Character, Integer> map = new HashMap<>();\nfor (char ch : str.toCharArray()) {\nmap.put(ch, map.getOrDefault(ch, 0) + 1);\n}\nreturn map;\n}",
+    "solCode": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        HashMap<Character, Integer> map = new HashMap<>();\n        for (char ch : s.toCharArray()) {\n            map.put(ch, map.getOrDefault(ch, 0) + 1);\n        }\n        return map;\n    }\n}",
     "scenario": "Count Character Frequency.\nSample driver usage:\nString str = \"banana\";\nSystem.out.println(frequency(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
   {
     "id": "59",
     "title": "Reverse Each Word",
-    "category": "String Manipulation",
+    "category": "Strings",
     "difficulty": "Easy",
-    "description": "Implement the solution for: Reverse Each Word.\nSample driver usage:\nString str = \"Java is easy\";\nSystem.out.println(reverseWords(str));",
-    "inputFormat": "Function call parameters as specified in method signature.",
-    "outputFormat": "Return value or console output as specified.",
-    "constraints": "Standard Java constraints.",
-    "sampleInput": "str = \"Java is easy\"",
+    "description": "Given a sentence, reverse each individual word while preserving their order.\n\nImplementation Details:\n• Method Signature: public static String reverseWords(String s)\n• Returns sentence with each word reversed.",
+    "inputFormat": "A single line sentence.",
+    "outputFormat": "Print the sentence with reversed words.",
+    "constraints": "1 <= s.length() <= 10^4",
+    "sampleInput": "Java is easy",
     "sampleOutput": "avaJ si ysae",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
-    "leetcodeStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n    }\n}",
-    "standardStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "}\n",
+    "leetcodeStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n        \n    }\n}",
+    "standardStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n        \n    }\n}",
+    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.reverseWords(s));\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "1",
-        "output": ""
+        "input": "Java is easy",
+        "output": "avaJ si ysae"
+      },
+      {
+        "input": "Hello World",
+        "output": "olleH dlroW"
       }
     ],
-    "solCode": "// Main demonstration\n// String str = \"Java is easy\";\nSystem.out.println(reverseWords(str));\n\n// Solution implementation\nstatic String reverseWords(String str) {\nString[] words = str.split(\" \");\nString result = \"\";\nfor (String word : words) {\nString rev = \"\";\nfor (int i = word.length() - 1; i >= 0; i--) {\nrev += word.charAt(i);\n}\nresult += rev + \" \";\n}\nreturn result.trim();\n}\n▶ Output\navaJ si ysae\n\u0002 2D Arrays",
+    "solCode": "static class Solution {\n    public static String reverseWords(String s) {\n        String[] words = s.split(\" \");\n        StringBuilder result = new StringBuilder();\n        for (int w = 0; w < words.length; w++) {\n            result.append(new StringBuilder(words[w]).reverse().toString());\n            if (w < words.length - 1) result.append(\" \");\n        }\n        return result.toString();\n    }\n}",
     "scenario": "Reverse Each Word.\nSample driver usage:\nString str = \"Java is easy\";\nSystem.out.println(reverseWords(str));",
     "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
   },
