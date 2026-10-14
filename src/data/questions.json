@@ -13,7 +13,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\nclass CustomException extends Exception {\n    private String msg;\n    public CustomException(String message) {\n        msg = message;\n    }\n    public String getMessage() {\n        return msg;\n    }\n}\n",
     "leetcodeStarter": "// Note: CustomException class is pre-written and already provided.\n// Do not rewrite CustomException.\n\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
     "standardStarter": "// Note: CustomException class is pre-written and already provided.\n// Do not rewrite CustomException.\n\nclass Main {\n    static int power(int num, int exp) throws CustomException {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int num = sc.nextInt();\n            int exp = sc.nextInt();\n            try {\n                System.out.println(Main.power(num, exp));\n            } catch (CustomException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int num = sc.nextInt();\n            int exp = sc.nextInt();\n            try {\n                System.out.println(Main.power(num, exp));\n            } catch (CustomException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 3",
@@ -46,7 +46,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\nclass PasswordException extends Exception {\n    public PasswordException() {\n        super();\n    }\n}\n",
     "leetcodeStarter": "// Note: PasswordException class is pre-written and already provided.\n// Do not rewrite PasswordException.\n\nclass Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
     "standardStarter": "// Note: PasswordException class is pre-written and already provided.\n// Do not rewrite PasswordException.\n\nclass Main {\n    static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Arun123",
@@ -79,7 +79,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\nclass EmailException extends Exception {\n    public EmailException() {\n        super();\n    }\n}\n",
     "leetcodeStarter": "// Note: EmailException class is pre-written and already provided.\n// Do not rewrite EmailException.\n\nclass Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
     "standardStarter": "// Note: EmailException class is pre-written and already provided.\n// Do not rewrite EmailException.\n\nclass Main {\n    static void isValidEmail(String email) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String email = sc.next();\n            Main.isValidEmail(email);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String email = sc.next();\n            Main.isValidEmail(email);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "user@chitkara.edu",
@@ -112,7 +112,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\nclass MyException extends Exception {\n    int code;\n    public MyException(int code) {\n        this.code = code;\n    }\n}\n",
     "leetcodeStarter": "// Note: MyException class is pre-written and already provided.\n// Do not rewrite MyException.\n\nclass Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
     "standardStarter": "// Note: MyException class is pre-written and already provided.\n// Do not rewrite MyException.\n\nclass Main {\n    static void power(int n, int p) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int p = sc.nextInt();\n            Main.power(n, p);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int p = sc.nextInt();\n            Main.power(n, p);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 3",
@@ -145,7 +145,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "import java.util.Scanner;\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
     "standardStarter": "import java.util.Scanner;\n\n// DO NOT CHANGE CLASS NAME\nclass Main {\n    public static void validatePassword(String password) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String p = sc.next();\n            Main.validatePassword(p);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Pass1234",
@@ -1116,7 +1116,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static void printUnique(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printUnique(a, n);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printUnique(a, n);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n1 2 2 3 4",
@@ -1149,7 +1149,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static void printDuplicates(int[] a, int n) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printDuplicates(a, n);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printDuplicates(a, n);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n1 2 2 3 3",
@@ -1182,7 +1182,7 @@
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static void printFrequencies(int[] a, int n) {\n        // Write your code here\n    }\n}",
     "standardStarter": "static class Solution {\n    public static void printFrequencies(int[] a, int n) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printFrequencies(a, n);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] a = new int[n];\n            for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n            Solution.printFrequencies(a, n);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "7\n10 20 20 10 10 30 40",
@@ -1208,7 +1208,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int findMin(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.findMin(list));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.findMin(list));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n20 5 15 2 30",
@@ -1245,7 +1245,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int sum(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.sum(list));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.sum(list));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "4\n10 20 30 40",
@@ -1278,7 +1278,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countPositive(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.countPositive(list));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.countPositive(list));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n-10 20 -5 30 40",
@@ -1311,7 +1311,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static double average(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.average(list));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            System.out.println(Solution.average(list));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "4\n10 20 30 40",
@@ -1344,7 +1344,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static boolean search(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.search(list, target));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.search(list, target));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "4\n10 20 30 40\n30",
@@ -1377,7 +1377,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countOccurrences(ArrayList<Integer> list, int target) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.countOccurrences(list, target));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            int target = sc.nextInt();\n            System.out.println(Solution.countOccurrences(list, target));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n10 20 10 30 10\n10",
@@ -1410,7 +1410,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static ArrayList<Integer> separateEvenOdd(ArrayList<Integer> list) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.separateEvenOdd(list);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.separateEvenOdd(list);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n10 15 20 7 8",
@@ -1443,7 +1443,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static ArrayList<Integer> merge(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.merge(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.merge(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2\n10 20\n2\n30 40",
@@ -1472,7 +1472,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static ArrayList<Integer> findCommon(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.findCommon(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n1 = sc.nextInt();\n            ArrayList<Integer> l1 = new ArrayList<>();\n            for (int i = 0; i < n1; i++) l1.add(sc.nextInt());\n            int n2 = sc.nextInt();\n            ArrayList<Integer> l2 = new ArrayList<>();\n            for (int i = 0; i < n2; i++) l2.add(sc.nextInt());\n            ArrayList<Integer> res = Solution.findCommon(l1, l2);\n            for (int i = 0; i < res.size(); i++) {\n                System.out.print(res.get(i) + (i == res.size() - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
         "input": "4\n10 20 30 40\n3\n20 40 50",
@@ -1501,7 +1501,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int getValue(HashMap<String, Integer> map, String key) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            HashMap<String, Integer> map = new HashMap<>();\n            for (int i = 0; i < n; i++) {\n                String k = sc.next();\n                int v = sc.nextInt();\n                map.put(k, v);\n            }\n            String query = sc.next();\n            System.out.println(Solution.getValue(map, query));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            HashMap<String, Integer> map = new HashMap<>();\n            for (int i = 0; i < n; i++) {\n                String k = sc.next();\n                int v = sc.nextInt();\n                map.put(k, v);\n            }\n            String query = sc.next();\n            System.out.println(Solution.getValue(map, query));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3\nJava 90 Python 80 Cpp 85\nJava",
@@ -1530,7 +1530,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countDigits(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countDigits(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countDigits(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "abc123xyz45",
@@ -1563,7 +1563,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countUppercase(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countUppercase(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countUppercase(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "JavaPROGRAM",
@@ -1596,7 +1596,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static String removeVowels(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeVowels(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeVowels(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "education",
@@ -1629,7 +1629,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static String toggleCase(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.toggleCase(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.toggleCase(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "JaVa",
@@ -1662,7 +1662,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countWords(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countWords(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.countWords(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Java is very easy",
@@ -1695,7 +1695,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static String findLongestWord(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.findLongestWord(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.findLongestWord(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Java programming is interesting",
@@ -1724,7 +1724,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static boolean containsOnlyDigits(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.containsOnlyDigits(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.containsOnlyDigits(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "123456",
@@ -1757,7 +1757,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static String removeDuplicates(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeDuplicates(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.removeDuplicates(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "programming",
@@ -1790,7 +1790,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static HashMap<Character, Integer> charFrequency(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            HashMap<Character, Integer> map = Solution.charFrequency(s);\n            TreeMap<Character, Integer> sorted = new TreeMap<>(map);\n            System.out.println(sorted);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            HashMap<Character, Integer> map = Solution.charFrequency(s);\n            TreeMap<Character, Integer> sorted = new TreeMap<>(map);\n            System.out.println(sorted);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "banana",
@@ -1819,7 +1819,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static String reverseWords(String s) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.reverseWords(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String s = sc.nextLine();\n            System.out.println(Solution.reverseWords(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Java is easy",
@@ -1848,7 +1848,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int countEven(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.countEven(matrix));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.countEven(matrix));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3 3\n1 2 3\n4 5 6\n7 8 9",
@@ -1885,7 +1885,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static boolean searchMatrix(int[][] matrix, int target) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int target = sc.nextInt();\n            System.out.println(Solution.searchMatrix(matrix, target));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int target = sc.nextInt();\n            System.out.println(Solution.searchMatrix(matrix, target));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3 3\n10 20 30\n40 50 60\n70 80 90\n50",
@@ -1918,7 +1918,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int largestRowSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.largestRowSum(matrix));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.largestRowSum(matrix));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3 3\n1 2 3\n10 20 30\n4 5 6",
@@ -1951,7 +1951,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int secondaryDiagonalSum(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.secondaryDiagonalSum(matrix));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.secondaryDiagonalSum(matrix));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3\n1 2 3\n4 5 6\n7 8 9",
@@ -1984,7 +1984,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int diagonalDifference(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.diagonalDifference(matrix));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[][] matrix = new int[n][n];\n            for (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            System.out.println(Solution.diagonalDifference(matrix));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3\n1 2 3\n4 5 6\n7 8 9",
@@ -2017,7 +2017,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int[][] transpose(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[][] res = Solution.transpose(matrix);\n            for (int i = 0; i < res.length; i++) {\n                for (int j = 0; j < res[i].length; j++) {\n                    System.out.print(res[i][j] + (j == res[i].length - 1 ? \"\" : \" \"));\n                }\n                System.out.println();\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[][] res = Solution.transpose(matrix);\n            for (int i = 0; i < res.length; i++) {\n                for (int j = 0; j < res[i].length; j++) {\n                    System.out.print(res[i][j] + (j == res[i].length - 1 ? \"\" : \" \"));\n                }\n                System.out.println();\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 3\n1 2 3\n4 5 6",
@@ -2050,7 +2050,7 @@
     "headerCode": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
     "standardStarter": "static class Solution {\n    public static int[] countPosNeg(int[][] matrix) {\n        // Write your code here\n        \n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[] res = Solution.countPosNeg(matrix);\n            System.out.println(\"Positive = \" + res[0]);\n            System.out.println(\"Negative = \" + res[1]);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r = sc.nextInt();\n            int c = sc.nextInt();\n            int[][] matrix = new int[r][c];\n            for (int i = 0; i < r; i++) {\n                for (int j = 0; j < c; j++) {\n                    matrix[i][j] = sc.nextInt();\n                }\n            }\n            int[] res = Solution.countPosNeg(matrix);\n            System.out.println(\"Positive = \" + res[0]);\n            System.out.println(\"Negative = \" + res[1]);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 3\n10 -2 5\n-4 8 -9",
@@ -2181,7 +2181,7 @@
     "sampleOutput": "93",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static int maxMarks(int[] marks, int N) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int N = sc.nextInt();\n            int[] marks = new int[N];\n            for (int i = 0; i < N; i++) marks[i] = sc.nextInt();\n            System.out.println(Result.maxMarks(marks, N));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int N = sc.nextInt();\n            int[] marks = new int[N];\n            for (int i = 0; i < N; i++) marks[i] = sc.nextInt();\n            System.out.println(Result.maxMarks(marks, N));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "7\n20 30 93 71 18 82 66",
@@ -2209,7 +2209,7 @@
     "sampleOutput": "****\n***\n**\n*",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "4",
@@ -2237,7 +2237,7 @@
     "sampleOutput": "3",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int count(int[] a, int T) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int T = sc.nextInt();\n            int[] a = new int[T];\n            for (int i = 0; i < T; i++) a[i] = sc.nextInt();\n            System.out.println(Solution.count(a, T));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int T = sc.nextInt();\n            int[] a = new int[T];\n            for (int i = 0; i < T; i++) a[i] = sc.nextInt();\n            System.out.println(Solution.count(a, T));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n10 -5 20 -3 -1",
@@ -2265,7 +2265,7 @@
     "sampleOutput": "**1\n*12\n123",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3",
@@ -2293,7 +2293,7 @@
     "sampleOutput": "6\n4\n5\n5",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "1 -2 3 -4 5 -6 7 -8 9 0",
@@ -2317,7 +2317,7 @@
     "sampleOutput": "**1\n*21\n321",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3",
@@ -2341,7 +2341,7 @@
     "sampleOutput": "YES\nNO\nYES",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static boolean isUniqueChars(String str) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        if (in.hasNextInt()) {\n            int t = in.nextInt();\n            while (t-- > 0) {\n                String str = in.next();\n                if (Result.isUniqueChars(str)) {\n                    System.out.println(\"YES\");\n                } else {\n                    System.out.println(\"NO\");\n                }\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        if (in.hasNextInt()) {\n            int t = in.nextInt();\n            while (t-- > 0) {\n                String str = in.next();\n                if (Result.isUniqueChars(str)) {\n                    System.out.println(\"YES\");\n                } else {\n                    System.out.println(\"NO\");\n                }\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3\nabcdef\nhello\nworld",
@@ -2365,7 +2365,7 @@
     "sampleOutput": "10",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static int matrixOperation(int[][] A, int[][] B, int R, int C) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] A = new int[R][C];\n            int[][] B = new int[R][C];\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) A[i][j] = sc.nextInt();\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) B[i][j] = sc.nextInt();\n            System.out.println(Result.matrixOperation(A, B, R, C));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] A = new int[R][C];\n            int[][] B = new int[R][C];\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) A[i][j] = sc.nextInt();\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) B[i][j] = sc.nextInt();\n            System.out.println(Result.matrixOperation(A, B, R, C));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 2\n1 2\n3 4\n1 2\n3 4",
@@ -2389,7 +2389,7 @@
     "sampleOutput": "Vowels: 3\nConsonants: 7",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String str = sc.nextLine();\n            Result.countVowelsConsonants(str);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String str = sc.nextLine();\n            Result.countVowelsConsonants(str);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Hello World",
@@ -2413,7 +2413,7 @@
     "sampleOutput": "2 4\n6 8",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static int[][] operateMatrices(int[][] A, int[][] B, int R, int C) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] A = new int[R][C];\n            int[][] B = new int[R][C];\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) A[i][j] = sc.nextInt();\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) B[i][j] = sc.nextInt();\n            int[][] res = Result.operateMatrices(A, B, R, C);\n            for (int i = 0; i < R; i++) {\n                for (int j = 0; j < C; j++) {\n                    System.out.print(res[i][j] + (j == C - 1 ? \"\" : \" \"));\n                }\n                System.out.println();\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] A = new int[R][C];\n            int[][] B = new int[R][C];\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) A[i][j] = sc.nextInt();\n            for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) B[i][j] = sc.nextInt();\n            int[][] res = Result.operateMatrices(A, B, R, C);\n            for (int i = 0; i < R; i++) {\n                for (int j = 0; j < C; j++) {\n                    System.out.print(res[i][j] + (j == C - 1 ? \"\" : \" \"));\n                }\n                System.out.println();\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 2\n1 2\n3 4\n1 2\n3 4",
@@ -2437,7 +2437,7 @@
     "sampleOutput": "67",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static int findMax(int[] arr, int N) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int N = sc.nextInt();\n            int[] arr = new int[N];\n            for (int i = 0; i < N; i++) arr[i] = sc.nextInt();\n            System.out.println(Result.findMax(arr, N));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int N = sc.nextInt();\n            int[] arr = new int[N];\n            for (int i = 0; i < N; i++) arr[i] = sc.nextInt();\n            System.out.println(Result.findMax(arr, N));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n12 45 67 23 9",
@@ -2461,7 +2461,7 @@
     "sampleOutput": "12 15 18",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] matrix = new int[R][C];\n            for (int i = 0; i < R; i++) {\n                for (int j = 0; j < C; j++) matrix[i][j] = sc.nextInt();\n            }\n            Result.columnSums(matrix, R, C);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int R = sc.nextInt();\n            int C = sc.nextInt();\n            int[][] matrix = new int[R][C];\n            for (int i = 0; i < R; i++) {\n                for (int j = 0; j < C; j++) matrix[i][j] = sc.nextInt();\n            }\n            Result.columnSums(matrix, R, C);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3 3\n1 2 3\n4 5 6\n7 8 9",
@@ -2485,7 +2485,7 @@
     "sampleOutput": "Rectangle [Width=5.0, Height=4.0, Area=20.0, Perimeter=18.0]",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class Rectangle {\n    // Define attributes here\n\n    public Rectangle(double width, double height) {\n        // Write your code here\n    }\n\n    public double getArea() {\n        // Write your code here\n    }\n\n    public double getPerimeter() {\n        // Write your code here\n    }\n\n    public String toString() {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextDouble()) {\n            double w = sc.nextDouble();\n            double h = sc.nextDouble();\n            Rectangle rect = new Rectangle(w, h);\n            System.out.println(rect.toString());\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextDouble()) {\n            double w = sc.nextDouble();\n            double h = sc.nextDouble();\n            Rectangle rect = new Rectangle(w, h);\n            System.out.println(rect.toString());\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5.0 4.0",
@@ -2509,7 +2509,7 @@
     "sampleOutput": "gramm",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    static String extractSubstring(String str, int start, int end) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String str = sc.next();\n            int start = sc.nextInt();\n            int end = sc.nextInt();\n            System.out.println(Result.extractSubstring(str, start, end));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String str = sc.next();\n            int start = sc.nextInt();\n            int end = sc.nextInt();\n            System.out.println(Result.extractSubstring(str, start, end));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Programming\n3 8",
@@ -2533,7 +2533,7 @@
     "sampleOutput": "YES",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            Solution.solve(sc);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3\n1 2 3\n0 4 5\n0 0 6",
@@ -2561,7 +2561,7 @@
     "sampleOutput": "Yes\nNo",
     "headerCode": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    public static boolean isPerfect(String str) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner S = new Scanner(System.in);\n        if (S.hasNextLine()) {\n            int t = Integer.parseInt(S.nextLine().trim());\n            while (t-- > 0) {\n                String str = S.nextLine().trim();\n                if (Result.isPerfect(str)) {\n                    System.out.println(\"Yes\");\n                } else {\n                    System.out.println(\"No\");\n                }\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner S = new Scanner(System.in);\n        if (S.hasNextLine()) {\n            int t = Integer.parseInt(S.nextLine().trim());\n            while (t-- > 0) {\n                String str = S.nextLine().trim();\n                if (Result.isPerfect(str)) {\n                    System.out.println(\"Yes\");\n                } else {\n                    System.out.println(\"No\");\n                }\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2\nabxx\naxya",
@@ -2610,7 +2610,7 @@
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public boolean isPowerOfTwo(int n) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            Solution s = new Solution();\n            System.out.println(s.isPowerOfTwo(n));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            Solution s = new Solution();\n            System.out.println(s.isPowerOfTwo(n));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "16",
@@ -2638,7 +2638,7 @@
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public int balancedStringSplit(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String s = sc.next();\n            Solution sol = new Solution();\n            System.out.println(sol.balancedStringSplit(s));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String s = sc.next();\n            Solution sol = new Solution();\n            System.out.println(sol.balancedStringSplit(s));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "RLRRLLRLRL",
@@ -2662,7 +2662,7 @@
     "sampleOutput": "24",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class Box {\n    // Define attributes here\n\n    public Box(long length, long width, long height) {\n        // Write your code here\n    }\n\n    public long calculateVolume() {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLong()) {\n            long l = sc.nextLong();\n            long w = sc.nextLong();\n            long h = sc.nextLong();\n            Box box = new Box(l, w, h);\n            System.out.println(box.calculateVolume());\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLong()) {\n            long l = sc.nextLong();\n            long w = sc.nextLong();\n            long h = sc.nextLong();\n            Box box = new Box(l, w, h);\n            System.out.println(box.calculateVolume());\n        }\n    }\n}",
     "testCases": [
       {
         "input": "2 3 4",
@@ -2711,7 +2711,7 @@
     "sampleOutput": "1 3 12 0 0",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] nums = new int[n];\n            for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n            Solution.moveZeroes(nums);\n            for (int i = 0; i < n; i++) {\n                System.out.print(nums[i] + (i == n - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] nums = new int[n];\n            for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n            Solution.moveZeroes(nums);\n            for (int i = 0; i < n; i++) {\n                System.out.print(nums[i] + (i == n - 1 ? \"\" : \" \"));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n0 1 0 3 12",
@@ -2735,7 +2735,7 @@
     "sampleOutput": "Name: Alice, ID: 101, Salary: 55000.0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class Employee {\n    // Define attributes here\n\n    public Employee(String name, int id, double salary) {\n        // Write your code here\n    }\n\n    public void increaseSalary(double percentage) {\n        // Write your code here\n    }\n\n    public void printDetails() {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            int id = sc.nextInt();\n            double salary = sc.nextDouble();\n            double percentage = sc.nextDouble();\n            Employee emp = new Employee(name, id, salary);\n            emp.increaseSalary(percentage);\n            emp.printDetails();\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            int id = sc.nextInt();\n            double salary = sc.nextDouble();\n            double percentage = sc.nextDouble();\n            Employee emp = new Employee(name, id, salary);\n            emp.increaseSalary(percentage);\n            emp.printDetails();\n        }\n    }\n}",
     "testCases": [
       {
         "input": "Alice 101 50000 10",
@@ -2759,7 +2759,7 @@
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int maxFrequencyElements(int[] nums) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] nums = new int[n];\n            for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n            System.out.println(Solution.maxFrequencyElements(nums));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            int[] nums = new int[n];\n            for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n            System.out.println(Solution.maxFrequencyElements(nums));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "5\n1 2 2 3 1",
@@ -2783,7 +2783,7 @@
     "sampleOutput": "4 6",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class ComplexNumber {\n    // Define attributes here\n\n    public ComplexNumber(int real, int imaginary) {\n        // Write your code here\n    }\n\n    public ComplexNumber add(ComplexNumber other) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r1 = sc.nextInt(), i1 = sc.nextInt();\n            int r2 = sc.nextInt(), i2 = sc.nextInt();\n            ComplexNumber c1 = new ComplexNumber(r1, i1);\n            ComplexNumber c2 = new ComplexNumber(r2, i2);\n            ComplexNumber sum = c1.add(c2);\n            System.out.println(sum.real + \" \" + sum.imaginary);\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int r1 = sc.nextInt(), i1 = sc.nextInt();\n            int r2 = sc.nextInt(), i2 = sc.nextInt();\n            ComplexNumber c1 = new ComplexNumber(r1, i1);\n            ComplexNumber c2 = new ComplexNumber(r2, i2);\n            ComplexNumber sum = c1.add(c2);\n            System.out.println(sum.real + \" \" + sum.imaginary);\n        }\n    }\n}",
     "testCases": [
       {
         "input": "3 4 1 2",
@@ -2807,7 +2807,7 @@
     "sampleOutput": "5415",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class Time {\n    // Define attributes here\n\n    public Time(long hours, long minutes, long seconds) {\n        // Write your code here\n    }\n\n    public long calculateTotalSeconds() {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLong()) {\n            long h = sc.nextLong(), m = sc.nextLong(), s = sc.nextLong();\n            Time t = new Time(h, m, s);\n            System.out.println(t.calculateTotalSeconds());\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLong()) {\n            long h = sc.nextLong(), m = sc.nextLong(), s = sc.nextLong();\n            Time t = new Time(h, m, s);\n            System.out.println(t.calculateTotalSeconds());\n        }\n    }\n}",
     "testCases": [
       {
         "input": "1 30 15",
@@ -2831,7 +2831,7 @@
     "sampleOutput": "Name: John, ID: S101, Average Grade: 84.0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
     "leetcodeStarter": "class Student {\n    // Define attributes here\n\n    public Student(String name, String id, int[] grades) {\n        // Write your code here\n    }\n\n    public double calculateAverage() {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            String id = sc.next();\n            int[] grades = new int[5];\n            for (int i = 0; i < 5; i++) grades[i] = sc.nextInt();\n            try {\n                Student s = new Student(name, id, grades);\n                System.out.println(\"Name: \" + name + \", ID: \" + id + \", Average Grade: \" + s.calculateAverage());\n            } catch (IllegalArgumentException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            String name = sc.next();\n            String id = sc.next();\n            int[] grades = new int[5];\n            for (int i = 0; i < 5; i++) grades[i] = sc.nextInt();\n            try {\n                Student s = new Student(name, id, grades);\n                System.out.println(\"Name: \" + name + \", ID: \" + id + \", Average Grade: \" + s.calculateAverage());\n            } catch (IllegalArgumentException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}",
     "testCases": [
       {
         "input": "John S101 80 90 70 85 95",
@@ -2859,7 +2859,7 @@
     "sampleOutput": "0",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Solution {\n    public static int firstUniqChar(String s) {\n        // Write your code here\n    }\n}",
-    "footerCode": "    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            System.out.println(Solution.firstUniqChar(sc.next()));\n        }\n    }\n}",
+    "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            System.out.println(Solution.firstUniqChar(sc.next()));\n        }\n    }\n}",
     "testCases": [
       {
         "input": "leetcode",

@@ -153,8 +153,8 @@ app.post('/api/run', async (req, res) => {
       // Student wrote main method!
       fullCode = code.includes('class Main') ? code : `import java.util.*;\n\n${code}`;
     } else {
-      const header = activeVersion ? (activeVersion.headerCode || '') : (question.headerCode || '');
-      const footer = activeVersion ? (activeVersion.footerCode || '') : (question.footerCode || '');
+      const header = req.body.headerCode || (activeVersion ? (activeVersion.headerCode || '') : (question.headerCode || ''));
+      const footer = req.body.footerCode || (activeVersion ? (activeVersion.footerCode || '') : (question.footerCode || ''));
       const isInnerClass = /class\s+Main\s*\{/.test(header);
 
       let processedCode = code;
@@ -166,7 +166,11 @@ app.post('/api/run', async (req, res) => {
       }
 
       let effectiveHeader = header;
-      const userClasses = [...processedCode.matchAll(/class\s+([A-Za-z_]\w*)/g)].map(m => m[1]);
+      // Strip comments before detecting actual user-defined classes so comments like "// Do not rewrite class Shape" don't falsely match
+      const codeWithoutComments = processedCode
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\/\/.*/g, '');
+      const userClasses = [...codeWithoutComments.matchAll(/\bclass\s+([A-Za-z_]\w*)/g)].map(m => m[1]);
       for (const cls of userClasses) {
         if (cls !== 'Main') {
           const classRegex = new RegExp(`class\\s+${cls}\\s*\\{[\\s\\S]*?\\n\\}`, 'g');
@@ -190,7 +194,11 @@ app.post('/api/run', async (req, res) => {
           fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
         }
       } else {
-        fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
+        let finalFooter = footer;
+        if (/public\s+static\s+void\s+main/.test(footer) && !/class\s+Main\b/.test(footer)) {
+          finalFooter = `public class Main {\n${footer}`;
+        }
+        fullCode = `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
       }
     }
   }
