@@ -331,10 +331,10 @@
     "title": "Sum of Lower Triangle of a Square Matrix",
     "category": "2D Arrays & Matrices",
     "difficulty": "Medium",
-    "description": "Write a Java program to calculate the sum of elements in the lower triangle (including main diagonal, where j <= i)\nof an N x N square matrix.",
-    "inputFormat": "First line contains N. Next N lines contain N integers.",
-    "outputFormat": "Single integer sum.",
-    "constraints": "1 <= N <= 100",
+    "description": "You are given a square matrix of size m x m. Your task is to calculate the sum of all elements residing in the lower triangle of the matrix.\n\nIn a square matrix, the lower triangle consists of all elements on the main diagonal and all elements located strictly below the main diagonal (i.e., every element at row index i and column index j where i >= j).\n\nTask:\nWrite a complete Java program in class Main that reads the dimension m and the matrix elements from standard input, calculates the lower triangular sum, and prints the result to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  1. Read integer m representing the number of rows and columns.\n  2. Read m x m integers into a 2D integer array matrix[m][m].\n• Calculation:\n  - Initialize sum = 0.\n  - Loop through all rows i from 0 to m-1 and columns j from 0 to m-1.\n  - If i >= j, add matrix[i][j] to sum.\n• Output:\n  - Print the computed sum as a single integer.",
+    "inputFormat": "The first line contains an integer m representing the number of rows and columns.\nThe next m lines each contain m space-separated integers representing the matrix rows.",
+    "outputFormat": "Print a single integer representing the sum of all elements in the lower triangle.",
+    "constraints": "1 <= m <= 100\n-10^4 <= matrix[i][j] <= 10^4",
     "sampleInput": "3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "34",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -356,18 +356,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n//  Other imports go here\n//  Do NOT change the class name\nclass Main{\npublic static void main(String[] args)\n{\n//  Write your code here\nScanner sc = new Scanner(System.in);\nint n = sc.nextInt();\nint sum = 0;\nfor(int i = 0; i<n; i++){\nfor(int j = 0 ; j<n; j++){\nint val = sc.nextInt();\nif(j <= i){\nsum += val;\n}\n}\n}\nSystem.out.println(sum);\n}\n}",
-    "scenario": "Write a Java program to calculate the sum of elements in the lower triangle (including main diagonal, where j <= i)\nof an N x N square matrix.",
-    "taskDetails": "1. Read integer `n` denoting matrix dimensions (n x n).\n2. Read the n x n matrix elements.\n3. Compute the sum of all elements in the lower triangle (where row index `i >= j` column index).\n4. Print the resulting sum as a single integer."
+    "scenario": "You are given a square matrix of size m x m. Your task is to calculate the sum of all elements residing in the lower triangle of the matrix.\n\nIn a square matrix, the lower triangle consists of all elements on the main diagonal and all elements located strictly below the main diagonal (i.e., every element at row index i and column index j where i >= j).\n\nTask:\nWrite a complete Java program in class Main that reads the dimension m and the matrix elements from standard input, calculates the lower triangular sum, and prints the result to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  1. Read integer m representing the number of rows and columns.\n  2. Read m x m integers into a 2D integer array matrix[m][m].\n• Calculation:\n  - Initialize sum = 0.\n  - Loop through all rows i from 0 to m-1 and columns j from 0 to m-1.\n  - If i >= j, add matrix[i][j] to sum.\n• Output:\n  - Print the computed sum as a single integer.",
+    "taskDetails": "You are given a square matrix of size m x m. Your task is to calculate the sum of all elements residing in the lower triangle of the matrix.\n\nIn a square matrix, the lower triangle consists of all elements on the main diagonal and all elements located strictly below the main diagonal (i.e., every element at row index i and column index j where i >= j).\n\nTask:\nWrite a complete Java program in class Main that reads the dimension m and the matrix elements from standard input, calculates the lower triangular sum, and prints the result to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  1. Read integer m representing the number of rows and columns.\n  2. Read m x m integers into a 2D integer array matrix[m][m].\n• Calculation:\n  - Initialize sum = 0.\n  - Loop through all rows i from 0 to m-1 and columns j from 0 to m-1.\n  - If i >= j, add matrix[i][j] to sum.\n• Output:\n  - Print the computed sum as a single integer."
   },
   {
     "id": "13",
     "title": "Find sum of main diagonal of matrix",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "A company records quarterly profit in a square matrix. Calculate the sum of elements along the main diagonal\n(where row index == column index).\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "First line contains matrix size m, followed by m x m matrix\nelements.",
-    "outputFormat": "Single integer representing sum of main diagonal.",
-    "constraints": "1 <= m <= 100",
+    "description": "In computer graphics and image processing, the main diagonal of a square pixel grid often corresponds to primary projection rays. You are required to compute the sum of all elements located on the main diagonal of an m x m matrix.\n\nThe main diagonal consists of elements where the row index equals the column index (matrix[i][i] for 0 <= i < m).\n\nTask:\nIn class Main, implement the method mainDiagonalSum that calculates and returns the sum of elements along the primary diagonal.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int mainDiagonalSum(int[][] matrix, int m)\n• Steps:\n  1. Initialize sum = 0.\n  2. Iterate i from 0 to m-1 and accumulate matrix[i][i].\n  3. Return sum.\n\nNote: The main method with input reading logic is pre-written in the footer driver. You only need to complete the mainDiagonalSum method.",
+    "inputFormat": "The first line contains an integer m (dimensions m x m).\nThe next m lines each contain m space-separated integers.",
+    "outputFormat": "Print a single integer representing the sum of the main diagonal elements.",
+    "constraints": "1 <= m <= 100\n-10^5 <= matrix[i][j] <= 10^5",
     "sampleInput": "3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "15",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -389,18 +389,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n\npublic class Main {\n    public static int mainDiagonalSum(int[][] matrix, int m) {\n        int sum = 0;\n        for (int i = 0; i < m; i++) {\n            sum += matrix[i][i];\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int m = sc.nextInt();\n        int[][] matrix = new int[m][m];\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < m; j++) {\n                matrix[i][j] = sc.nextInt();\n            }\n        }\n        System.out.println(mainDiagonalSum(matrix, m));\n        sc.close();\n    }\n}",
-    "scenario": "A company records quarterly profit in a square matrix. Calculate the sum of elements along the main diagonal\n(where row index == column index).\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`public static int mainDiagonalSum(int[][] matrix, int m)`\n- Traverse the matrix and sum elements where `row == col`.\n- In `main`: read dimension `m`, populate matrix, call `mainDiagonalSum`, and print the result.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "In computer graphics and image processing, the main diagonal of a square pixel grid often corresponds to primary projection rays. You are required to compute the sum of all elements located on the main diagonal of an m x m matrix.\n\nThe main diagonal consists of elements where the row index equals the column index (matrix[i][i] for 0 <= i < m).\n\nTask:\nIn class Main, implement the method mainDiagonalSum that calculates and returns the sum of elements along the primary diagonal.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int mainDiagonalSum(int[][] matrix, int m)\n• Steps:\n  1. Initialize sum = 0.\n  2. Iterate i from 0 to m-1 and accumulate matrix[i][i].\n  3. Return sum.\n\nNote: The main method with input reading logic is pre-written in the footer driver. You only need to complete the mainDiagonalSum method.",
+    "taskDetails": "In computer graphics and image processing, the main diagonal of a square pixel grid often corresponds to primary projection rays. You are required to compute the sum of all elements located on the main diagonal of an m x m matrix.\n\nThe main diagonal consists of elements where the row index equals the column index (matrix[i][i] for 0 <= i < m).\n\nTask:\nIn class Main, implement the method mainDiagonalSum that calculates and returns the sum of elements along the primary diagonal.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int mainDiagonalSum(int[][] matrix, int m)\n• Steps:\n  1. Initialize sum = 0.\n  2. Iterate i from 0 to m-1 and accumulate matrix[i][i].\n  3. Return sum.\n\nNote: The main method with input reading logic is pre-written in the footer driver. You only need to complete the mainDiagonalSum method."
   },
   {
     "id": "14",
     "title": "Sum of Elements in the Kth Row of a Matrix",
     "category": "2D Arrays & Matrices",
     "difficulty": "Medium",
-    "description": "A data analysis application stores information in a 2D matrix. Write a Java program to calculate the sum of all\nelements present in the Kth row (0-indexed) of the given matrix.",
-    "inputFormat": "Line 1: r (rows), Line 2: c (columns), next r lines: matrix\nelements, last line: k (row index).",
-    "outputFormat": "Single integer sum of elements in kth row.",
-    "constraints": "0 <= k < r",
+    "description": "A data analytics application records daily sensor telemetry across r distinct sensors for c measurement intervals, represented as an r x c matrix. A data analyst needs to query the cumulative reading for a specific sensor row index k.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions, the matrix data, and an integer k, and output the total sum of all elements in the kth row.\n\nImplementation Details:\nClass Main:\n• Input Processing:\n  1. Read integer r (number of rows).\n  2. Read integer c (number of columns).\n  3. Read r x c integers into a 2D array matrix[r][c].\n  4. Read integer k (the 0-based target row index).\n• Computation:\n  - Accumulate the sum of all elements matrix[k][j] for j from 0 to c-1.\n  - Print the resulting integer sum.",
+    "inputFormat": "Line 1: r (number of rows)\nLine 2: c (number of columns)\nNext r lines: c space-separated integers per line\nLast line: k (0-based row index)",
+    "outputFormat": "Print a single integer representing the sum of elements in the kth row.",
+    "constraints": "1 <= r, c <= 100\n0 <= k < r\n-10^5 <= matrix[i][j] <= 10^5",
     "sampleInput": "3\n3\n1 2 3\n4 5 6\n7 8 9\n1",
     "sampleOutput": "15",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -422,18 +422,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String args[]) {\nScanner sc = new Scanner(System.in);\nint r = sc.nextInt();\nint c = sc.nextInt();\nint[][] matrix = new int[r][c];\nfor (int i = 0; i < r; i++) {\nfor (int j = 0; j < c; j++) {\nmatrix[i][j] = sc.nextInt();\n}\n}\nint k = sc.nextInt();\nint sum = 0;\nfor (int j = 0; j < c; j++) {\nsum += matrix[k][j];\n}\nSystem.out.println(sum);\n}\n}",
-    "scenario": "A data analysis application stores information in a 2D matrix. Write a Java program to calculate the sum of all\nelements present in the Kth row (0-indexed) of the given matrix.",
-    "taskDetails": "1. Read matrix row count `r` and column count `c`.\n2. Read the `r x c` integer matrix elements.\n3. Read 0-indexed row target `k`.\n4. Calculate and print the sum of all elements located in row `k`."
+    "scenario": "A data analytics application records daily sensor telemetry across r distinct sensors for c measurement intervals, represented as an r x c matrix. A data analyst needs to query the cumulative reading for a specific sensor row index k.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions, the matrix data, and an integer k, and output the total sum of all elements in the kth row.\n\nImplementation Details:\nClass Main:\n• Input Processing:\n  1. Read integer r (number of rows).\n  2. Read integer c (number of columns).\n  3. Read r x c integers into a 2D array matrix[r][c].\n  4. Read integer k (the 0-based target row index).\n• Computation:\n  - Accumulate the sum of all elements matrix[k][j] for j from 0 to c-1.\n  - Print the resulting integer sum.",
+    "taskDetails": "A data analytics application records daily sensor telemetry across r distinct sensors for c measurement intervals, represented as an r x c matrix. A data analyst needs to query the cumulative reading for a specific sensor row index k.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions, the matrix data, and an integer k, and output the total sum of all elements in the kth row.\n\nImplementation Details:\nClass Main:\n• Input Processing:\n  1. Read integer r (number of rows).\n  2. Read integer c (number of columns).\n  3. Read r x c integers into a 2D array matrix[r][c].\n  4. Read integer k (the 0-based target row index).\n• Computation:\n  - Accumulate the sum of all elements matrix[k][j] for j from 0 to c-1.\n  - Print the resulting integer sum."
   },
   {
     "id": "15",
     "title": "Find the maximum of a matrix",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "Scan the entire 2D matrix and determine the maximum value present.",
-    "inputFormat": "Dimensions r and c, followed by r x c matrix elements.",
-    "outputFormat": "Single integer: maximum element.",
-    "constraints": "1 <= r, c <= 100",
+    "description": "A heat sensor monitors thermal variations across a rectangular grid of dimension r x c. The monitoring system needs to detect the maximum temperature recorded across the entire grid.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions and elements, locate the maximum element, and print it to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  - Read integer r (rows) and integer c (columns).\n  - Read the r x c integer values.\n• Logic:\n  - Initialize max with the first element or Integer.MIN_VALUE.\n  - Traverse all elements; if any element is greater than max, update max.\n  - Print the maximum integer found.",
+    "inputFormat": "The first line contains two integers r and c representing rows and columns.\nThe next r lines each contain c space-separated integers.",
+    "outputFormat": "Print a single integer representing the maximum value found in the matrix.",
+    "constraints": "1 <= r, c <= 100\n-10^6 <= matrix[i][j] <= 10^6",
     "sampleInput": "3 3\n1 5 3\n8 2 4\n6 9 7",
     "sampleOutput": "9",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -455,18 +455,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nint r = sc.nextInt();\nint c = sc.nextInt();\nint[][] arr = new int[r][c];\nint max = arr[0][0];\nfor (int i = 0; i < r; i++) {\nfor (int j = 0; j < c; j++) {\narr[i][j] = sc.nextInt();\nif (arr[i][j] > max) {\nmax = arr[i][j];\n}\n}\n}\nSystem.out.println(max);\n}\n}",
-    "scenario": "Scan the entire 2D matrix and determine the maximum value present.",
-    "taskDetails": "1. Read grid dimensions `r` and `c`.\n2. Read all `r x c` integer values.\n3. Find the maximum element across the entire matrix and print it."
+    "scenario": "A heat sensor monitors thermal variations across a rectangular grid of dimension r x c. The monitoring system needs to detect the maximum temperature recorded across the entire grid.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions and elements, locate the maximum element, and print it to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  - Read integer r (rows) and integer c (columns).\n  - Read the r x c integer values.\n• Logic:\n  - Initialize max with the first element or Integer.MIN_VALUE.\n  - Traverse all elements; if any element is greater than max, update max.\n  - Print the maximum integer found.",
+    "taskDetails": "A heat sensor monitors thermal variations across a rectangular grid of dimension r x c. The monitoring system needs to detect the maximum temperature recorded across the entire grid.\n\nTask:\nWrite a complete Java program in class Main to read the matrix dimensions and elements, locate the maximum element, and print it to standard output.\n\nImplementation Details:\nClass Main:\n• Input Reading:\n  - Read integer r (rows) and integer c (columns).\n  - Read the r x c integer values.\n• Logic:\n  - Initialize max with the first element or Integer.MIN_VALUE.\n  - Traverse all elements; if any element is greater than max, update max.\n  - Print the maximum integer found."
   },
   {
     "id": "16",
     "title": "Matrix Multiplication",
     "category": "2D Arrays & Matrices",
     "difficulty": "Medium",
-    "description": "Multiply two matrices A (R1 x C1) and B (R2 x C2) where C1 == R2, and print the resulting matrix.",
-    "inputFormat": "Number of test cases n, followed by matrix dimensions\nand elements.",
-    "outputFormat": "Result matrix printed row by row.",
-    "constraints": "C1 == R2",
+    "description": "Compute the matrix product of two 2D matrices A (dimensions R1 x C1) and B (dimensions R2 x C2).\n\nMatrix multiplication is valid when the number of columns in the first matrix equals the number of rows in the second matrix (C1 == R2). The resulting matrix product has dimensions R1 x C2, where each element at (i, j) is calculated as:\nresult[i][j] = sum(A[i][k] * B[k][j]) for k from 0 to C1-1.\n\nTask:\nWrite a complete Java program in class Main to handle T test cases. For each test case, read matrices A and B, multiply them, and print the resulting matrix.\n\nImplementation Details:\nClass Main:\n• Read T (number of test cases).\n• For each test case:\n  1. Read R1, C1 followed by R1 x C1 elements for Matrix A.\n  2. Read R2, C2 followed by R2 x C2 elements for Matrix B.\n  3. Compute product result[R1][C2].\n  4. Print each row of the result matrix with space-separated values.",
+    "inputFormat": "First line: T (number of test cases)\nFor each test case:\n- R1 and C1 followed by R1 x C1 integers\n- R2 and C2 followed by R2 x C2 integers",
+    "outputFormat": "For each test case, print the resulting matrix of dimensions R1 x C2 with space-separated elements.",
+    "constraints": "1 <= T <= 10\n1 <= R1, C1, R2, C2 <= 50\nC1 == R2",
     "sampleInput": "1\n2 2\n1 2\n3 4\n2 2\n2 0\n1 2",
     "sampleOutput": "4 4\n10 8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -484,18 +484,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String args[]) {\nScanner sc = new Scanner(System.in);\nint n = sc.nextInt();\nfor (int x = 0; x < n; x++) {\nint R1 = sc.nextInt();\nint C1 = sc.nextInt();\nint[][] A = new int[R1][C1];\nfor (int i = 0; i < R1; i++) {\nfor (int j = 0; j < C1; j++) {\nA[i][j] = sc.nextInt();\n}\n}\nint R2 = sc.nextInt();\nint C2 = sc.nextInt();\nint[][] B = new int[R2][C2];\nfor (int i = 0; i < R2; i++) {\nfor (int j = 0; j < C2; j++) {\nB[i][j] = sc.nextInt();\n}\n}\nint[][] result = new int[R1][C2];\nfor (int i = 0; i < R1; i++) {\nfor (int j = 0; j < C2; j++) {\nfor (int k = 0; k < C1; k++) {\nresult[i][j] += A[i][k] * B[k][j];\n}\n}\n}\nfor (int i = 0; i < R1; i++) {\n\n\n\nfor (int j = 0; j < C2; j++) {\nif (j > 0)\nSystem.out.print(\" \");\nSystem.out.print(result[i][j]);\n}\nSystem.out.println();\n}\n}\nsc.close();\n}\n}",
-    "scenario": "Multiply two matrices A (R1 x C1) and B (R2 x C2) where C1 == R2, and print the resulting matrix.",
-    "taskDetails": "1. Read number of test cases `n`.\n2. For each test case, read dimensions `R1, C1` and matrix `A`, followed by `R2, C2` and matrix `B`.\n3. If `C1 != R2`, multiplication is undefined.\n4. Otherwise, compute product matrix `C[R1][C2]` where `C[i][j] = sum(A[i][k] * B[k][j])` and print the resulting matrix space-separated row by row."
+    "scenario": "Compute the matrix product of two 2D matrices A (dimensions R1 x C1) and B (dimensions R2 x C2).\n\nMatrix multiplication is valid when the number of columns in the first matrix equals the number of rows in the second matrix (C1 == R2). The resulting matrix product has dimensions R1 x C2, where each element at (i, j) is calculated as:\nresult[i][j] = sum(A[i][k] * B[k][j]) for k from 0 to C1-1.\n\nTask:\nWrite a complete Java program in class Main to handle T test cases. For each test case, read matrices A and B, multiply them, and print the resulting matrix.\n\nImplementation Details:\nClass Main:\n• Read T (number of test cases).\n• For each test case:\n  1. Read R1, C1 followed by R1 x C1 elements for Matrix A.\n  2. Read R2, C2 followed by R2 x C2 elements for Matrix B.\n  3. Compute product result[R1][C2].\n  4. Print each row of the result matrix with space-separated values.",
+    "taskDetails": "Compute the matrix product of two 2D matrices A (dimensions R1 x C1) and B (dimensions R2 x C2).\n\nMatrix multiplication is valid when the number of columns in the first matrix equals the number of rows in the second matrix (C1 == R2). The resulting matrix product has dimensions R1 x C2, where each element at (i, j) is calculated as:\nresult[i][j] = sum(A[i][k] * B[k][j]) for k from 0 to C1-1.\n\nTask:\nWrite a complete Java program in class Main to handle T test cases. For each test case, read matrices A and B, multiply them, and print the resulting matrix.\n\nImplementation Details:\nClass Main:\n• Read T (number of test cases).\n• For each test case:\n  1. Read R1, C1 followed by R1 x C1 elements for Matrix A.\n  2. Read R2, C2 followed by R2 x C2 elements for Matrix B.\n  3. Compute product result[R1][C2].\n  4. Print each row of the result matrix with space-separated values."
   },
   {
     "id": "17",
     "title": "Matrix Equality",
     "category": "2D Arrays & Matrices",
     "difficulty": "Medium",
-    "description": "Compare two matrices of size m x n. If both matrices are equal, print their sum. Otherwise, print their difference\n(Matrix1 - Matrix2).\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "m (rows), n (cols), followed by elements of Matrix 1 and\nMatrix 2.",
-    "outputFormat": "Sum or difference matrix.",
-    "constraints": "1 <= m, n <= 100",
+    "description": "Two digital sensor arrays of identical dimensions m x n record ambient signals. An inspection module checks whether both matrices are identical (i.e., every corresponding element a[i][j] == b[i][j]).\n\nRules:\n• If Matrix A and Matrix B are strictly equal, compute and print their element-wise sum: (a[i][j] + b[i][j]).\n• If any element differs between the two matrices, compute and print their element-wise difference: (a[i][j] - b[i][j]).\n\nTask:\nIn class Main, implement the method processMatrix that evaluates equality and prints the appropriate matrix.\n\nImplementation Details:\nClass Main:\n• Method Signature: static void processMatrix(int[][] a, int[][] b, int m, int n)\n• Steps:\n  1. Verify if a[i][j] == b[i][j] for all 0 <= i < m and 0 <= j < n.\n  2. If all match (equal = true), print each row with values a[i][j] + b[i][j].\n  3. Otherwise (equal = false), print each row with values a[i][j] - b[i][j].\n  4. Elements in each row must be separated by a single space.",
+    "inputFormat": "First line contains m (rows) and n (columns).\nThe next m lines contain n integers each for Matrix A.\nThe following m lines contain n integers each for Matrix B.",
+    "outputFormat": "Print the resulting m x n matrix (element-wise sum if equal, element-wise difference if not equal).",
+    "constraints": "1 <= m, n <= 100\n-10^4 <= elements <= 10^4",
     "sampleInput": "2 2\n1 2\n3 4\n1 2\n3 4",
     "sampleOutput": "2 4\n6 8",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -513,18 +513,18 @@
       }
     ],
     "solCode": "import java.util.*;\n\npublic class Main {\n    static void processMatrix(int[][] a, int[][] b, int m, int n) {\n        boolean equal = true;\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                if (a[i][j] != b[i][j]) {\n                    equal = false;\n                }\n            }\n        }\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                if (j > 0)\n                    System.out.print(\" \");\n                if (equal)\n                    System.out.print(a[i][j] + b[i][j]);\n                else\n                    System.out.print(a[i][j] - b[i][j]);\n            }\n            System.out.println();\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int m = sc.nextInt();\n        int n = sc.nextInt();\n        int[][] a = new int[m][n];\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                a[i][j] = sc.nextInt();\n            }\n        }\n        int[][] b = new int[m][n];\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                b[i][j] = sc.nextInt();\n            }\n        }\n        processMatrix(a, b, m, n);\n        sc.close();\n    }\n}",
-    "scenario": "Compare two matrices of size m x n. If both matrices are equal, print their sum. Otherwise, print their difference\n(Matrix1 - Matrix2).\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`static void processMatrix(int[][] a, int[][] b, int m, int n)`\n- Compare corresponding elements of matrices `a` and `b`.\n- If all elements match, print `\"Equal\"` (or matrix elements).\n- Otherwise, print `\"Not Equal\"`.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "Two digital sensor arrays of identical dimensions m x n record ambient signals. An inspection module checks whether both matrices are identical (i.e., every corresponding element a[i][j] == b[i][j]).\n\nRules:\n• If Matrix A and Matrix B are strictly equal, compute and print their element-wise sum: (a[i][j] + b[i][j]).\n• If any element differs between the two matrices, compute and print their element-wise difference: (a[i][j] - b[i][j]).\n\nTask:\nIn class Main, implement the method processMatrix that evaluates equality and prints the appropriate matrix.\n\nImplementation Details:\nClass Main:\n• Method Signature: static void processMatrix(int[][] a, int[][] b, int m, int n)\n• Steps:\n  1. Verify if a[i][j] == b[i][j] for all 0 <= i < m and 0 <= j < n.\n  2. If all match (equal = true), print each row with values a[i][j] + b[i][j].\n  3. Otherwise (equal = false), print each row with values a[i][j] - b[i][j].\n  4. Elements in each row must be separated by a single space.",
+    "taskDetails": "Two digital sensor arrays of identical dimensions m x n record ambient signals. An inspection module checks whether both matrices are identical (i.e., every corresponding element a[i][j] == b[i][j]).\n\nRules:\n• If Matrix A and Matrix B are strictly equal, compute and print their element-wise sum: (a[i][j] + b[i][j]).\n• If any element differs between the two matrices, compute and print their element-wise difference: (a[i][j] - b[i][j]).\n\nTask:\nIn class Main, implement the method processMatrix that evaluates equality and prints the appropriate matrix.\n\nImplementation Details:\nClass Main:\n• Method Signature: static void processMatrix(int[][] a, int[][] b, int m, int n)\n• Steps:\n  1. Verify if a[i][j] == b[i][j] for all 0 <= i < m and 0 <= j < n.\n  2. If all match (equal = true), print each row with values a[i][j] + b[i][j].\n  3. Otherwise (equal = false), print each row with values a[i][j] - b[i][j].\n  4. Elements in each row must be separated by a single space."
   },
   {
     "id": "18",
     "title": "Column Sum",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "A company stores daily sales in a matrix. Calculate the sum of elements in a specific column.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "rows, cols, matrix elements, and column index col.",
-    "outputFormat": "Sum of the specified column.",
-    "constraints": "0 <= col < cols",
+    "description": "A retail chain records daily store sales in an r x c matrix, where each row represents a distinct department and each column represents a specific day of the week. The regional manager needs to calculate the total sales for a designated day (column col).\n\nTask:\nIn class Main, implement the method columnSum that calculates the sum of all elements in the specified column index col.\n\nImplementation Details:\nClass Main:\n• Method Signature: static int columnSum(int[][] matrix, int rows, int col)\n• Steps:\n  1. Initialize sum = 0.\n  2. For every row i from 0 to rows - 1, add matrix[i][col] to sum.\n  3. Return sum.\n\nNote: The main method is pre-written in the driver. Focus on implementing columnSum.",
+    "inputFormat": "First line: r (rows) and c (columns)\nNext r lines: c space-separated integers\nLast line: col (0-based column index)",
+    "outputFormat": "Print a single integer representing the sum of elements in the specified column.",
+    "constraints": "1 <= r, c <= 100\n0 <= col < c\n0 <= matrix[i][j] <= 10^5",
     "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9\n1",
     "sampleOutput": "15",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -542,18 +542,18 @@
       }
     ],
     "solCode": "import java.util.*;\n\npublic class Main {\n    static int columnSum(int[][] matrix, int rows, int col) {\n        int sum = 0;\n        for (int i = 0; i < rows; i++) {\n            sum += matrix[i][col];\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] matrix = new int[r][c];\n        for (int i = 0; i < r; i++) {\n            for (int j = 0; j < c; j++) {\n                matrix[i][j] = sc.nextInt();\n            }\n        }\n        int col = sc.nextInt();\n        System.out.println(columnSum(matrix, r, col));\n        sc.close();\n    }\n}",
-    "scenario": "A company stores daily sales in a matrix. Calculate the sum of elements in a specific column.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`static int columnSum(int[][] matrix, int rows, int col)`\n- Sum all values in column index `col` across all rows.\n- Return the total column sum.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "A retail chain records daily store sales in an r x c matrix, where each row represents a distinct department and each column represents a specific day of the week. The regional manager needs to calculate the total sales for a designated day (column col).\n\nTask:\nIn class Main, implement the method columnSum that calculates the sum of all elements in the specified column index col.\n\nImplementation Details:\nClass Main:\n• Method Signature: static int columnSum(int[][] matrix, int rows, int col)\n• Steps:\n  1. Initialize sum = 0.\n  2. For every row i from 0 to rows - 1, add matrix[i][col] to sum.\n  3. Return sum.\n\nNote: The main method is pre-written in the driver. Focus on implementing columnSum.",
+    "taskDetails": "A retail chain records daily store sales in an r x c matrix, where each row represents a distinct department and each column represents a specific day of the week. The regional manager needs to calculate the total sales for a designated day (column col).\n\nTask:\nIn class Main, implement the method columnSum that calculates the sum of all elements in the specified column index col.\n\nImplementation Details:\nClass Main:\n• Method Signature: static int columnSum(int[][] matrix, int rows, int col)\n• Steps:\n  1. Initialize sum = 0.\n  2. For every row i from 0 to rows - 1, add matrix[i][col] to sum.\n  3. Return sum.\n\nNote: The main method is pre-written in the driver. Focus on implementing columnSum."
   },
   {
     "id": "19",
     "title": "Anti Hacking Attempt",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "Check whether a string remains the same when reversed (palindrome check). Returns 1 if same, 0 otherwise.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "T test cases, each containing a string message.",
-    "outputFormat": "1 if string remains same when reversed, 0 otherwise.",
-    "constraints": "1 <= length <= 10^5",
+    "description": "A secure communications channel transmits encrypted authorization tokens. An anti-tampering filter checks whether a received message token is a palindrome (i.e., reads identical forward and backward). If the message is symmetric, it is considered authenticated.\n\nTask:\nIn class Main, implement the method remainSame that determines whether the input string remains identical when reversed.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int remainSame(String message)\n• Return Values:\n  - Return 1 if message is a palindrome (identical when reversed).\n  - Return 0 otherwise.\n\nNote: Input reading and output printing are handled by the pre-written main driver.",
+    "inputFormat": "A single alphanumeric string representing the message token.",
+    "outputFormat": "Print 1 if the string is identical when reversed, otherwise print 0.",
+    "constraints": "1 <= message.length() <= 10^5\nCase-sensitive comparison",
     "sampleInput": "racecar",
     "sampleOutput": "1",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -575,18 +575,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n\npublic class Main {\n    public static int remainSame(String message) {\n        StringBuilder sb = new StringBuilder(message);\n        if (sb.reverse().toString().equals(message)) {\n            return 1;\n        }\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            System.out.println(remainSame(sc.next()));\n        }\n        sc.close();\n    }\n}",
-    "scenario": "Check whether a string remains the same when reversed (palindrome check). Returns 1 if same, 0 otherwise.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`public static int remainSame(String message)`\n- Check if `message` is equal to its reversed string.\n- Return `1` if it is a palindrome, otherwise return `0`.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "A secure communications channel transmits encrypted authorization tokens. An anti-tampering filter checks whether a received message token is a palindrome (i.e., reads identical forward and backward). If the message is symmetric, it is considered authenticated.\n\nTask:\nIn class Main, implement the method remainSame that determines whether the input string remains identical when reversed.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int remainSame(String message)\n• Return Values:\n  - Return 1 if message is a palindrome (identical when reversed).\n  - Return 0 otherwise.\n\nNote: Input reading and output printing are handled by the pre-written main driver.",
+    "taskDetails": "A secure communications channel transmits encrypted authorization tokens. An anti-tampering filter checks whether a received message token is a palindrome (i.e., reads identical forward and backward). If the message is symmetric, it is considered authenticated.\n\nTask:\nIn class Main, implement the method remainSame that determines whether the input string remains identical when reversed.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int remainSame(String message)\n• Return Values:\n  - Return 1 if message is a palindrome (identical when reversed).\n  - Return 0 otherwise.\n\nNote: Input reading and output printing are handled by the pre-written main driver."
   },
   {
     "id": "20",
     "title": "Convert lower case to upper case",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "Convert lowercase letters in a string to uppercase letters without built-in uppercase function (using ASCII\nmanipulation: arr[i] -= 32).",
-    "inputFormat": "A single lowercase string.",
-    "outputFormat": "Uppercase string.",
-    "constraints": "ASCII characters.",
+    "description": "You are required to convert all lowercase alphabetic characters in a given string to uppercase WITHOUT using Java's built-in toUpperCase() method or string manipulation libraries.\n\nRecall the ASCII character encoding:\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• The difference is exactly 32. Subtracting 32 from a lowercase character converts it to its uppercase counterpart (arr[i] -= 32).\n\nTask:\nWrite a complete Java program in class Main that reads a string, converts every character to uppercase using ASCII arithmetic, and prints the resulting string.\n\nImplementation Details:\nClass Main:\n• Read the input string using Scanner.\n• Convert to a char[] array.\n• For each character, if it is between 'a' and 'z', subtract 32.\n• Print the resulting uppercase string.",
+    "inputFormat": "A single line containing a string of lowercase letters.",
+    "outputFormat": "Print the converted string in uppercase.",
+    "constraints": "1 <= string length <= 10^5\nCharacters are lowercase English letters",
     "sampleInput": "hello",
     "sampleOutput": "HELLO",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -608,18 +608,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n//  Other imports go here\n//  Do NOT change the class name\nclass Main{\npublic static void main(String[] args)\n{\n//  Write your code here\nScanner sc = new Scanner(System.in);\nchar[] arr = sc.next().toCharArray();\nfor(int i = 0; i < arr.length; i++){\narr[i] -= 32;\n}\nSystem.out.println(new String(arr));\n}\n}",
-    "scenario": "Convert lowercase letters in a string to uppercase letters without built-in uppercase function (using ASCII\nmanipulation: arr[i] -= 32).",
-    "taskDetails": "1. Read an input string of lowercase alphabetic characters.\n2. Convert every lowercase character to uppercase.\n3. Print the transformed uppercase string."
+    "scenario": "You are required to convert all lowercase alphabetic characters in a given string to uppercase WITHOUT using Java's built-in toUpperCase() method or string manipulation libraries.\n\nRecall the ASCII character encoding:\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• The difference is exactly 32. Subtracting 32 from a lowercase character converts it to its uppercase counterpart (arr[i] -= 32).\n\nTask:\nWrite a complete Java program in class Main that reads a string, converts every character to uppercase using ASCII arithmetic, and prints the resulting string.\n\nImplementation Details:\nClass Main:\n• Read the input string using Scanner.\n• Convert to a char[] array.\n• For each character, if it is between 'a' and 'z', subtract 32.\n• Print the resulting uppercase string.",
+    "taskDetails": "You are required to convert all lowercase alphabetic characters in a given string to uppercase WITHOUT using Java's built-in toUpperCase() method or string manipulation libraries.\n\nRecall the ASCII character encoding:\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• The difference is exactly 32. Subtracting 32 from a lowercase character converts it to its uppercase counterpart (arr[i] -= 32).\n\nTask:\nWrite a complete Java program in class Main that reads a string, converts every character to uppercase using ASCII arithmetic, and prints the resulting string.\n\nImplementation Details:\nClass Main:\n• Read the input string using Scanner.\n• Convert to a char[] array.\n• For each character, if it is between 'a' and 'z', subtract 32.\n• Print the resulting uppercase string."
   },
   {
     "id": "21",
     "title": "Convert Uppercase String to Lowercase",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "Convert uppercase characters to lowercase using character manipulation (ASCII value arithmetic: arr[i] += 32)\nwithout using toLowerCase().",
-    "inputFormat": "Uppercase string.",
-    "outputFormat": "Lowercase string.",
-    "constraints": "ASCII uppercase letters.",
+    "description": "You are required to convert an uppercase alphabetic string to lowercase WITHOUT using Java's built-in toLowerCase() method.\n\nRecall the ASCII relationship:\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Adding 32 to an uppercase character converts it to its lowercase equivalent (arr[i] += 32).\n\nTask:\nWrite a complete Java program in class Main that reads an uppercase string, converts all characters to lowercase using character arithmetic, and prints the result.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Convert to a char[] array.\n• Iterate through the array and add 32 to each character between 'A' and 'Z'.\n• Output the converted string.",
+    "inputFormat": "A single line containing an uppercase string.",
+    "outputFormat": "Print the converted string in lowercase.",
+    "constraints": "1 <= string length <= 10^5\nCharacters are uppercase English letters",
     "sampleInput": "HELLO",
     "sampleOutput": "hello",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -641,17 +641,17 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nchar[] arr = sc.next().toCharArray();\nfor (int i = 0; i < arr.length; i++) {\narr[i] += 32; //  Converts uppercase to lowercase\n}\nSystem.out.println(new String(arr));\n}\n}",
-    "scenario": "Convert uppercase characters to lowercase using character manipulation (ASCII value arithmetic: arr[i] += 32)\nwithout using toLowerCase().",
-    "taskDetails": "1. Read an input string.\n2. Convert every uppercase alphabetic character to lowercase.\n3. Print the resulting string."
+    "scenario": "You are required to convert an uppercase alphabetic string to lowercase WITHOUT using Java's built-in toLowerCase() method.\n\nRecall the ASCII relationship:\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Adding 32 to an uppercase character converts it to its lowercase equivalent (arr[i] += 32).\n\nTask:\nWrite a complete Java program in class Main that reads an uppercase string, converts all characters to lowercase using character arithmetic, and prints the result.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Convert to a char[] array.\n• Iterate through the array and add 32 to each character between 'A' and 'Z'.\n• Output the converted string.",
+    "taskDetails": "You are required to convert an uppercase alphabetic string to lowercase WITHOUT using Java's built-in toLowerCase() method.\n\nRecall the ASCII relationship:\n• Uppercase 'A' through 'Z' have ASCII values 65 through 90.\n• Lowercase 'a' through 'z' have ASCII values 97 through 122.\n• Adding 32 to an uppercase character converts it to its lowercase equivalent (arr[i] += 32).\n\nTask:\nWrite a complete Java program in class Main that reads an uppercase string, converts all characters to lowercase using character arithmetic, and prints the result.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Convert to a char[] array.\n• Iterate through the array and add 32 to each character between 'A' and 'Z'.\n• Output the converted string."
   },
   {
     "id": "22",
     "title": "Translate The Letter",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "In an ancient language, sentences are written with words in reverse order (from right to left). Reverse the words of\na sentence.",
-    "inputFormat": "A sentence of space-separated words.",
-    "outputFormat": "Sentence with words printed right-to-left.",
+    "description": "In an ancient dialect discovered by archaeologists, sentences are recorded with words ordered from right to left rather than left to right. To translate these records into modern syntax, the sequence of words must be reversed while keeping each individual word intact.\n\nTask:\nWrite a complete Java program in class Main that reads a line of space-separated words and prints the words in reverse order separated by spaces.\n\nImplementation Details:\nClass Main:\n• Read the full line of text using Scanner.nextLine().\n• Split the sentence into words using str.split(\" \").\n• Iterate backwards from the last word (words.length - 1) down to index 0.\n• Print each word followed by a space.",
+    "inputFormat": "A single line of text containing words separated by single spaces.",
+    "outputFormat": "Print the words in reverse order, each followed by a space.",
     "constraints": "1 <= sentence length <= 10^5",
     "sampleInput": "I love programming in Java",
     "sampleOutput": "Java in programming love I ",
@@ -674,18 +674,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nString str = sc.nextLine();\nString[] words = str.split(\" \");\nfor (int i = words.length - 1; i >= 0; i--) {\nSystem.out.print(words[i] + \" \");\n}\n}\n}",
-    "scenario": "In an ancient language, sentences are written with words in reverse order (from right to left). Reverse the words of\na sentence.",
-    "taskDetails": "1. Read a line of space-separated words.\n2. Reverse the order of the words in the sentence.\n3. Print the words in reversed sequence separated by spaces."
+    "scenario": "In an ancient dialect discovered by archaeologists, sentences are recorded with words ordered from right to left rather than left to right. To translate these records into modern syntax, the sequence of words must be reversed while keeping each individual word intact.\n\nTask:\nWrite a complete Java program in class Main that reads a line of space-separated words and prints the words in reverse order separated by spaces.\n\nImplementation Details:\nClass Main:\n• Read the full line of text using Scanner.nextLine().\n• Split the sentence into words using str.split(\" \").\n• Iterate backwards from the last word (words.length - 1) down to index 0.\n• Print each word followed by a space.",
+    "taskDetails": "In an ancient dialect discovered by archaeologists, sentences are recorded with words ordered from right to left rather than left to right. To translate these records into modern syntax, the sequence of words must be reversed while keeping each individual word intact.\n\nTask:\nWrite a complete Java program in class Main that reads a line of space-separated words and prints the words in reverse order separated by spaces.\n\nImplementation Details:\nClass Main:\n• Read the full line of text using Scanner.nextLine().\n• Split the sentence into words using str.split(\" \").\n• Iterate backwards from the last word (words.length - 1) down to index 0.\n• Print each word followed by a space."
   },
   {
     "id": "23",
     "title": "Compress a string",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "Compress a string containing consecutive repeated characters into character + frequency count. If character\nappears only once, keep unchanged.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "First line T, next T lines contain string str.",
-    "outputFormat": "Compressed string.",
-    "constraints": "1 <= length of str <= 10^5",
+    "description": "Implement run-length string compression for consecutive identical characters. When a character repeats consecutively, replace the repetitions with the character followed by its frequency count. If a character appears only once, it remains unchanged without any number attached.\n\nExamples:\n• \"aabcccccaaa\" -> \"a2bc5a3\"\n• \"abcd\" -> \"abcd\"\n• \"aaaa\" -> \"a4\"\n\nTask:\nIn class Main, implement the method compressString that takes a string str and returns its compressed representation.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static String compressString(String str)\n• Steps:\n  1. Use a StringBuilder and a counter count = 1.\n  2. Traverse str from index 0 to str.length() - 1.\n  3. If current character matches the next character, increment count.\n  4. Otherwise, append the current character. If count > 1, append count, then reset count = 1.\n  5. Return sb.toString().",
+    "inputFormat": "A single string str containing alphabetic characters.",
+    "outputFormat": "Print the compressed string.",
+    "constraints": "1 <= str.length() <= 10^5",
     "sampleInput": "aabcccccaaa",
     "sampleOutput": "a2bc5a3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -707,18 +707,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n\npublic class Main {\n    public static String compressString(String str) {\n        StringBuilder sb = new StringBuilder();\n        int count = 1;\n        for (int i = 0; i < str.length(); i++) {\n            if (i + 1 < str.length() && str.charAt(i) == str.charAt(i + 1)) {\n                count++;\n            } else {\n                sb.append(str.charAt(i));\n                if (count > 1) sb.append(count);\n                count = 1;\n            }\n        }\n        return sb.toString();\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            System.out.println(compressString(sc.next()));\n        }\n        sc.close();\n    }\n}",
-    "scenario": "Compress a string containing consecutive repeated characters into character + frequency count. If character\nappears only once, keep unchanged.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`public static String compressString(String str)`\n- Count consecutive repeating occurrences of each character.\n- Append character followed by count if count > 1.\n- Return the compressed string.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "Implement run-length string compression for consecutive identical characters. When a character repeats consecutively, replace the repetitions with the character followed by its frequency count. If a character appears only once, it remains unchanged without any number attached.\n\nExamples:\n• \"aabcccccaaa\" -> \"a2bc5a3\"\n• \"abcd\" -> \"abcd\"\n• \"aaaa\" -> \"a4\"\n\nTask:\nIn class Main, implement the method compressString that takes a string str and returns its compressed representation.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static String compressString(String str)\n• Steps:\n  1. Use a StringBuilder and a counter count = 1.\n  2. Traverse str from index 0 to str.length() - 1.\n  3. If current character matches the next character, increment count.\n  4. Otherwise, append the current character. If count > 1, append count, then reset count = 1.\n  5. Return sb.toString().",
+    "taskDetails": "Implement run-length string compression for consecutive identical characters. When a character repeats consecutively, replace the repetitions with the character followed by its frequency count. If a character appears only once, it remains unchanged without any number attached.\n\nExamples:\n• \"aabcccccaaa\" -> \"a2bc5a3\"\n• \"abcd\" -> \"abcd\"\n• \"aaaa\" -> \"a4\"\n\nTask:\nIn class Main, implement the method compressString that takes a string str and returns its compressed representation.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static String compressString(String str)\n• Steps:\n  1. Use a StringBuilder and a counter count = 1.\n  2. Traverse str from index 0 to str.length() - 1.\n  3. If current character matches the next character, increment count.\n  4. Otherwise, append the current character. If count > 1, append count, then reset count = 1.\n  5. Return sb.toString()."
   },
   {
     "id": "24",
     "title": "Strong Virus Detection",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "A virus is strong if genes 'x' and 'y' are separated by exactly three characters (e.g. x...y or y...x). Check if DNA\nsequence contains strong virus.",
-    "inputFormat": "String representing DNA sequence.",
-    "outputFormat": "true if strong virus, otherwise false.",
-    "constraints": "Length of DNA sequence >= 5",
+    "description": "A computational biology research lab is analyzing viral DNA sequences to detect aggressive genetic mutations. A virus strain is classified as a \"strong virus\" if two specific marker genes, 'x' and 'y', are separated by exactly three intervening characters (i.e. 'x' followed 4 positions later by 'y', or 'y' followed 4 positions later by 'x').\n\nPatterns for Strong Virus:\n• 'x' ... 'y'  (e.g., \"x123y\" -> 'x' at index 0, 'y' at index 4, separated by exactly 3 characters)\n• 'y' ... 'x'  (e.g., \"yabcx\" -> 'y' at index 0, 'x' at index 4, separated by exactly 3 characters)\n\nTask:\nIn class Virus, implement the method isStrongVirus that scans a DNA sequence and returns true if it contains a strong virus pattern, or false otherwise.\n\nImplementation Details:\nClass Virus:\n• Method Signature: boolean isStrongVirus(String dna)\n• Logic:\n  1. If dna is null or dna.length() < 5, return false.\n  2. Loop index i from 0 up to dna.length() - 5 (i.e. i + 4 < dna.length()).\n  3. Check if:\n     (dna.charAt(i) == 'x' && dna.charAt(i + 4) == 'y') ||\n     (dna.charAt(i) == 'y' && dna.charAt(i + 4) == 'x')\n  4. If either condition is met, return true immediately.\n  5. If the loop completes without a match, return false.",
+    "inputFormat": "A single string representing the DNA sequence.",
+    "outputFormat": "Print true if the DNA sequence contains a strong virus pattern, otherwise false.",
+    "constraints": "5 <= dna.length() <= 10^5",
     "sampleInput": "x123y",
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -740,18 +740,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Virus {\n//  Returns true if the virus is strong, otherwise false\nboolean isStrongVirus(String dna) {\n//  Write your code here\nfor(int i = 0; i + 4 < dna.length(); i++){\nif(dna.charAt(i) == 'x' && dna.charAt(i+4) == 'y' || dna.charAt(i) == 'y'\n&& dna.charAt(i+4) == 'x'){\nreturn true;\n}\n}\nreturn false;\n}\n}",
-    "scenario": "A virus is strong if genes 'x' and 'y' are separated by exactly three characters (e.g. x...y or y...x). Check if DNA\nsequence contains strong virus.",
-    "taskDetails": "In class `Virus`, implement method:\n`boolean isStrongVirus(String dna)`\n- Check if any 'x' and 'y' (or 'y' and 'x') appear with exactly 3 characters between them.\n- Return `true` if condition is satisfied, otherwise return `false`."
+    "scenario": "A computational biology research lab is analyzing viral DNA sequences to detect aggressive genetic mutations. A virus strain is classified as a \"strong virus\" if two specific marker genes, 'x' and 'y', are separated by exactly three intervening characters (i.e. 'x' followed 4 positions later by 'y', or 'y' followed 4 positions later by 'x').\n\nPatterns for Strong Virus:\n• 'x' ... 'y'  (e.g., \"x123y\" -> 'x' at index 0, 'y' at index 4, separated by exactly 3 characters)\n• 'y' ... 'x'  (e.g., \"yabcx\" -> 'y' at index 0, 'x' at index 4, separated by exactly 3 characters)\n\nTask:\nIn class Virus, implement the method isStrongVirus that scans a DNA sequence and returns true if it contains a strong virus pattern, or false otherwise.\n\nImplementation Details:\nClass Virus:\n• Method Signature: boolean isStrongVirus(String dna)\n• Logic:\n  1. If dna is null or dna.length() < 5, return false.\n  2. Loop index i from 0 up to dna.length() - 5 (i.e. i + 4 < dna.length()).\n  3. Check if:\n     (dna.charAt(i) == 'x' && dna.charAt(i + 4) == 'y') ||\n     (dna.charAt(i) == 'y' && dna.charAt(i + 4) == 'x')\n  4. If either condition is met, return true immediately.\n  5. If the loop completes without a match, return false.",
+    "taskDetails": "A computational biology research lab is analyzing viral DNA sequences to detect aggressive genetic mutations. A virus strain is classified as a \"strong virus\" if two specific marker genes, 'x' and 'y', are separated by exactly three intervening characters (i.e. 'x' followed 4 positions later by 'y', or 'y' followed 4 positions later by 'x').\n\nPatterns for Strong Virus:\n• 'x' ... 'y'  (e.g., \"x123y\" -> 'x' at index 0, 'y' at index 4, separated by exactly 3 characters)\n• 'y' ... 'x'  (e.g., \"yabcx\" -> 'y' at index 0, 'x' at index 4, separated by exactly 3 characters)\n\nTask:\nIn class Virus, implement the method isStrongVirus that scans a DNA sequence and returns true if it contains a strong virus pattern, or false otherwise.\n\nImplementation Details:\nClass Virus:\n• Method Signature: boolean isStrongVirus(String dna)\n• Logic:\n  1. If dna is null or dna.length() < 5, return false.\n  2. Loop index i from 0 up to dna.length() - 5 (i.e. i + 4 < dna.length()).\n  3. Check if:\n     (dna.charAt(i) == 'x' && dna.charAt(i + 4) == 'y') ||\n     (dna.charAt(i) == 'y' && dna.charAt(i + 4) == 'x')\n  4. If either condition is met, return true immediately.\n  5. If the loop completes without a match, return false."
   },
   {
     "id": "25",
     "title": "Compatibility Test",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "Check if Rohan's string occurs at the end of Aditi's string (aditi_str.endsWith(rohan_str)). Return 1 if compatible, 0\notherwise.",
-    "inputFormat": "First line T, next test cases contain Aditi's string and\nRohan's string.",
-    "outputFormat": "1 or 0 for each test case.",
-    "constraints": "Case of characters should be preserved.",
+    "description": "Aditi and Rohan are comparing character strings to check compatibility. Rohan's string is considered compatible with Aditi's string if Rohan's string appears exactly at the end of Aditi's string (i.e., Aditi's string ends with Rohan's string).\n\nTask:\nIn class Result, implement the method areCompatible that checks whether aditi_str ends with rohan_str.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int areCompatible(String aditi_str, String rohan_str)\n• Return Values:\n  - Return 1 if aditi_str ends with rohan_str (case-sensitive).\n  - Return 0 otherwise.",
+    "inputFormat": "Two space-separated strings: aditi_str and rohan_str.",
+    "outputFormat": "Print 1 if compatible, otherwise 0.",
+    "constraints": "1 <= aditi_str.length(), rohan_str.length() <= 10^5\nCase-sensitive comparison",
     "sampleInput": "helloworld world",
     "sampleOutput": "1",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -773,18 +773,18 @@
       }
     ],
     "solCode": "import java.util.*;\nclass Result {\nstatic int areCompatible(String aditi_str, String rohan_str) {\nif (aditi_str.endsWith(rohan_str)) {\nreturn 1;\n}\nreturn 0;\n}\n}",
-    "scenario": "Check if Rohan's string occurs at the end of Aditi's string (aditi_str.endsWith(rohan_str)). Return 1 if compatible, 0\notherwise.",
-    "taskDetails": "In class `Result`, implement method:\n`static int areCompatible(String aditi_str, String rohan_str)`\n- Return `1` if `aditi_str` ends with `rohan_str`.\n- Otherwise, return `0`."
+    "scenario": "Aditi and Rohan are comparing character strings to check compatibility. Rohan's string is considered compatible with Aditi's string if Rohan's string appears exactly at the end of Aditi's string (i.e., Aditi's string ends with Rohan's string).\n\nTask:\nIn class Result, implement the method areCompatible that checks whether aditi_str ends with rohan_str.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int areCompatible(String aditi_str, String rohan_str)\n• Return Values:\n  - Return 1 if aditi_str ends with rohan_str (case-sensitive).\n  - Return 0 otherwise.",
+    "taskDetails": "Aditi and Rohan are comparing character strings to check compatibility. Rohan's string is considered compatible with Aditi's string if Rohan's string appears exactly at the end of Aditi's string (i.e., Aditi's string ends with Rohan's string).\n\nTask:\nIn class Result, implement the method areCompatible that checks whether aditi_str ends with rohan_str.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int areCompatible(String aditi_str, String rohan_str)\n• Return Values:\n  - Return 1 if aditi_str ends with rohan_str (case-sensitive).\n  - Return 0 otherwise."
   },
   {
     "id": "26",
     "title": "Count total vowels, consonants in string",
     "category": "Core OOP & Logic",
     "difficulty": "Easy",
-    "description": "Count total vowels and consonants present in a given alphabet string.",
-    "inputFormat": "A single string consisting of alphabets.",
-    "outputFormat": "Two integers separated by space: number of vowels and\nnumber of consonants.",
-    "constraints": "1 <= length of string <= 10^5",
+    "description": "Analyze an alphabetic text string to determine the distribution of vowels and consonants.\n\nVowels are defined as: 'a', 'e', 'i', 'o', 'u' (case-insensitive).\nConsonants are all other alphabetic letters ('b'-'z' excluding vowels).\n\nTask:\nWrite a complete Java program in class Main to read a string of alphabetic characters, count the total number of vowels and consonants, and print both counts separated by a space.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Initialize int vowels = 0, consonants = 0.\n• Iterate through each character in the string:\n  - Convert to lowercase using Character.toLowerCase(ch).\n  - If ch is between 'a' and 'z':\n    - If ch is 'a', 'e', 'i', 'o', or 'u', increment vowels.\n    - Otherwise, increment consonants.\n• Print vowels and consonants separated by a space.",
+    "inputFormat": "A single string containing alphabetic characters.",
+    "outputFormat": "Two space-separated integers: vowelCount consonantCount.",
+    "constraints": "1 <= string length <= 10^5",
     "sampleInput": "hello",
     "sampleOutput": "2 3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -806,18 +806,18 @@
       }
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nString str = sc.next();\nint vowels = 0;\nint consonants = 0;\nfor (int i = 0; i < str.length(); i++) {\nchar ch = Character.toLowerCase(str.charAt(i));\nif (ch >= 'a' && ch <= 'z') {\nif (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {\nvowels++;\n} else {\nconsonants++;\n}\n}\n}\nSystem.out.println(vowels + \" \" + consonants);\nsc.close();\n}\n}",
-    "scenario": "Count total vowels and consonants present in a given alphabet string.",
-    "taskDetails": "1. Read an input string consisting of alphabets.\n2. Count total number of vowels ('a', 'e', 'i', 'o', 'u' case-insensitive).\n3. Count total number of consonants.\n4. Print vowel count and consonant count separated by a space."
+    "scenario": "Analyze an alphabetic text string to determine the distribution of vowels and consonants.\n\nVowels are defined as: 'a', 'e', 'i', 'o', 'u' (case-insensitive).\nConsonants are all other alphabetic letters ('b'-'z' excluding vowels).\n\nTask:\nWrite a complete Java program in class Main to read a string of alphabetic characters, count the total number of vowels and consonants, and print both counts separated by a space.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Initialize int vowels = 0, consonants = 0.\n• Iterate through each character in the string:\n  - Convert to lowercase using Character.toLowerCase(ch).\n  - If ch is between 'a' and 'z':\n    - If ch is 'a', 'e', 'i', 'o', or 'u', increment vowels.\n    - Otherwise, increment consonants.\n• Print vowels and consonants separated by a space.",
+    "taskDetails": "Analyze an alphabetic text string to determine the distribution of vowels and consonants.\n\nVowels are defined as: 'a', 'e', 'i', 'o', 'u' (case-insensitive).\nConsonants are all other alphabetic letters ('b'-'z' excluding vowels).\n\nTask:\nWrite a complete Java program in class Main to read a string of alphabetic characters, count the total number of vowels and consonants, and print both counts separated by a space.\n\nImplementation Details:\nClass Main:\n• Read the string using Scanner.\n• Initialize int vowels = 0, consonants = 0.\n• Iterate through each character in the string:\n  - Convert to lowercase using Character.toLowerCase(ch).\n  - If ch is between 'a' and 'z':\n    - If ch is 'a', 'e', 'i', 'o', or 'u', increment vowels.\n    - Otherwise, increment consonants.\n• Print vowels and consonants separated by a space."
   },
   {
     "id": "27",
     "title": "The Time Machine - Reverse a String",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "Reverse a given string in-place using a character array without using extra space proportional to input size.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "A single string s.",
-    "outputFormat": "Reversed string.",
-    "constraints": "1 <= length of string <= 10^5",
+    "description": "In a time manipulation simulation game named \"The Time Machine\", historical temporal logs are transmitted backwards. You are required to reverse a character array in-place without using additional memory proportional to the input size (O(1) auxiliary space).\n\nTask:\nIn class Main, implement the method reverseString that reverses the provided char[] array in-place using a two-pointer technique.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static void reverseString(char[] str)\n• Algorithm (Two Pointers):\n  1. Initialize left = 0, right = str.length - 1.\n  2. While left < right:\n     - Swap str[left] and str[right].\n     - Increment left and decrement right.\n• Note: Reversal must be done directly on the passed array. The pre-written driver in Main reads the input and prints the reversed string.",
+    "inputFormat": "A single string str.",
+    "outputFormat": "Print the reversed string.",
+    "constraints": "1 <= str.length() <= 10^5\nIn-place reversal: O(1) auxiliary space",
     "sampleInput": "codequotient",
     "sampleOutput": "tneitouqedoc",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -839,18 +839,18 @@
       }
     ],
     "solCode": "import java.util.*;\n\npublic class Main {\n    public static void reverseString(char[] str) {\n        int left = 0;\n        int right = str.length - 1;\n        while (left < right) {\n            char temp = str[left];\n            str[left] = str[right];\n            str[right] = temp;\n            left++;\n            right--;\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNext()) {\n            char[] arr = sc.next().toCharArray();\n            reverseString(arr);\n            System.out.println(new String(arr));\n        }\n        sc.close();\n    }\n}",
-    "scenario": "Reverse a given string in-place using a character array without using extra space proportional to input size.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`public static void reverseString(char[] str)`\n- Reverse the character array `str` in-place.\n- Perform the operation in O(1) auxiliary space.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "In a time manipulation simulation game named \"The Time Machine\", historical temporal logs are transmitted backwards. You are required to reverse a character array in-place without using additional memory proportional to the input size (O(1) auxiliary space).\n\nTask:\nIn class Main, implement the method reverseString that reverses the provided char[] array in-place using a two-pointer technique.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static void reverseString(char[] str)\n• Algorithm (Two Pointers):\n  1. Initialize left = 0, right = str.length - 1.\n  2. While left < right:\n     - Swap str[left] and str[right].\n     - Increment left and decrement right.\n• Note: Reversal must be done directly on the passed array. The pre-written driver in Main reads the input and prints the reversed string.",
+    "taskDetails": "In a time manipulation simulation game named \"The Time Machine\", historical temporal logs are transmitted backwards. You are required to reverse a character array in-place without using additional memory proportional to the input size (O(1) auxiliary space).\n\nTask:\nIn class Main, implement the method reverseString that reverses the provided char[] array in-place using a two-pointer technique.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static void reverseString(char[] str)\n• Algorithm (Two Pointers):\n  1. Initialize left = 0, right = str.length - 1.\n  2. While left < right:\n     - Swap str[left] and str[right].\n     - Increment left and decrement right.\n• Note: Reversal must be done directly on the passed array. The pre-written driver in Main reads the input and prints the reversed string."
   },
   {
     "id": "28",
     "title": "Counting Digits in a String",
     "category": "Strings & Formatting",
     "difficulty": "Easy",
-    "description": "Count how many digits (0-9) appear in the input string.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "inputFormat": "A string containing multiple words and possible\npunctuation.",
-    "outputFormat": "Number of digits present in the string.",
-    "constraints": "Standard string constraints.",
+    "description": "Inspect a text document containing alphanumeric characters, spaces, and punctuation to tally the total number of numeric digit characters ('0' through '9') present.\n\nTask:\nIn class Main, implement the method countDigits that scans an input string and returns the total frequency of numeric digit characters.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int countDigits(String str)\n• Steps:\n  1. Initialize int count = 0.\n  2. Iterate through each character ch in str.\n  3. If ch >= '0' && ch <= '9' (or Character.isDigit(ch)), increment count.\n  4. Return count.\n\nNote: The pre-written main driver reads the line of text and prints the returned count.",
+    "inputFormat": "A single line of text containing words, numbers, and symbols.",
+    "outputFormat": "Print a single integer representing the number of digits in the string.",
+    "constraints": "1 <= str.length() <= 10^5",
     "sampleInput": "The year is 2025!",
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -872,8 +872,8 @@
       }
     ],
     "solCode": "import java.util.Scanner;\n\npublic class Main {\n    public static int countDigits(String str) {\n        int count = 0;\n        for (int i = 0; i < str.length(); i++) {\n            char ch = str.charAt(i);\n            if (ch >= '0' && ch <= '9') {\n                count++;\n            }\n        }\n        return count;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextLine()) {\n            String str = sc.nextLine();\n            System.out.println(countDigits(str));\n        }\n        sc.close();\n    }\n}",
-    "scenario": "Count how many digits (0-9) appear in the input string.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method.",
-    "taskDetails": "Implement method:\n`public static int countDigits(String str)`\n- Iterate through characters of `str`.\n- Count how many characters are numeric digits ('0' to '9').\n- Return the total count.\n\nNote: The main method with input reading logic is pre-written. You only need to complete the requested method."
+    "scenario": "Inspect a text document containing alphanumeric characters, spaces, and punctuation to tally the total number of numeric digit characters ('0' through '9') present.\n\nTask:\nIn class Main, implement the method countDigits that scans an input string and returns the total frequency of numeric digit characters.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int countDigits(String str)\n• Steps:\n  1. Initialize int count = 0.\n  2. Iterate through each character ch in str.\n  3. If ch >= '0' && ch <= '9' (or Character.isDigit(ch)), increment count.\n  4. Return count.\n\nNote: The pre-written main driver reads the line of text and prints the returned count.",
+    "taskDetails": "Inspect a text document containing alphanumeric characters, spaces, and punctuation to tally the total number of numeric digit characters ('0' through '9') present.\n\nTask:\nIn class Main, implement the method countDigits that scans an input string and returns the total frequency of numeric digit characters.\n\nImplementation Details:\nClass Main:\n• Method Signature: public static int countDigits(String str)\n• Steps:\n  1. Initialize int count = 0.\n  2. Iterate through each character ch in str.\n  3. If ch >= '0' && ch <= '9' (or Character.isDigit(ch)), increment count.\n  4. Return count.\n\nNote: The pre-written main driver reads the line of text and prints the returned count."
   },
   {
     "id": "29",
@@ -1009,10 +1009,10 @@
     "title": "Count Elements That Divide the Sum of Remaining Elements",
     "category": "Exceptions & Error Handling",
     "difficulty": "Easy",
-    "description": "Given an integer array arr, for each element calculate remainingSum = totalSum - arr[i]. If remainingSum % arr[i]\n== 0, increment count. Handle division by zero using ArithmeticException (prints e and returns 1).",
-    "inputFormat": "Number of test cases followed by array elements.",
-    "outputFormat": "Count of elements satisfying the condition.",
-    "constraints": "1 <= n <= 10^5",
+    "description": "You are given an integer array arr of size n. For each element arr[i], compute the sum of all other remaining elements:\nremainingSum = totalSum - arr[i]\n\nDetermine how many elements arr[i] evenly divide their corresponding remainingSum (i.e. remainingSum % arr[i] == 0).\n\nException Handling Requirement:\nIf arr[i] == 0, attempting remainingSum % arr[i] will trigger an ArithmeticException (division by zero). You must enclose the division in a try-catch block catching ArithmeticException:\n- In the catch block, print the exception object e using System.out.println(e) and return 1 immediately.\n\nTask:\nIn class Countnumber, implement the method countNumber that computes the count of qualifying elements with exception handling.\n\nImplementation Details:\nClass Countnumber:\n• Method Signature: public int countNumber(int[] arr, int n)\n• Steps:\n  1. Calculate totalSum of all elements in arr.\n  2. Inside a try block, iterate through each element arr[i]:\n     - Compute remainingSum = totalSum - arr[i].\n     - If remainingSum % arr[i] == 0, increment count.\n  3. Inside catch (ArithmeticException e):\n     - Print e: System.out.println(e).\n     - Return 1.\n  4. Return count.",
+    "inputFormat": "First line contains n (number of elements).\nSecond line contains n space-separated integers.",
+    "outputFormat": "Print the total count of valid elements, or exception message followed by 1 if division by zero occurs.",
+    "constraints": "1 <= n <= 10^5\n-10^5 <= arr[i] <= 10^5",
     "sampleInput": "3\n1 2 3",
     "sampleOutput": "3",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -1034,8 +1034,8 @@
       }
     ],
     "solCode": "import java.util.*;\nclass Countnumber {\npublic int countNumber(int[] arr, int n) {\nint totalSum = 0;\nfor (int num : arr) {\ntotalSum += num;\n}\nint count = 0;\ntry {\nfor (int i = 0; i < n; i++) {\nint remainingSum = totalSum - arr[i];\nif (remainingSum % arr[i] == 0) {\ncount++;\n}\n}\n} catch (ArithmeticException e) {\nSystem.out.println(e);\nreturn 1;\n}\nreturn count;\n}\n}",
-    "scenario": "Given an integer array arr, for each element calculate remainingSum = totalSum - arr[i]. If remainingSum % arr[i]\n== 0, increment count. Handle division by zero using ArithmeticException (prints e and returns 1).",
-    "taskDetails": "In class `Countnumber`, implement method:\n`public int countNumber(int[] arr, int n)`\n- Calculate `totalSum` of the array.\n- For each element `arr[i]`, calculate `remainingSum = totalSum - arr[i]`.\n- Check if `remainingSum % arr[i] == 0`. Handle division by zero with `try-catch` catching `ArithmeticException`.\n- Return the total count of valid elements."
+    "scenario": "You are given an integer array arr of size n. For each element arr[i], compute the sum of all other remaining elements:\nremainingSum = totalSum - arr[i]\n\nDetermine how many elements arr[i] evenly divide their corresponding remainingSum (i.e. remainingSum % arr[i] == 0).\n\nException Handling Requirement:\nIf arr[i] == 0, attempting remainingSum % arr[i] will trigger an ArithmeticException (division by zero). You must enclose the division in a try-catch block catching ArithmeticException:\n- In the catch block, print the exception object e using System.out.println(e) and return 1 immediately.\n\nTask:\nIn class Countnumber, implement the method countNumber that computes the count of qualifying elements with exception handling.\n\nImplementation Details:\nClass Countnumber:\n• Method Signature: public int countNumber(int[] arr, int n)\n• Steps:\n  1. Calculate totalSum of all elements in arr.\n  2. Inside a try block, iterate through each element arr[i]:\n     - Compute remainingSum = totalSum - arr[i].\n     - If remainingSum % arr[i] == 0, increment count.\n  3. Inside catch (ArithmeticException e):\n     - Print e: System.out.println(e).\n     - Return 1.\n  4. Return count.",
+    "taskDetails": "You are given an integer array arr of size n. For each element arr[i], compute the sum of all other remaining elements:\nremainingSum = totalSum - arr[i]\n\nDetermine how many elements arr[i] evenly divide their corresponding remainingSum (i.e. remainingSum % arr[i] == 0).\n\nException Handling Requirement:\nIf arr[i] == 0, attempting remainingSum % arr[i] will trigger an ArithmeticException (division by zero). You must enclose the division in a try-catch block catching ArithmeticException:\n- In the catch block, print the exception object e using System.out.println(e) and return 1 immediately.\n\nTask:\nIn class Countnumber, implement the method countNumber that computes the count of qualifying elements with exception handling.\n\nImplementation Details:\nClass Countnumber:\n• Method Signature: public int countNumber(int[] arr, int n)\n• Steps:\n  1. Calculate totalSum of all elements in arr.\n  2. Inside a try block, iterate through each element arr[i]:\n     - Compute remainingSum = totalSum - arr[i].\n     - If remainingSum % arr[i] == 0, increment count.\n  3. Inside catch (ArithmeticException e):\n     - Print e: System.out.println(e).\n     - Return 1.\n  4. Return count."
   },
   {
     "id": "35",
@@ -1173,10 +1173,10 @@
     "title": "Frequency of Duplicate Elements",
     "category": "Arrays & Logic",
     "difficulty": "Medium",
-    "description": "Given an array of size n, find all elements that occur more than once, and print each duplicate value along with its frequency.",
-    "inputFormat": "First line contains n. Second line contains n space-separated integers.",
-    "outputFormat": "Print 'element: frequency' on separate lines for all duplicate elements.",
-    "constraints": "1 <= n <= 1000",
+    "description": "Given an array of n integers, find all numbers that occur more than once (duplicates) and print each duplicate value along with its exact frequency count.\n\nOutput Format Requirement:\nFor every duplicate element, print a line formatted as:\nvalue: frequency\nDuplicate elements should be reported in order of their first appearance without duplicate entries.\n\nTask:\nIn class Solution, implement the method printFrequencies that identifies and prints duplicate frequencies.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static void printFrequencies(int[] a, int n)\n• Steps:\n  1. Use a boolean[] visited array of size n to avoid recounting already-processed duplicates.\n  2. For each index i from 0 to n-1:\n     - If visited[i] is true, continue.\n     - Count total occurrences of a[i] across the entire array.\n     - If count > 1, print: a[i] + \": \" + count.\n     - Mark all subsequent occurrences of a[i] as visited.",
+    "inputFormat": "First line: n (size of array)\nSecond line: n space-separated integers",
+    "outputFormat": "Print 'value: frequency' on separate lines for all duplicate numbers.",
+    "constraints": "1 <= n <= 1000\n-10^5 <= a[i] <= 10^5",
     "sampleInput": "7\n10 20 20 10 10 30 40",
     "sampleOutput": "10: 3\n20: 2",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -1191,8 +1191,8 @@
     ],
     "solCode": "import java.util.Scanner;\nclass Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        boolean[] visited = new boolean[n];\n        for (int i = 0; i < n; i++) {\n            if (visited[i]) continue;\n            int count = 0;\n            for (int j = 0; j < n; j++) {\n                if (a[i] == a[j]) {\n                    count++;\n                    if (j > i) visited[j] = true;\n                }\n            }\n            if (count > 1) {\n                System.out.println(a[i] + \": \" + count);\n            }\n        }\n    }\n}",
     "id": "39",
-    "scenario": "Given an array of size n, find all elements that occur more than once, and print each duplicate value along with its frequency.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases."
+    "scenario": "Given an array of n integers, find all numbers that occur more than once (duplicates) and print each duplicate value along with its exact frequency count.\n\nOutput Format Requirement:\nFor every duplicate element, print a line formatted as:\nvalue: frequency\nDuplicate elements should be reported in order of their first appearance without duplicate entries.\n\nTask:\nIn class Solution, implement the method printFrequencies that identifies and prints duplicate frequencies.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static void printFrequencies(int[] a, int n)\n• Steps:\n  1. Use a boolean[] visited array of size n to avoid recounting already-processed duplicates.\n  2. For each index i from 0 to n-1:\n     - If visited[i] is true, continue.\n     - Count total occurrences of a[i] across the entire array.\n     - If count > 1, print: a[i] + \": \" + count.\n     - Mark all subsequent occurrences of a[i] as visited.",
+    "taskDetails": "Given an array of n integers, find all numbers that occur more than once (duplicates) and print each duplicate value along with its exact frequency count.\n\nOutput Format Requirement:\nFor every duplicate element, print a line formatted as:\nvalue: frequency\nDuplicate elements should be reported in order of their first appearance without duplicate entries.\n\nTask:\nIn class Solution, implement the method printFrequencies that identifies and prints duplicate frequencies.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static void printFrequencies(int[] a, int n)\n• Steps:\n  1. Use a boolean[] visited array of size n to avoid recounting already-processed duplicates.\n  2. For each index i from 0 to n-1:\n     - If visited[i] is true, continue.\n     - Count total occurrences of a[i] across the entire array.\n     - If count > 1, print: a[i] + \": \" + count.\n     - Mark all subsequent occurrences of a[i] as visited."
   },
   {
     "id": "40",
@@ -2173,10 +2173,10 @@
     "title": "Exam Topper",
     "category": "Arrays & Logic",
     "difficulty": "Easy",
-    "description": "Given an array of size N denoting the marks of students who appeared for the exam, find the maximum marks out of it. Assume negative marking was present, so marks can be negative as well.",
-    "inputFormat": "First line contains N. Second line contains N space-separated integers.",
-    "outputFormat": "Print the maximum marks scored by any student.",
-    "constraints": "1 <= N <= 1000",
+    "description": "An academic evaluation board has conducted a competitive examination. You are given an array of size N denoting the marks obtained by N students who appeared for the exam. Your task is to identify the highest score achieved (the exam topper's marks).\n\nTask:\nIn class Result, implement the method maxMarks that finds and returns the maximum integer score from the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int maxMarks(int[] marks, int N)\n• Steps:\n  1. Initialize max = marks[0].\n  2. Iterate through each mark in marks; if mark > max, update max = mark.\n  3. Return max.",
+    "inputFormat": "First line contains N (number of students).\nSecond line contains N space-separated integers representing marks.",
+    "outputFormat": "Print a single integer representing the highest marks achieved.",
+    "constraints": "1 <= N <= 1000\n0 <= marks[i] <= 100",
     "sampleInput": "7\n20 30 93 71 18 82 66",
     "sampleOutput": "93",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2192,8 +2192,8 @@
         "output": "-2"
       }
     ],
-    "scenario": "Given an array of size N denoting the marks of students who appeared for the exam, find the maximum marks out of it. Assume negative marking was present, so marks can be negative as well.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "An academic evaluation board has conducted a competitive examination. You are given an array of size N denoting the marks obtained by N students who appeared for the exam. Your task is to identify the highest score achieved (the exam topper's marks).\n\nTask:\nIn class Result, implement the method maxMarks that finds and returns the maximum integer score from the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int maxMarks(int[] marks, int N)\n• Steps:\n  1. Initialize max = marks[0].\n  2. Iterate through each mark in marks; if mark > max, update max = mark.\n  3. Return max.",
+    "taskDetails": "An academic evaluation board has conducted a competitive examination. You are given an array of size N denoting the marks obtained by N students who appeared for the exam. Your task is to identify the highest score achieved (the exam topper's marks).\n\nTask:\nIn class Result, implement the method maxMarks that finds and returns the maximum integer score from the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int maxMarks(int[] marks, int N)\n• Steps:\n  1. Initialize max = marks[0].\n  2. Iterate through each mark in marks; if mark > max, update max = mark.\n  3. Return max.",
     "standardStarter": "static class Result {\n    static int maxMarks(int[] marks, int N) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2201,9 +2201,9 @@
     "title": "Pyramid - 13",
     "category": "Patterns & Loops",
     "difficulty": "Easy",
-    "description": "Given an integer n, print an inverted right-angled triangle pattern of stars with n rows. Row 1 has n stars, Row 2 has n-1 stars, ..., Row n has 1 star.",
-    "inputFormat": "A single integer n.",
-    "outputFormat": "Inverted star pattern.",
+    "description": "Print an inverted right-angled triangle pattern of stars ('*') of size n.\nThe first row contains n stars, the second row contains n - 1 stars, and so on, down to the nth row which contains exactly 1 star. Each star in a row is followed by a space.\n\nPattern Example for n = 4:\n* * * *\n* * *\n* *\n*\n\nTask:\nWrite a complete Java program in class Main that reads an integer n and prints the inverted star pyramid pattern.",
+    "inputFormat": "A single integer n representing the number of rows.",
+    "outputFormat": "Print the inverted triangle pattern with n rows, each star followed by a space.",
     "constraints": "1 <= n <= 50",
     "sampleInput": "4",
     "sampleOutput": "****\n***\n**\n*",
@@ -2220,8 +2220,8 @@
         "output": "***\r\n**\r\n*\r\n"
       }
     ],
-    "scenario": "Given an integer n, print an inverted right-angled triangle pattern of stars with n rows. Row 1 has n stars, Row 2 has n-1 stars, ..., Row n has 1 star.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Print an inverted right-angled triangle pattern of stars ('*') of size n.\nThe first row contains n stars, the second row contains n - 1 stars, and so on, down to the nth row which contains exactly 1 star. Each star in a row is followed by a space.\n\nPattern Example for n = 4:\n* * * *\n* * *\n* *\n*\n\nTask:\nWrite a complete Java program in class Main that reads an integer n and prints the inverted star pyramid pattern.",
+    "taskDetails": "Print an inverted right-angled triangle pattern of stars ('*') of size n.\nThe first row contains n stars, the second row contains n - 1 stars, and so on, down to the nth row which contains exactly 1 star. Each star in a row is followed by a space.\n\nPattern Example for n = 4:\n* * * *\n* * *\n* *\n*\n\nTask:\nWrite a complete Java program in class Main that reads an integer n and prints the inverted star pyramid pattern.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2229,10 +2229,10 @@
     "title": "The Daily Loss Counter",
     "category": "Arrays & Logic",
     "difficulty": "Easy",
-    "description": "Given an array of financial performance for T days, count the total number of days where the performance was negative (< 0).",
-    "inputFormat": "First line T. Second line T space-separated integers.",
-    "outputFormat": "Print the count of negative days.",
-    "constraints": "1 <= T <= 1000",
+    "description": "A financial auditing firm tracks the daily net performance of a portfolio over T trading days. A daily performance value less than zero (< 0) represents a loss day. The investment manager needs to tally the total number of loss days during the observed period.\n\nTask:\nIn class Result, implement the method countLossDays that counts how many days incurred a negative performance.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int countLossDays(int[] performance, int T)\n• Steps:\n  1. Initialize count = 0.\n  2. Iterate through performance: if performance[i] < 0, increment count.\n  3. Return count.",
+    "inputFormat": "First line: T (number of trading days)\nSecond line: T space-separated integers representing daily profit/loss values",
+    "outputFormat": "Print a single integer representing the count of negative loss days.",
+    "constraints": "1 <= T <= 1000\n-10^5 <= performance[i] <= 10^5",
     "sampleInput": "5\n10 -5 20 -3 -1",
     "sampleOutput": "3",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2248,8 +2248,8 @@
         "output": "0"
       }
     ],
-    "scenario": "Given an array of financial performance for T days, count the total number of days where the performance was negative (< 0).",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "A financial auditing firm tracks the daily net performance of a portfolio over T trading days. A daily performance value less than zero (< 0) represents a loss day. The investment manager needs to tally the total number of loss days during the observed period.\n\nTask:\nIn class Result, implement the method countLossDays that counts how many days incurred a negative performance.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int countLossDays(int[] performance, int T)\n• Steps:\n  1. Initialize count = 0.\n  2. Iterate through performance: if performance[i] < 0, increment count.\n  3. Return count.",
+    "taskDetails": "A financial auditing firm tracks the daily net performance of a portfolio over T trading days. A daily performance value less than zero (< 0) represents a loss day. The investment manager needs to tally the total number of loss days during the observed period.\n\nTask:\nIn class Result, implement the method countLossDays that counts how many days incurred a negative performance.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int countLossDays(int[] performance, int T)\n• Steps:\n  1. Initialize count = 0.\n  2. Iterate through performance: if performance[i] < 0, increment count.\n  3. Return count.",
     "standardStarter": "static class Solution {\n    public static int count(int[] a, int T) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2257,10 +2257,10 @@
     "title": "Layered Calibration Code Pyramid - 3",
     "category": "Patterns & Loops",
     "difficulty": "Medium",
-    "description": "Given n, print a pyramid where row i contains (n-i) stars followed by ascending numbers from 1 to i.",
+    "description": "Print a calibration code pyramid of size n where each row consists of leading asterisks followed by sequential ascending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers starting from 1 up to i, each followed by a space.\n\nPattern Example for n = 3:\n**1 \n*1 2 \n1 2 3 \n\nTask:\nWrite a complete Java program in class Main that reads n and prints the calibration pyramid pattern.",
     "inputFormat": "A single integer n.",
-    "outputFormat": "Pyramid pattern.",
-    "constraints": "1 <= n <= 50",
+    "outputFormat": "Print the calibration pyramid pattern of n lines.",
+    "constraints": "1 <= n <= 30",
     "sampleInput": "3",
     "sampleOutput": "**1\n*12\n123",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2276,8 +2276,8 @@
         "output": "***1\r\n**12\r\n*123\r\n1234\r\n"
       }
     ],
-    "scenario": "Given n, print a pyramid where row i contains (n-i) stars followed by ascending numbers from 1 to i.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Print a calibration code pyramid of size n where each row consists of leading asterisks followed by sequential ascending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers starting from 1 up to i, each followed by a space.\n\nPattern Example for n = 3:\n**1 \n*1 2 \n1 2 3 \n\nTask:\nWrite a complete Java program in class Main that reads n and prints the calibration pyramid pattern.",
+    "taskDetails": "Print a calibration code pyramid of size n where each row consists of leading asterisks followed by sequential ascending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers starting from 1 up to i, each followed by a space.\n\nPattern Example for n = 3:\n**1 \n*1 2 \n1 2 3 \n\nTask:\nWrite a complete Java program in class Main that reads n and prints the calibration pyramid pattern.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2285,10 +2285,10 @@
     "title": "Count negative, positive, even and odd",
     "category": "Arrays & Statistics",
     "difficulty": "Easy",
-    "description": "Read exactly 10 integers from input. Print count of positive numbers (>= 0), negative numbers (< 0), even numbers (% 2 == 0), and odd numbers on 4 separate lines.",
-    "inputFormat": "10 space-separated integers.",
-    "outputFormat": "4 lines containing positive, negative, even, and odd counts.",
-    "constraints": "-1000 <= val <= 1000",
+    "description": "Read exactly 10 integers from standard input. Analyze each number and calculate the counts of:\n1. Positive numbers (>= 0)\n2. Negative numbers (< 0)\n3. Even numbers (num % 2 == 0)\n4. Odd numbers (num % 2 != 0)\n\nTask:\nWrite a complete Java program in class Main that reads 10 integers and prints the four counts on separate lines.\n\nOutput Format:\nPositive: <count>\nNegative: <count>\nEven: <count>\nOdd: <count>",
+    "inputFormat": "10 space-separated or newline-separated integers.",
+    "outputFormat": "Print four lines: Positive: X, Negative: Y, Even: Z, Odd: W.",
+    "constraints": "-10^5 <= integer <= 10^5",
     "sampleInput": "1 -2 3 -4 5 -6 7 -8 9 0",
     "sampleOutput": "6\n4\n5\n5",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2300,8 +2300,8 @@
         "output": "6\r\n4\r\n5\r\n5\r\n"
       }
     ],
-    "scenario": "Read exactly 10 integers from input. Print count of positive numbers (>= 0), negative numbers (< 0), even numbers (% 2 == 0), and odd numbers on 4 separate lines.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Read exactly 10 integers from standard input. Analyze each number and calculate the counts of:\n1. Positive numbers (>= 0)\n2. Negative numbers (< 0)\n3. Even numbers (num % 2 == 0)\n4. Odd numbers (num % 2 != 0)\n\nTask:\nWrite a complete Java program in class Main that reads 10 integers and prints the four counts on separate lines.\n\nOutput Format:\nPositive: <count>\nNegative: <count>\nEven: <count>\nOdd: <count>",
+    "taskDetails": "Read exactly 10 integers from standard input. Analyze each number and calculate the counts of:\n1. Positive numbers (>= 0)\n2. Negative numbers (< 0)\n3. Even numbers (num % 2 == 0)\n4. Odd numbers (num % 2 != 0)\n\nTask:\nWrite a complete Java program in class Main that reads 10 integers and prints the four counts on separate lines.\n\nOutput Format:\nPositive: <count>\nNegative: <count>\nEven: <count>\nOdd: <count>",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2309,10 +2309,10 @@
     "title": "Pyramid - 4",
     "category": "Patterns & Loops",
     "difficulty": "Medium",
-    "description": "Given n, print a pattern where row i contains (n-i) stars followed by descending numbers from i down to 1.",
+    "description": "Print a pyramid pattern of height n where each row contains leading asterisks followed by descending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers counting down from i down to 1, each followed by a space.\n\nPattern Example for n = 4:\n***1 \n**2 1 \n*3 2 1 \n4 3 2 1 \n\nTask:\nWrite a complete Java program in class Main that reads integer n and prints the descending number pyramid.",
     "inputFormat": "A single integer n.",
-    "outputFormat": "Pattern output.",
-    "constraints": "1 <= n <= 50",
+    "outputFormat": "Print n rows of the descending pattern.",
+    "constraints": "1 <= n <= 30",
     "sampleInput": "3",
     "sampleOutput": "**1\n*21\n321",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2324,8 +2324,8 @@
         "output": "**1\r\n*21\r\n321\r\n"
       }
     ],
-    "scenario": "Given n, print a pattern where row i contains (n-i) stars followed by descending numbers from i down to 1.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Print a pyramid pattern of height n where each row contains leading asterisks followed by descending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers counting down from i down to 1, each followed by a space.\n\nPattern Example for n = 4:\n***1 \n**2 1 \n*3 2 1 \n4 3 2 1 \n\nTask:\nWrite a complete Java program in class Main that reads integer n and prints the descending number pyramid.",
+    "taskDetails": "Print a pyramid pattern of height n where each row contains leading asterisks followed by descending numbers.\n\nPattern Specification:\nFor row i (from 1 to n):\n• Print (n - i) asterisks ('*') without spaces.\n• Followed immediately by numbers counting down from i down to 1, each followed by a space.\n\nPattern Example for n = 4:\n***1 \n**2 1 \n*3 2 1 \n4 3 2 1 \n\nTask:\nWrite a complete Java program in class Main that reads integer n and prints the descending number pyramid.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2333,10 +2333,10 @@
     "title": "Unique Username Check",
     "category": "Strings & Validation",
     "difficulty": "Easy",
-    "description": "Given t usernames (strings), check if all characters in each username are unique (no character appears more than once). If unique print YES, else NO.",
-    "inputFormat": "First line t. Next t lines contain usernames.",
-    "outputFormat": "YES or NO per username.",
-    "constraints": "1 <= t <= 100",
+    "description": "A web platform requires all user handle usernames to consist entirely of unique characters with no repeated letters or digits. You are given T usernames. For each username, verify whether all characters are unique.\n\nTask:\nIn class Result, implement the method isUniqueUsername that returns true if all characters in the username appear at most once, and false if any duplicate character exists.\n\nImplementation Details:\nClass Result:\n• Method Signature: static boolean isUniqueUsername(String username)\n• Steps:\n  1. Check character frequencies using a boolean array of size 256 or a HashSet<Character>.\n  2. If any character repeats, return false.\n  3. If all characters are unique, return true.",
+    "inputFormat": "First line: T (number of test cases)\nNext T lines: one username string per line",
+    "outputFormat": "For each username, print true if all characters are unique, otherwise false.",
+    "constraints": "1 <= T <= 50\n1 <= username.length() <= 100",
     "sampleInput": "3\nabcdef\nhello\nworld",
     "sampleOutput": "YES\nNO\nYES",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2348,8 +2348,8 @@
         "output": "YES\r\nNO\r\nYES\r\n"
       }
     ],
-    "scenario": "Given t usernames (strings), check if all characters in each username are unique (no character appears more than once). If unique print YES, else NO.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "A web platform requires all user handle usernames to consist entirely of unique characters with no repeated letters or digits. You are given T usernames. For each username, verify whether all characters are unique.\n\nTask:\nIn class Result, implement the method isUniqueUsername that returns true if all characters in the username appear at most once, and false if any duplicate character exists.\n\nImplementation Details:\nClass Result:\n• Method Signature: static boolean isUniqueUsername(String username)\n• Steps:\n  1. Check character frequencies using a boolean array of size 256 or a HashSet<Character>.\n  2. If any character repeats, return false.\n  3. If all characters are unique, return true.",
+    "taskDetails": "A web platform requires all user handle usernames to consist entirely of unique characters with no repeated letters or digits. You are given T usernames. For each username, verify whether all characters are unique.\n\nTask:\nIn class Result, implement the method isUniqueUsername that returns true if all characters in the username appear at most once, and false if any duplicate character exists.\n\nImplementation Details:\nClass Result:\n• Method Signature: static boolean isUniqueUsername(String username)\n• Steps:\n  1. Check character frequencies using a boolean array of size 256 or a HashSet<Character>.\n  2. If any character repeats, return false.\n  3. If all characters are unique, return true.",
     "standardStarter": "static class Result {\n    static boolean isUniqueChars(String str) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2357,10 +2357,10 @@
     "title": "2D Matrix Equality and Operation",
     "category": "Matrices & Arrays",
     "difficulty": "Medium",
-    "description": "Given two R x C matrices A and B, check if matrix A and B are equal. If equal, return sum of elements in A. If not equal, return absolute difference of total sums.",
-    "inputFormat": "First line R and C. Next R lines matrix A, following R lines matrix B.",
-    "outputFormat": "Print sum if equal, else absolute difference.",
-    "constraints": "1 <= R, C <= 100",
+    "description": "Given two 2D matrices A and B of identical dimensions R x C, determine if they are identical (i.e. A[i][j] == B[i][j] for all elements).\n\nOperation Rule:\n• If Matrix A and Matrix B are strictly equal, calculate and return the sum of all elements in Matrix A.\n• If Matrix A and Matrix B are NOT equal, calculate and return the sum of all elements across BOTH matrices (sum(A) + sum(B)).\n\nTask:\nIn class Result, implement the method matrixOperation that performs the equality check and returns the calculated aggregate sum.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int matrixOperation(int[][] A, int[][] B, int R, int C)\n• Returns the computed integer sum according to the equality rule.",
+    "inputFormat": "First line: R (rows) and C (columns)\nNext R lines: C integers for Matrix A\nFollowing R lines: C integers for Matrix B",
+    "outputFormat": "Print a single integer representing the operation result.",
+    "constraints": "1 <= R, C <= 100\n-10^4 <= matrix elements <= 10^4",
     "sampleInput": "2 2\n1 2\n3 4\n1 2\n3 4",
     "sampleOutput": "10",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2372,8 +2372,8 @@
         "output": "10"
       }
     ],
-    "scenario": "Given two R x C matrices A and B, check if matrix A and B are equal. If equal, return sum of elements in A. If not equal, return absolute difference of total sums.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given two 2D matrices A and B of identical dimensions R x C, determine if they are identical (i.e. A[i][j] == B[i][j] for all elements).\n\nOperation Rule:\n• If Matrix A and Matrix B are strictly equal, calculate and return the sum of all elements in Matrix A.\n• If Matrix A and Matrix B are NOT equal, calculate and return the sum of all elements across BOTH matrices (sum(A) + sum(B)).\n\nTask:\nIn class Result, implement the method matrixOperation that performs the equality check and returns the calculated aggregate sum.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int matrixOperation(int[][] A, int[][] B, int R, int C)\n• Returns the computed integer sum according to the equality rule.",
+    "taskDetails": "Given two 2D matrices A and B of identical dimensions R x C, determine if they are identical (i.e. A[i][j] == B[i][j] for all elements).\n\nOperation Rule:\n• If Matrix A and Matrix B are strictly equal, calculate and return the sum of all elements in Matrix A.\n• If Matrix A and Matrix B are NOT equal, calculate and return the sum of all elements across BOTH matrices (sum(A) + sum(B)).\n\nTask:\nIn class Result, implement the method matrixOperation that performs the equality check and returns the calculated aggregate sum.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int matrixOperation(int[][] A, int[][] B, int R, int C)\n• Returns the computed integer sum according to the equality rule.",
     "standardStarter": "static class Result {\n    static int matrixOperation(int[][] A, int[][] B, int R, int C) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2381,10 +2381,10 @@
     "title": "Consonant and Vowel Count",
     "category": "Strings & Parsing",
     "difficulty": "Easy",
-    "description": "Given a string sentence, count total vowels (a, e, i, o, u) and consonants ignoring digits, spaces & special symbols.",
-    "inputFormat": "Single string line.",
-    "outputFormat": "Print Vowels: X and Consonants: Y.",
-    "constraints": "1 <= length <= 1000",
+    "description": "Given an input text sentence containing letters, digits, spaces, and punctuation, calculate the total count of vowels and consonants.\n\nDefinitions:\n• Vowels: 'a', 'e', 'i', 'o', 'u' (both uppercase and lowercase).\n• Consonants: all other alphabetic letters ('b'-'z' excluding vowels).\n• Digits, whitespace, and special characters must be ignored completely.\n\nTask:\nWrite a complete Java program in class Main that reads a line of text and prints the vowel and consonant counts.\n\nOutput Format:\nVowels: <count>\nConsonants: <count>",
+    "inputFormat": "A single line containing the text sentence.",
+    "outputFormat": "Print two lines:\nVowels: <count>\nConsonants: <count>",
+    "constraints": "1 <= sentence length <= 1000",
     "sampleInput": "Hello World",
     "sampleOutput": "Vowels: 3\nConsonants: 7",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2396,8 +2396,8 @@
         "output": "Vowels: 3\r\nConsonants: 7\r\n"
       }
     ],
-    "scenario": "Given a string sentence, count total vowels (a, e, i, o, u) and consonants ignoring digits, spaces & special symbols.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given an input text sentence containing letters, digits, spaces, and punctuation, calculate the total count of vowels and consonants.\n\nDefinitions:\n• Vowels: 'a', 'e', 'i', 'o', 'u' (both uppercase and lowercase).\n• Consonants: all other alphabetic letters ('b'-'z' excluding vowels).\n• Digits, whitespace, and special characters must be ignored completely.\n\nTask:\nWrite a complete Java program in class Main that reads a line of text and prints the vowel and consonant counts.\n\nOutput Format:\nVowels: <count>\nConsonants: <count>",
+    "taskDetails": "Given an input text sentence containing letters, digits, spaces, and punctuation, calculate the total count of vowels and consonants.\n\nDefinitions:\n• Vowels: 'a', 'e', 'i', 'o', 'u' (both uppercase and lowercase).\n• Consonants: all other alphabetic letters ('b'-'z' excluding vowels).\n• Digits, whitespace, and special characters must be ignored completely.\n\nTask:\nWrite a complete Java program in class Main that reads a line of text and prints the vowel and consonant counts.\n\nOutput Format:\nVowels: <count>\nConsonants: <count>",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2405,9 +2405,9 @@
     "title": "Identical Matrix Operations",
     "category": "Matrices & Arrays",
     "difficulty": "Medium",
-    "description": "Check if two R x C matrices A and B are identical. Return element-wise sum if identical, else element-wise difference.",
-    "inputFormat": "R C followed by matrix A and matrix B.",
-    "outputFormat": "Resulting matrix.",
+    "description": "Compare two 2D matrices A and B of dimensions R x C.\n• If Matrix A and Matrix B are identical (A[i][j] == B[i][j] everywhere), compute and return their element-wise sum (A[i][j] + B[i][j]).\n• If they are NOT identical, compute and return their element-wise difference (A[i][j] - B[i][j]).\n\nTask:\nIn class Result, implement the method operateMatrices that returns the computed R x C matrix.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int[][] operateMatrices(int[][] A, int[][] B, int R, int C)\n• Returns an R x C integer array containing the resulting matrix.",
+    "inputFormat": "First line: R and C\nNext R lines: C integers for Matrix A\nFollowing R lines: C integers for Matrix B",
+    "outputFormat": "Print the resulting R x C matrix row by row with space-separated values.",
     "constraints": "1 <= R, C <= 100",
     "sampleInput": "2 2\n1 2\n3 4\n1 2\n3 4",
     "sampleOutput": "2 4\n6 8",
@@ -2420,8 +2420,8 @@
         "output": "2 4\r\n6 8\r\n"
       }
     ],
-    "scenario": "Check if two R x C matrices A and B are identical. Return element-wise sum if identical, else element-wise difference.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Compare two 2D matrices A and B of dimensions R x C.\n• If Matrix A and Matrix B are identical (A[i][j] == B[i][j] everywhere), compute and return their element-wise sum (A[i][j] + B[i][j]).\n• If they are NOT identical, compute and return their element-wise difference (A[i][j] - B[i][j]).\n\nTask:\nIn class Result, implement the method operateMatrices that returns the computed R x C matrix.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int[][] operateMatrices(int[][] A, int[][] B, int R, int C)\n• Returns an R x C integer array containing the resulting matrix.",
+    "taskDetails": "Compare two 2D matrices A and B of dimensions R x C.\n• If Matrix A and Matrix B are identical (A[i][j] == B[i][j] everywhere), compute and return their element-wise sum (A[i][j] + B[i][j]).\n• If they are NOT identical, compute and return their element-wise difference (A[i][j] - B[i][j]).\n\nTask:\nIn class Result, implement the method operateMatrices that returns the computed R x C matrix.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int[][] operateMatrices(int[][] A, int[][] B, int R, int C)\n• Returns an R x C integer array containing the resulting matrix.",
     "standardStarter": "static class Result {\n    static int[][] operateMatrices(int[][] A, int[][] B, int R, int C) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2429,10 +2429,10 @@
     "title": "Maximum Element of Array",
     "category": "Arrays & Logic",
     "difficulty": "Easy",
-    "description": "Find and return the maximum element in an array of N integers.",
-    "inputFormat": "First line N. Second line N space-separated integers.",
-    "outputFormat": "Maximum integer.",
-    "constraints": "1 <= N <= 1000",
+    "description": "Given an array of N integers, find and return the maximum element present in the array.\n\nTask:\nIn class Result, implement the method findMax that returns the largest value in the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int findMax(int[] arr, int N)\n• Traverse the array, tracking the highest integer value, and return it.",
+    "inputFormat": "First line: N (number of elements)\nSecond line: N space-separated integers",
+    "outputFormat": "Print a single integer representing the maximum element.",
+    "constraints": "1 <= N <= 1000\n-10^6 <= arr[i] <= 10^6",
     "sampleInput": "5\n12 45 67 23 9",
     "sampleOutput": "67",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2444,8 +2444,8 @@
         "output": "67"
       }
     ],
-    "scenario": "Find and return the maximum element in an array of N integers.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given an array of N integers, find and return the maximum element present in the array.\n\nTask:\nIn class Result, implement the method findMax that returns the largest value in the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int findMax(int[] arr, int N)\n• Traverse the array, tracking the highest integer value, and return it.",
+    "taskDetails": "Given an array of N integers, find and return the maximum element present in the array.\n\nTask:\nIn class Result, implement the method findMax that returns the largest value in the array.\n\nImplementation Details:\nClass Result:\n• Method Signature: static int findMax(int[] arr, int N)\n• Traverse the array, tracking the highest integer value, and return it.",
     "standardStarter": "static class Result {\n    static int findMax(int[] arr, int N) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2453,10 +2453,10 @@
     "title": "Sum of Matrix Columns",
     "category": "Matrices & Arrays",
     "difficulty": "Easy",
-    "description": "Calculate and print space-separated column sums for a R x C matrix.",
-    "inputFormat": "R C followed by matrix elements.",
-    "outputFormat": "C space-separated column sums.",
-    "constraints": "1 <= R, C <= 100",
+    "description": "Given an R x C 2D integer matrix, calculate the sum of elements in each column and print the column sums from left to right (column 0 to column C - 1), separated by spaces.\n\nTask:\nWrite a complete Java program in class Main that reads the dimensions and elements of an R x C matrix, computes each column sum, and prints them on a single line separated by spaces.",
+    "inputFormat": "First line contains R (rows) and C (columns).\nThe next R lines each contain C space-separated integers.",
+    "outputFormat": "Print C space-separated integers representing the column sums.",
+    "constraints": "1 <= R, C <= 100\n-10^5 <= matrix[i][j] <= 10^5",
     "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9",
     "sampleOutput": "12 15 18",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2468,8 +2468,8 @@
         "output": "12 15 18\r\n"
       }
     ],
-    "scenario": "Calculate and print space-separated column sums for a R x C matrix.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given an R x C 2D integer matrix, calculate the sum of elements in each column and print the column sums from left to right (column 0 to column C - 1), separated by spaces.\n\nTask:\nWrite a complete Java program in class Main that reads the dimensions and elements of an R x C matrix, computes each column sum, and prints them on a single line separated by spaces.",
+    "taskDetails": "Given an R x C 2D integer matrix, calculate the sum of elements in each column and print the column sums from left to right (column 0 to column C - 1), separated by spaces.\n\nTask:\nWrite a complete Java program in class Main that reads the dimensions and elements of an R x C matrix, computes each column sum, and prints them on a single line separated by spaces.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2477,9 +2477,9 @@
     "title": "Rectangle Class Representation",
     "category": "OOPs & Classes",
     "difficulty": "Easy",
-    "description": "Class Rectangle with width & height, constructor, getArea(), getPerimeter(), and toString() returning 'Rectangle [Width=W, Height=H, Area=A, Perimeter=P]'.",
-    "inputFormat": "width and height doubles.",
-    "outputFormat": "toString() result.",
+    "description": "Design an Object-Oriented class named Rectangle with encapsulated dimensions, area and perimeter calculators, and a custom string representation.\n\nImplementation Details:\nClass Rectangle:\n• Data Members:\n  - private double width\n  - private double height\n• Constructor:\n  - public Rectangle(double width, double height): initializes dimensions.\n• Methods:\n  - public double getArea(): returns width * height.\n  - public double getPerimeter(): returns 2 * (width + height).\n  - @Override public String toString(): returns formatted string:\n    \"Rectangle [Width=\" + width + \", Height=\" + height + \", Area=\" + getArea() + \", Perimeter=\" + getPerimeter() + \"]",
+    "inputFormat": "Two space-separated double values representing width and height.",
+    "outputFormat": "Print the string representation returned by rectangle.toString().",
     "constraints": "width, height > 0",
     "sampleInput": "5.0 4.0",
     "sampleOutput": "Rectangle [Width=5.0, Height=4.0, Area=20.0, Perimeter=18.0]",
@@ -2492,8 +2492,8 @@
         "output": "Rectangle [Width=5.0, Height=4.0, Area=20.0, Perimeter=18.0]"
       }
     ],
-    "scenario": "A CAD graphics system renders 2D rectangular surfaces, formatting dimensional properties and perimeter geometry for technical documentation.",
-    "taskDetails": "Design class `Rectangle`:\n- Fields: `double width`, `double height`\n- Constructor: `public Rectangle(double width, double height)`\n- Methods: `public double getArea()`, `public double getPerimeter()`\n- Override `toString()` returning `\"Rectangle [Width=\" + width + \", Height=\" + height + \", Area=\" + getArea() + \", Perimeter=\" + getPerimeter() + \"]\"`.",
+    "scenario": "Design an Object-Oriented class named Rectangle with encapsulated dimensions, area and perimeter calculators, and a custom string representation.\n\nImplementation Details:\nClass Rectangle:\n• Data Members:\n  - private double width\n  - private double height\n• Constructor:\n  - public Rectangle(double width, double height): initializes dimensions.\n• Methods:\n  - public double getArea(): returns width * height.\n  - public double getPerimeter(): returns 2 * (width + height).\n  - @Override public String toString(): returns formatted string:\n    \"Rectangle [Width=\" + width + \", Height=\" + height + \", Area=\" + getArea() + \", Perimeter=\" + getPerimeter() + \"]",
+    "taskDetails": "Design an Object-Oriented class named Rectangle with encapsulated dimensions, area and perimeter calculators, and a custom string representation.\n\nImplementation Details:\nClass Rectangle:\n• Data Members:\n  - private double width\n  - private double height\n• Constructor:\n  - public Rectangle(double width, double height): initializes dimensions.\n• Methods:\n  - public double getArea(): returns width * height.\n  - public double getPerimeter(): returns 2 * (width + height).\n  - @Override public String toString(): returns formatted string:\n    \"Rectangle [Width=\" + width + \", Height=\" + height + \", Area=\" + getArea() + \", Perimeter=\" + getPerimeter() + \"]",
     "standardStarter": "class Rectangle {\n    // Define attributes here\n\n    public Rectangle(double width, double height) {\n        // Write your code here\n    }\n\n    public double getArea() {\n        // Write your code here\n    }\n\n    public double getPerimeter() {\n        // Write your code here\n    }\n\n    public String toString() {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2501,10 +2501,10 @@
     "title": "Conditional Substring Extraction",
     "category": "Strings & Substrings",
     "difficulty": "Easy",
-    "description": "Extract substring from start to end with index validation returning INVALID if indices are out of range.",
-    "inputFormat": "String str followed by start and end indices.",
-    "outputFormat": "Extracted substring or INVALID.",
-    "constraints": "1 <= str.length <= 1000",
+    "description": "Given a string str and two integer indices start and end, extract and return the substring from index start (inclusive) up to index end (exclusive).\n\nValidation Requirement:\nIf start < 0, end > str.length(), or start > end, the indices are invalid. In this scenario, return the string \"INVALID\".\n\nTask:\nIn class Result, implement the method extractSubstring with index bounds validation.\n\nImplementation Details:\nClass Result:\n• Method Signature: static String extractSubstring(String str, int start, int end)\n• Steps:\n  1. Check if start < 0 || end > str.length() || start > end.\n  2. If invalid, return \"INVALID\".\n  3. Otherwise, return str.substring(start, end).",
+    "inputFormat": "First line: string str\nSecond line: two integers start and end",
+    "outputFormat": "Print the extracted substring or INVALID.",
+    "constraints": "1 <= str.length() <= 1000\n-1000 <= start, end <= 2000",
     "sampleInput": "Programming\n3 8",
     "sampleOutput": "gramm",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2516,8 +2516,8 @@
         "output": "gramm"
       }
     ],
-    "scenario": "Extract substring from start to end with index validation returning INVALID if indices are out of range.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given a string str and two integer indices start and end, extract and return the substring from index start (inclusive) up to index end (exclusive).\n\nValidation Requirement:\nIf start < 0, end > str.length(), or start > end, the indices are invalid. In this scenario, return the string \"INVALID\".\n\nTask:\nIn class Result, implement the method extractSubstring with index bounds validation.\n\nImplementation Details:\nClass Result:\n• Method Signature: static String extractSubstring(String str, int start, int end)\n• Steps:\n  1. Check if start < 0 || end > str.length() || start > end.\n  2. If invalid, return \"INVALID\".\n  3. Otherwise, return str.substring(start, end).",
+    "taskDetails": "Given a string str and two integer indices start and end, extract and return the substring from index start (inclusive) up to index end (exclusive).\n\nValidation Requirement:\nIf start < 0, end > str.length(), or start > end, the indices are invalid. In this scenario, return the string \"INVALID\".\n\nTask:\nIn class Result, implement the method extractSubstring with index bounds validation.\n\nImplementation Details:\nClass Result:\n• Method Signature: static String extractSubstring(String str, int start, int end)\n• Steps:\n  1. Check if start < 0 || end > str.length() || start > end.\n  2. If invalid, return \"INVALID\".\n  3. Otherwise, return str.substring(start, end).",
     "standardStarter": "static class Result {\n    static String extractSubstring(String str, int start, int end) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2525,10 +2525,10 @@
     "title": "Check Upper Triangular Matrix",
     "category": "Matrices & Arrays",
     "difficulty": "Medium",
-    "description": "Given an N x N square matrix, check if it is an Upper Triangular Matrix (all elements below principal diagonal are 0). Print YES or NO.",
-    "inputFormat": "First line N. Next N lines contain N integers.",
-    "outputFormat": "Print YES or NO.",
-    "constraints": "1 <= N <= 100",
+    "description": "A square matrix of size N x N is classified as an Upper Triangular Matrix if all elements located strictly below the principal diagonal are equal to zero (i.e. matrix[i][j] == 0 for all i > j).\n\nTask:\nWrite a complete Java program in class Main that reads an N x N matrix and determines whether it is an upper triangular matrix. Print \"YES\" if it is upper triangular, otherwise print \"NO\".\n\nImplementation Details:\nClass Main:\n• Read N followed by N x N matrix elements.\n• For every pair (i, j) where i > j:\n  - If matrix[i][j] != 0, it is not upper triangular.\n• Print YES if all elements below the diagonal are 0, otherwise NO.",
+    "inputFormat": "First line: N (dimension N x N)\nNext N lines: N space-separated integers per line",
+    "outputFormat": "Print YES if upper triangular, otherwise NO.",
+    "constraints": "1 <= N <= 100\n-10^5 <= matrix[i][j] <= 10^5",
     "sampleInput": "3\n1 2 3\n0 4 5\n0 0 6",
     "sampleOutput": "YES",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2544,8 +2544,8 @@
         "output": "NO\r\n"
       }
     ],
-    "scenario": "Given an N x N square matrix, check if it is an Upper Triangular Matrix (all elements below principal diagonal are 0). Print YES or NO.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "A square matrix of size N x N is classified as an Upper Triangular Matrix if all elements located strictly below the principal diagonal are equal to zero (i.e. matrix[i][j] == 0 for all i > j).\n\nTask:\nWrite a complete Java program in class Main that reads an N x N matrix and determines whether it is an upper triangular matrix. Print \"YES\" if it is upper triangular, otherwise print \"NO\".\n\nImplementation Details:\nClass Main:\n• Read N followed by N x N matrix elements.\n• For every pair (i, j) where i > j:\n  - If matrix[i][j] != 0, it is not upper triangular.\n• Print YES if all elements below the diagonal are 0, otherwise NO.",
+    "taskDetails": "A square matrix of size N x N is classified as an Upper Triangular Matrix if all elements located strictly below the principal diagonal are equal to zero (i.e. matrix[i][j] == 0 for all i > j).\n\nTask:\nWrite a complete Java program in class Main that reads an N x N matrix and determines whether it is an upper triangular matrix. Print \"YES\" if it is upper triangular, otherwise print \"NO\".\n\nImplementation Details:\nClass Main:\n• Read N followed by N x N matrix elements.\n• For every pair (i, j) where i > j:\n  - If matrix[i][j] != 0, it is not upper triangular.\n• Print YES if all elements below the diagonal are 0, otherwise NO.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2553,10 +2553,10 @@
     "title": "Perfect String Detection",
     "category": "Strings & Validation",
     "difficulty": "Medium",
-    "description": "A string of lowercase chars (a,b,x,y) is Perfect if total count of 'a' & 'b' is ODD and total count of 'x' & 'y' is EVEN. Print Yes or No.",
-    "inputFormat": "First line t. Next t lines contain strings.",
-    "outputFormat": "Print Yes or No per string.",
-    "constraints": "1 <= t <= 100",
+    "description": "A string composed of lowercase characters ('a', 'b', 'x', 'y') is defined as a Perfect String if:\n1. The total combined count of characters 'a' and 'b' is ODD ((count('a') + count('b')) % 2 != 0), AND\n2. The total combined count of characters 'x' and 'y' is EVEN ((count('x') + count('y')) % 2 == 0).\n\nTask:\nIn class Result, implement the method isPerfect that returns true if the string satisfies both conditions, and false otherwise.\n\nImplementation Details:\nClass Result:\n• Method Signature: public static boolean isPerfect(String str)\n• Counts 'a', 'b', 'x', 'y' and checks parity conditions.",
+    "inputFormat": "First line: T (number of test strings)\nNext T lines: one string per line",
+    "outputFormat": "For each string, print Yes if perfect, otherwise No.",
+    "constraints": "1 <= T <= 100\n1 <= str.length() <= 1000",
     "sampleInput": "2\nabxx\naxya",
     "sampleOutput": "Yes\nNo",
     "headerCode": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n",
@@ -2568,8 +2568,8 @@
         "output": "Yes\r\nNo\r\n"
       }
     ],
-    "scenario": "A string of lowercase chars (a,b,x,y) is Perfect if total count of 'a' & 'b' is ODD and total count of 'x' & 'y' is EVEN. Print Yes or No.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "A string composed of lowercase characters ('a', 'b', 'x', 'y') is defined as a Perfect String if:\n1. The total combined count of characters 'a' and 'b' is ODD ((count('a') + count('b')) % 2 != 0), AND\n2. The total combined count of characters 'x' and 'y' is EVEN ((count('x') + count('y')) % 2 == 0).\n\nTask:\nIn class Result, implement the method isPerfect that returns true if the string satisfies both conditions, and false otherwise.\n\nImplementation Details:\nClass Result:\n• Method Signature: public static boolean isPerfect(String str)\n• Counts 'a', 'b', 'x', 'y' and checks parity conditions.",
+    "taskDetails": "A string composed of lowercase characters ('a', 'b', 'x', 'y') is defined as a Perfect String if:\n1. The total combined count of characters 'a' and 'b' is ODD ((count('a') + count('b')) % 2 != 0), AND\n2. The total combined count of characters 'x' and 'y' is EVEN ((count('x') + count('y')) % 2 == 0).\n\nTask:\nIn class Result, implement the method isPerfect that returns true if the string satisfies both conditions, and false otherwise.\n\nImplementation Details:\nClass Result:\n• Method Signature: public static boolean isPerfect(String str)\n• Counts 'a', 'b', 'x', 'y' and checks parity conditions.",
     "standardStarter": "static class Result {\n    public static boolean isPerfect(String str) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2602,10 +2602,10 @@
     "title": "Power Power",
     "category": "Bit Manipulation & Math",
     "difficulty": "Easy",
-    "description": "Given an integer n, determine whether it is a power of two (n = 2^x). Return true if n is a power of two, else false.",
+    "description": "Given an integer n, determine whether it is a power of two. An integer n is a power of two if there exists an integer x such that n == 2^x (e.g. 1, 2, 4, 8, 16, 32, ...).\n\nTask:\nIn class Solution, implement the method isPowerOfTwo that returns true if n is a power of two, and false otherwise.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public boolean isPowerOfTwo(int n)\n• Bitwise property: A positive integer n is a power of two if and only if (n > 0) && ((n & (n - 1)) == 0).\n• Return true if n is a power of two, otherwise false.",
     "inputFormat": "A single integer n.",
-    "outputFormat": "Print true or false.",
-    "constraints": "-2147483648 <= n <= 2147483647",
+    "outputFormat": "Print true if n is a power of two, otherwise false.",
+    "constraints": "-2^31 <= n <= 2^31 - 1",
     "sampleInput": "16",
     "sampleOutput": "true",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2621,8 +2621,8 @@
         "output": "false"
       }
     ],
-    "scenario": "Given an integer n, determine whether it is a power of two (n = 2^x). Return true if n is a power of two, else false.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given an integer n, determine whether it is a power of two. An integer n is a power of two if there exists an integer x such that n == 2^x (e.g. 1, 2, 4, 8, 16, 32, ...).\n\nTask:\nIn class Solution, implement the method isPowerOfTwo that returns true if n is a power of two, and false otherwise.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public boolean isPowerOfTwo(int n)\n• Bitwise property: A positive integer n is a power of two if and only if (n > 0) && ((n & (n - 1)) == 0).\n• Return true if n is a power of two, otherwise false.",
+    "taskDetails": "Given an integer n, determine whether it is a power of two. An integer n is a power of two if there exists an integer x such that n == 2^x (e.g. 1, 2, 4, 8, 16, 32, ...).\n\nTask:\nIn class Solution, implement the method isPowerOfTwo that returns true if n is a power of two, and false otherwise.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public boolean isPowerOfTwo(int n)\n• Bitwise property: A positive integer n is a power of two if and only if (n > 0) && ((n & (n - 1)) == 0).\n• Return true if n is a power of two, otherwise false.",
     "standardStarter": "static class Solution {\n    public boolean isPowerOfTwo(int n) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2630,10 +2630,10 @@
     "title": "L-R Balanced Substrings",
     "category": "Strings & Greedy",
     "difficulty": "Medium",
-    "description": "Balanced strings have equal count of 'L' and 'R'. Given a balanced string s, split it into maximum number of balanced substrings. Return the maximum count.",
-    "inputFormat": "A balanced string s.",
-    "outputFormat": "Print maximum number of balanced substrings.",
-    "constraints": "2 <= s.length <= 1000",
+    "description": "Balanced strings are those that have an equal quantity of 'L' and 'R' characters. Given a balanced string s, split it into the maximum number of balanced substrings.\n\nExample:\n• s = \"RLRRLLRLRL\" can be split into \"RL\", \"RRLL\", \"RL\", \"RL\", each containing equal 'L' and 'R'. Total = 4.\n\nTask:\nIn class Solution, implement the method balancedStringSplit that returns the maximum count of balanced partitions.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public int balancedStringSplit(String s)\n• Maintain a balance counter: increment for 'R', decrement for 'L'.\n• Whenever balance == 0, a balanced substring is completed; increment ans.\n• Return ans.",
+    "inputFormat": "A single balanced string s consisting only of 'L' and 'R'.",
+    "outputFormat": "Print a single integer representing the maximum number of balanced substrings.",
+    "constraints": "2 <= s.length <= 1000\ns is guaranteed to be balanced",
     "sampleInput": "RLRRLLRLRL",
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2645,8 +2645,8 @@
         "output": "4"
       }
     ],
-    "scenario": "Balanced strings have equal count of 'L' and 'R'. Given a balanced string s, split it into maximum number of balanced substrings. Return the maximum count.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Balanced strings are those that have an equal quantity of 'L' and 'R' characters. Given a balanced string s, split it into the maximum number of balanced substrings.\n\nExample:\n• s = \"RLRRLLRLRL\" can be split into \"RL\", \"RRLL\", \"RL\", \"RL\", each containing equal 'L' and 'R'. Total = 4.\n\nTask:\nIn class Solution, implement the method balancedStringSplit that returns the maximum count of balanced partitions.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public int balancedStringSplit(String s)\n• Maintain a balance counter: increment for 'R', decrement for 'L'.\n• Whenever balance == 0, a balanced substring is completed; increment ans.\n• Return ans.",
+    "taskDetails": "Balanced strings are those that have an equal quantity of 'L' and 'R' characters. Given a balanced string s, split it into the maximum number of balanced substrings.\n\nExample:\n• s = \"RLRRLLRLRL\" can be split into \"RL\", \"RRLL\", \"RL\", \"RL\", each containing equal 'L' and 'R'. Total = 4.\n\nTask:\nIn class Solution, implement the method balancedStringSplit that returns the maximum count of balanced partitions.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public int balancedStringSplit(String s)\n• Maintain a balance counter: increment for 'R', decrement for 'L'.\n• Whenever balance == 0, a balanced substring is completed; increment ans.\n• Return ans.",
     "standardStarter": "static class Solution {\n    public int balancedStringSplit(String s) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2654,9 +2654,9 @@
     "title": "Calculate Volume of a Box",
     "category": "OOPs & Classes",
     "difficulty": "Easy",
-    "description": "Class Box with length, width, height, parameterized constructor using this keyword, and method calculateVolume() returning long volume.",
-    "inputFormat": "Three space-separated integers: length, width, height.",
-    "outputFormat": "Print volume of the box.",
+    "description": "Design a class named Box that models a 3D rectangular box with dimensions length, width, and height.\n\nImplementation Details:\nClass Box:\n• Data Members:\n  - private long length, private long width, private long height\n• Parameterized Constructor:\n  - public Box(long length, long width, long height): initializes fields using the 'this' keyword (this.length = length, etc.).\n• Method:\n  - public long calculateVolume(): returns the computed volume (length * width * height).",
+    "inputFormat": "Three space-separated integers: length width height.",
+    "outputFormat": "Print a single integer representing the volume of the box.",
     "constraints": "1 <= length, width, height <= 1000",
     "sampleInput": "2 3 4",
     "sampleOutput": "24",
@@ -2669,8 +2669,8 @@
         "output": "24"
       }
     ],
-    "scenario": "A shipping logistics platform calculates the internal volumetric capacity of storage containers.",
-    "taskDetails": "Design class `Box`:\n- Fields: `long length`, `long width`, `long height`\n- Constructor: `public Box(long length, long width, long height)`\n- Method: `public long calculateVolume()` returning `length * width * height`.",
+    "scenario": "Design a class named Box that models a 3D rectangular box with dimensions length, width, and height.\n\nImplementation Details:\nClass Box:\n• Data Members:\n  - private long length, private long width, private long height\n• Parameterized Constructor:\n  - public Box(long length, long width, long height): initializes fields using the 'this' keyword (this.length = length, etc.).\n• Method:\n  - public long calculateVolume(): returns the computed volume (length * width * height).",
+    "taskDetails": "Design a class named Box that models a 3D rectangular box with dimensions length, width, and height.\n\nImplementation Details:\nClass Box:\n• Data Members:\n  - private long length, private long width, private long height\n• Parameterized Constructor:\n  - public Box(long length, long width, long height): initializes fields using the 'this' keyword (this.length = length, etc.).\n• Method:\n  - public long calculateVolume(): returns the computed volume (length * width * height).",
     "standardStarter": "class Box {\n    // Define attributes here\n\n    public Box(long length, long width, long height) {\n        // Write your code here\n    }\n\n    public long calculateVolume() {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2678,10 +2678,10 @@
     "title": "Singly Linked List - Insert at Head",
     "category": "Data Structures & LinkedList",
     "difficulty": "Medium",
-    "description": "Implement Node class and LinkedList class with insertAtHead(int val) and display(). Read N elements, insert each at head sequentially, and print list elements separated by space.\n\nNote: class Node is pre-written and already available. You only need to implement class LinkedList with insertAtHead() and printList().",
-    "inputFormat": "First line N. Second line N space-separated integers.",
-    "outputFormat": "Print space-separated linked list elements.",
-    "constraints": "1 <= N <= 1000",
+    "description": "Implement a Singly Linked List that supports prepending new elements at the head of the list.\n\nNode class is pre-written:\nclass Node {\n    int data;\n    Node next;\n    public Node(int d) { this.data = d; this.next = null; }\n}\n\nTask:\nImplement class LinkedList with the following members:\n• private Node head: points to the first node (initially null).\n• Constructor: public LinkedList(): initializes head = null.\n• public void insertAtHead(int data): creates a new Node(data), sets its next pointer to head, and updates head to the new node.\n• public void display(): traverses the list from head and prints each node's data followed by a space.",
+    "inputFormat": "First line: N (number of elements to insert)\nSecond line: N space-separated integers",
+    "outputFormat": "Print the elements of the linked list after all head insertions, separated by spaces.",
+    "constraints": "1 <= N <= 1000\n-10^5 <= data <= 10^5",
     "sampleInput": "4\n10 20 30 40",
     "sampleOutput": "40 30 20 10",
     "headerCode": "import java.util.*;\nimport java.io.*;\n\nclass Node {\n    int data;\n    Node next;\n\n    public Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n}\n",
@@ -2693,8 +2693,8 @@
         "output": "40 30 20 10\r\n"
       }
     ],
-    "scenario": "A memory-efficient transaction buffer maintains incoming packets in a singly linked list with constant-time front insertion.\n\nNote: class Node is pre-written and already available. You only need to implement class LinkedList with insertAtHead() and printList().",
-    "taskDetails": "1. Class `Node` (available in scope) has `int data` and `Node next`.\n2. Design class `LinkedList`:\n   - Field: `Node head`\n   - Method: `public void insertAtHead(int data)` creating a new node and placing it at the front\n   - Method: `public void printList()` printing all elements in the list space-separated.\n\nNote: class Node is pre-written and already available. You only need to implement class LinkedList with insertAtHead() and printList().",
+    "scenario": "Implement a Singly Linked List that supports prepending new elements at the head of the list.\n\nNode class is pre-written:\nclass Node {\n    int data;\n    Node next;\n    public Node(int d) { this.data = d; this.next = null; }\n}\n\nTask:\nImplement class LinkedList with the following members:\n• private Node head: points to the first node (initially null).\n• Constructor: public LinkedList(): initializes head = null.\n• public void insertAtHead(int data): creates a new Node(data), sets its next pointer to head, and updates head to the new node.\n• public void display(): traverses the list from head and prints each node's data followed by a space.",
+    "taskDetails": "Implement a Singly Linked List that supports prepending new elements at the head of the list.\n\nNode class is pre-written:\nclass Node {\n    int data;\n    Node next;\n    public Node(int d) { this.data = d; this.next = null; }\n}\n\nTask:\nImplement class LinkedList with the following members:\n• private Node head: points to the first node (initially null).\n• Constructor: public LinkedList(): initializes head = null.\n• public void insertAtHead(int data): creates a new Node(data), sets its next pointer to head, and updates head to the new node.\n• public void display(): traverses the list from head and prints each node's data followed by a space.",
     "standardStarter": "// Note: Node class is pre-written and already provided:\n// class Node { int data; Node next; public Node(int d) { ... } }\n\nclass LinkedList {\n    private Node head;\n\n    public LinkedList() {\n        this.head = null;\n    }\n\n    public void insertAtHead(int data) {\n        // Write your code here\n    }\n\n    public void printList() {\n        // Write your code here\n    }\n}",
     "solCode": "class LinkedList {\n    private Node head;\n\n    public LinkedList() {\n        this.head = null;\n    }\n\n    public void insertAtHead(int data) {\n        Node newNode = new Node(data);\n        newNode.next = head;\n        head = newNode;\n    }\n\n    public void printList() {\n        Node curr = head;\n        while (curr != null) {\n            System.out.print(curr.data + \" \");\n            curr = curr.next;\n        }\n        System.out.println();\n    }\n\n    public void display() {\n        printList();\n    }\n}"
   },
@@ -2703,10 +2703,10 @@
     "title": "Moving Zeros",
     "category": "Arrays & Two Pointers",
     "difficulty": "Easy",
-    "description": "Given an integer array nums, move all 0's to the end of it while maintaining the relative order of non-zero elements in-place.",
-    "inputFormat": "First line n. Second line n space-separated integers.",
-    "outputFormat": "Print elements after moving zeros.",
-    "constraints": "1 <= n <= 10^4",
+    "description": "Given an integer array nums, move all 0's to the end of the array while maintaining the relative order of the non-zero elements. You must perform this in-place without creating a copy of the array.\n\nExample:\n• Input: [0, 1, 0, 3, 12] -> Output: [1, 3, 12, 0, 0]\n\nTask:\nWrite a complete Java program in class Main that reads n and the array elements, moves zeros to the end in-place, and prints the modified array elements separated by spaces.",
+    "inputFormat": "First line: n (number of elements)\nSecond line: n space-separated integers",
+    "outputFormat": "Print the modified array with all zeros moved to the end, separated by spaces.",
+    "constraints": "1 <= n <= 10^4\n-10^5 <= nums[i] <= 10^5",
     "sampleInput": "5\n0 1 0 3 12",
     "sampleOutput": "1 3 12 0 0",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2718,8 +2718,8 @@
         "output": "1 3 12 0 0\r\n"
       }
     ],
-    "scenario": "Given an integer array nums, move all 0's to the end of it while maintaining the relative order of non-zero elements in-place.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "Given an integer array nums, move all 0's to the end of the array while maintaining the relative order of the non-zero elements. You must perform this in-place without creating a copy of the array.\n\nExample:\n• Input: [0, 1, 0, 3, 12] -> Output: [1, 3, 12, 0, 0]\n\nTask:\nWrite a complete Java program in class Main that reads n and the array elements, moves zeros to the end in-place, and prints the modified array elements separated by spaces.",
+    "taskDetails": "Given an integer array nums, move all 0's to the end of the array while maintaining the relative order of the non-zero elements. You must perform this in-place without creating a copy of the array.\n\nExample:\n• Input: [0, 1, 0, 3, 12] -> Output: [1, 3, 12, 0, 0]\n\nTask:\nWrite a complete Java program in class Main that reads n and the array elements, moves zeros to the end in-place, and prints the modified array elements separated by spaces.",
     "standardStarter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your code here\n    }\n}"
   },
   {
@@ -2727,10 +2727,10 @@
     "title": "Employee Salary Increase System",
     "category": "OOPs & Encapsulation",
     "difficulty": "Easy",
-    "description": "Class Employee with private fields name, id, salary. Constructor initializes fields. Method increaseSalary(double percentage) increases salary. Method printDetails() prints 'Name: <name>, ID: <id>, Salary: <salary>'.",
-    "inputFormat": "Name, ID, salary, and percentage.",
-    "outputFormat": "Print employee details.",
-    "constraints": "salary > 0, percentage >= 0",
+    "description": "Design an Employee payroll record system using Object-Oriented encapsulation.\n\nImplementation Details:\nClass Employee:\n• Private Fields:\n  - private String name\n  - private int id\n  - private double salary\n• Constructor:\n  - public Employee(String name, int id, double salary): initializes all three attributes.\n• Methods:\n  - public void increaseSalary(double percentage): raises salary by percentage:\n    salary = salary + (salary * percentage / 100.0)\n  - public void display(): prints formatted details:\n    \"Name: \" + name + \", ID: \" + id + \", Salary: \" + salary",
+    "inputFormat": "Four space-separated values: name id salary percentage.",
+    "outputFormat": "Print the employee details with updated salary after percentage increase.",
+    "constraints": "salary > 0\npercentage >= 0",
     "sampleInput": "Alice 101 50000 10",
     "sampleOutput": "Name: Alice, ID: 101, Salary: 55000.0",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -2742,8 +2742,8 @@
         "output": "Name: Alice, ID: 101, Salary: 55000.0\r\n"
       }
     ],
-    "scenario": "A human resources compensation utility updates employee salary grades based on annual performance incentive percentages.",
-    "taskDetails": "Design class `Employee`:\n- Private fields: `private String name`, `private int id`, `private double salary`\n- Constructor: `public Employee(String name, int id, double salary)`\n- Method: `public void increaseSalary(double percentage)` increasing `salary` by `percentage %`\n- Method: `public void printDetails()` printing `\"Name: \" + name + \", ID: \" + id + \", Salary: \" + salary`.",
+    "scenario": "Design an Employee payroll record system using Object-Oriented encapsulation.\n\nImplementation Details:\nClass Employee:\n• Private Fields:\n  - private String name\n  - private int id\n  - private double salary\n• Constructor:\n  - public Employee(String name, int id, double salary): initializes all three attributes.\n• Methods:\n  - public void increaseSalary(double percentage): raises salary by percentage:\n    salary = salary + (salary * percentage / 100.0)\n  - public void display(): prints formatted details:\n    \"Name: \" + name + \", ID: \" + id + \", Salary: \" + salary",
+    "taskDetails": "Design an Employee payroll record system using Object-Oriented encapsulation.\n\nImplementation Details:\nClass Employee:\n• Private Fields:\n  - private String name\n  - private int id\n  - private double salary\n• Constructor:\n  - public Employee(String name, int id, double salary): initializes all three attributes.\n• Methods:\n  - public void increaseSalary(double percentage): raises salary by percentage:\n    salary = salary + (salary * percentage / 100.0)\n  - public void display(): prints formatted details:\n    \"Name: \" + name + \", ID: \" + id + \", Salary: \" + salary",
     "standardStarter": "class Employee {\n    // Define attributes here\n\n    public Employee(String name, int id, double salary) {\n        // Write your code here\n    }\n\n    public void increaseSalary(double percentage) {\n        // Write your code here\n    }\n\n    public void printDetails() {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2751,10 +2751,10 @@
     "title": "Maximum Element Frequency Count",
     "category": "Arrays & Hash Table",
     "difficulty": "Easy",
-    "description": "Given an array nums of positive integers, return the sum of frequencies of elements that have the maximum frequency.",
-    "inputFormat": "First line n. Second line n space-separated integers.",
-    "outputFormat": "Print total frequency count.",
-    "constraints": "1 <= n <= 100",
+    "description": "You are given an array nums of positive integers. Return the total sum of frequencies of elements that have the maximum frequency.\n\nThe frequency of an element is the number of times it appears in the array.\n\nExample:\n• nums = [1, 2, 2, 3, 1]:\n  - Frequency of 1 is 2\n  - Frequency of 2 is 2\n  - Frequency of 3 is 1\n  - The maximum frequency is 2. Elements with frequency 2 are 1 and 2.\n  - Total sum of frequencies = 2 + 2 = 4.\n\nTask:\nIn class Solution, implement the method maxFrequencyElements that computes and returns the sum of max frequencies.",
+    "inputFormat": "First line: n (size of array)\nSecond line: n space-separated positive integers",
+    "outputFormat": "Print a single integer representing the total sum of frequencies of elements with maximum frequency.",
+    "constraints": "1 <= nums.length <= 100\n1 <= nums[i] <= 100",
     "sampleInput": "5\n1 2 2 3 1",
     "sampleOutput": "4",
     "headerCode": "import java.util.*;\n\npublic class Main {\n",
@@ -2766,8 +2766,8 @@
         "output": "4"
       }
     ],
-    "scenario": "Given an array nums of positive integers, return the sum of frequencies of elements that have the maximum frequency.",
-    "taskDetails": "1. Review the input format, output format, and constraints.\n2. Complete the requested class or method.\n3. Ensure your solution handles all edge cases and passes all test cases.",
+    "scenario": "You are given an array nums of positive integers. Return the total sum of frequencies of elements that have the maximum frequency.\n\nThe frequency of an element is the number of times it appears in the array.\n\nExample:\n• nums = [1, 2, 2, 3, 1]:\n  - Frequency of 1 is 2\n  - Frequency of 2 is 2\n  - Frequency of 3 is 1\n  - The maximum frequency is 2. Elements with frequency 2 are 1 and 2.\n  - Total sum of frequencies = 2 + 2 = 4.\n\nTask:\nIn class Solution, implement the method maxFrequencyElements that computes and returns the sum of max frequencies.",
+    "taskDetails": "You are given an array nums of positive integers. Return the total sum of frequencies of elements that have the maximum frequency.\n\nThe frequency of an element is the number of times it appears in the array.\n\nExample:\n• nums = [1, 2, 2, 3, 1]:\n  - Frequency of 1 is 2\n  - Frequency of 2 is 2\n  - Frequency of 3 is 1\n  - The maximum frequency is 2. Elements with frequency 2 are 1 and 2.\n  - Total sum of frequencies = 2 + 2 = 4.\n\nTask:\nIn class Solution, implement the method maxFrequencyElements that computes and returns the sum of max frequencies.",
     "standardStarter": "static class Solution {\n    public static int maxFrequencyElements(int[] nums) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2775,10 +2775,10 @@
     "title": "Add Two Complex Numbers",
     "category": "OOPs & Objects",
     "difficulty": "Medium",
-    "description": "Class ComplexNumber representing real & imaginary parts. Constructor initializes parts. Method add(ComplexNumber other) returns new ComplexNumber object containing sum of real and imaginary parts.",
-    "inputFormat": "Four integers: real1, imaginary1, real2, imaginary2.",
-    "outputFormat": "Two space-separated integers representing real and imaginary sum.",
-    "constraints": "-100000 <= real, imaginary <= 100000",
+    "description": "Design an Object-Oriented class named ComplexNumber to represent and add complex numbers of the form (a + bi), where a is the real component and b is the imaginary component.\n\nImplementation Details:\nClass ComplexNumber:\n• Data Members:\n  - private int real\n  - private int imaginary\n• Constructor:\n  - public ComplexNumber(int real, int imaginary): initializes real and imaginary components.\n• Methods:\n  - public ComplexNumber add(ComplexNumber other): returns a new ComplexNumber with:\n    real = this.real + other.real\n    imaginary = this.imaginary + other.imaginary\n  - public void display(): prints \"real imaginary\" separated by a space.",
+    "inputFormat": "Four space-separated integers: real1 imaginary1 real2 imaginary2.",
+    "outputFormat": "Print the real and imaginary components of the resulting sum separated by a space.",
+    "constraints": "-10^5 <= real, imaginary <= 10^5",
     "sampleInput": "3 4 1 2",
     "sampleOutput": "4 6",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -2790,8 +2790,8 @@
         "output": "4 6"
       }
     ],
-    "scenario": "A scientific simulation toolkit models AC circuit impedances using complex numbers, supporting algebraic addition of vector coordinates.",
-    "taskDetails": "Design class `ComplexNumber`:\n- Fields: `int real`, `int imaginary`\n- Constructor: `public ComplexNumber(int real, int imaginary)`\n- Method: `public ComplexNumber add(ComplexNumber other)` returning a new `ComplexNumber` whose real and imaginary parts are the sum of both numbers.",
+    "scenario": "Design an Object-Oriented class named ComplexNumber to represent and add complex numbers of the form (a + bi), where a is the real component and b is the imaginary component.\n\nImplementation Details:\nClass ComplexNumber:\n• Data Members:\n  - private int real\n  - private int imaginary\n• Constructor:\n  - public ComplexNumber(int real, int imaginary): initializes real and imaginary components.\n• Methods:\n  - public ComplexNumber add(ComplexNumber other): returns a new ComplexNumber with:\n    real = this.real + other.real\n    imaginary = this.imaginary + other.imaginary\n  - public void display(): prints \"real imaginary\" separated by a space.",
+    "taskDetails": "Design an Object-Oriented class named ComplexNumber to represent and add complex numbers of the form (a + bi), where a is the real component and b is the imaginary component.\n\nImplementation Details:\nClass ComplexNumber:\n• Data Members:\n  - private int real\n  - private int imaginary\n• Constructor:\n  - public ComplexNumber(int real, int imaginary): initializes real and imaginary components.\n• Methods:\n  - public ComplexNumber add(ComplexNumber other): returns a new ComplexNumber with:\n    real = this.real + other.real\n    imaginary = this.imaginary + other.imaginary\n  - public void display(): prints \"real imaginary\" separated by a space.",
     "standardStarter": "class ComplexNumber {\n    // Define attributes here\n\n    public ComplexNumber(int real, int imaginary) {\n        // Write your code here\n    }\n\n    public ComplexNumber add(ComplexNumber other) {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2799,10 +2799,10 @@
     "title": "Convert Time into Seconds",
     "category": "OOPs & Methods",
     "difficulty": "Easy",
-    "description": "Class Time with hours, minutes, seconds. Constructor initializes fields. Method calculateTotalSeconds() converts time into total seconds (Hours * 3600 + Minutes * 60 + Seconds).",
-    "inputFormat": "Three space-separated integers: hours, minutes, seconds.",
-    "outputFormat": "Print total number of seconds.",
-    "constraints": "0 <= hours <= 10000, 0 <= minutes, seconds <= 59",
+    "description": "Design a class named Time that encapsulates duration expressed in hours, minutes, and seconds, and provides a method to convert the total duration into seconds.\n\nConversion Formula:\ntotalSeconds = (hours * 3600) + (minutes * 60) + seconds\n\nImplementation Details:\nClass Time:\n• Data Members:\n  - private long hours\n  - private long minutes\n  - private long seconds\n• Constructor:\n  - public Time(long hours, long minutes, long seconds): initializes the three fields.\n• Method:\n  - public long calculateTotalSeconds(): computes and returns the duration in seconds.",
+    "inputFormat": "Three space-separated integers: hours minutes seconds.",
+    "outputFormat": "Print a single integer representing the total number of seconds.",
+    "constraints": "0 <= hours <= 10^4\n0 <= minutes, seconds <= 59",
     "sampleInput": "1 30 15",
     "sampleOutput": "5415",
     "headerCode": "import java.util.*;\nimport java.io.*;\n",
@@ -2814,8 +2814,8 @@
         "output": "5415"
       }
     ],
-    "scenario": "An astronomical timing observatory converts hours, minutes, and seconds into total elapsed SI seconds.",
-    "taskDetails": "Design class `Time`:\n- Fields: `long hours`, `long minutes`, `long seconds`\n- Constructor: `public Time(long hours, long minutes, long seconds)`\n- Method: `public long calculateTotalSeconds()` returning `hours * 3600 + minutes * 60 + seconds`.",
+    "scenario": "Design a class named Time that encapsulates duration expressed in hours, minutes, and seconds, and provides a method to convert the total duration into seconds.\n\nConversion Formula:\ntotalSeconds = (hours * 3600) + (minutes * 60) + seconds\n\nImplementation Details:\nClass Time:\n• Data Members:\n  - private long hours\n  - private long minutes\n  - private long seconds\n• Constructor:\n  - public Time(long hours, long minutes, long seconds): initializes the three fields.\n• Method:\n  - public long calculateTotalSeconds(): computes and returns the duration in seconds.",
+    "taskDetails": "Design a class named Time that encapsulates duration expressed in hours, minutes, and seconds, and provides a method to convert the total duration into seconds.\n\nConversion Formula:\ntotalSeconds = (hours * 3600) + (minutes * 60) + seconds\n\nImplementation Details:\nClass Time:\n• Data Members:\n  - private long hours\n  - private long minutes\n  - private long seconds\n• Constructor:\n  - public Time(long hours, long minutes, long seconds): initializes the three fields.\n• Method:\n  - public long calculateTotalSeconds(): computes and returns the duration in seconds.",
     "standardStarter": "class Time {\n    // Define attributes here\n\n    public Time(long hours, long minutes, long seconds) {\n        // Write your code here\n    }\n\n    public long calculateTotalSeconds() {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2823,9 +2823,9 @@
     "title": "Student Grade Validation Exception",
     "category": "Exceptions & Validation",
     "difficulty": "Medium",
-    "description": "Class Student with name, id, and array of 5 grades. Validate each grade is between 0 and 100. If any grade is invalid, throw IllegalArgumentException. Catch exception and print 'Invalid grade! Must be between 0 and 100.', else print 'Name: <name>, ID: <id>, Average Grade: <avg>'.",
-    "inputFormat": "Name, ID, and 5 integer grades.",
-    "outputFormat": "Print student average or error message.",
+    "description": "A university student grading system maintains records of student grades across 5 subjects. Each grade must be verified to lie within the valid range of 0 to 100. If any grade falls outside this range, an IllegalArgumentException must be thrown.\n\nTask:\nImplement class Student with the following specifications:\n• Data Members:\n  - private String name\n  - private String id\n  - private int[] grades = new int[5]\n• Constructor:\n  - public Student(String name, String id, int[] grades) throws IllegalArgumentException:\n    Validates each grade in grades. If any grade < 0 or grade > 100, throw new IllegalArgumentException(\"Invalid grade: \" + grade).\n    Otherwise, assign fields.\n• Method:\n  - public double calculateAverage(): computes and returns the average of the 5 grades.\n  - public void display(): prints \"Name: \" + name + \", ID: \" + id + \", Average Grade: \" + calculateAverage()",
+    "inputFormat": "Name, ID, followed by 5 space-separated integer grades.",
+    "outputFormat": "Print student details with average grade, or 'Invalid grade: X' if validation fails.",
     "constraints": "0 <= grade <= 100",
     "sampleInput": "John S101 80 90 70 85 95",
     "sampleOutput": "Name: John, ID: S101, Average Grade: 84.0",
@@ -2842,8 +2842,8 @@
         "output": "Invalid grade! Must be between 0 and 100.\r\n"
       }
     ],
-    "scenario": "An academic registrar portal validates incoming student semester scorecards, enforcing that each grade satisfies the valid 0-100 range.",
-    "taskDetails": "Design class `Student`:\n- Fields: `String name`, `String id`, `int[] grades`\n- Constructor: `public Student(String name, String id, int[] grades)`:\n  - Iterates through `grades`; if any grade < 0 or > 100, throws `IllegalArgumentException(\"Invalid grade! Must be between 0 and 100.\")`\n- Method: `public double calculateAverage()` returning the average of all grades.",
+    "scenario": "A university student grading system maintains records of student grades across 5 subjects. Each grade must be verified to lie within the valid range of 0 to 100. If any grade falls outside this range, an IllegalArgumentException must be thrown.\n\nTask:\nImplement class Student with the following specifications:\n• Data Members:\n  - private String name\n  - private String id\n  - private int[] grades = new int[5]\n• Constructor:\n  - public Student(String name, String id, int[] grades) throws IllegalArgumentException:\n    Validates each grade in grades. If any grade < 0 or grade > 100, throw new IllegalArgumentException(\"Invalid grade: \" + grade).\n    Otherwise, assign fields.\n• Method:\n  - public double calculateAverage(): computes and returns the average of the 5 grades.\n  - public void display(): prints \"Name: \" + name + \", ID: \" + id + \", Average Grade: \" + calculateAverage()",
+    "taskDetails": "A university student grading system maintains records of student grades across 5 subjects. Each grade must be verified to lie within the valid range of 0 to 100. If any grade falls outside this range, an IllegalArgumentException must be thrown.\n\nTask:\nImplement class Student with the following specifications:\n• Data Members:\n  - private String name\n  - private String id\n  - private int[] grades = new int[5]\n• Constructor:\n  - public Student(String name, String id, int[] grades) throws IllegalArgumentException:\n    Validates each grade in grades. If any grade < 0 or grade > 100, throw new IllegalArgumentException(\"Invalid grade: \" + grade).\n    Otherwise, assign fields.\n• Method:\n  - public double calculateAverage(): computes and returns the average of the 5 grades.\n  - public void display(): prints \"Name: \" + name + \", ID: \" + id + \", Average Grade: \" + calculateAverage()",
     "standardStarter": "class Student {\n    // Define attributes here\n\n    public Student(String name, String id, int[] grades) {\n        // Write your code here\n    }\n\n    public double calculateAverage() {\n        // Write your code here\n    }\n}"
   },
   {
@@ -2851,9 +2851,9 @@
     "title": "First Non-Repeating Character Index",
     "category": "Strings & Maps",
     "difficulty": "Easy",
-    "description": "Given a string s consisting of lowercase English letters, find the first non-repeating character in it and return its 0-based index. If it does not exist, return -1. Use character offset (s.charAt(i) - 'a') with a fixed-size frequency array (new int[26]).",
-    "inputFormat": "A single string s.",
-    "outputFormat": "Print index or -1.",
+    "description": "Given a string s consisting of lowercase English letters, find the first non-repeating character in it and return its 0-based index. If every character in the string repeats, return -1.\n\nExamples:\n• s = \"leetcode\" -> 'l' is the first unique character at index 0.\n• s = \"loveleetcode\" -> 'v' is the first unique character at index 2.\n• s = \"aabb\" -> no unique character exists, returns -1.\n\nTask:\nIn class Solution, implement the method firstUniqChar that identifies the first unique character index.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static int firstUniqChar(String s)\n• Steps:\n  1. Build a character frequency array int[] freq = new int[26].\n  2. Traverse s and increment freq[s.charAt(i) - 'a'].\n  3. Traverse s a second time from index 0; return the first index i where freq[s.charAt(i) - 'a'] == 1.\n  4. If no such character is found, return -1.",
+    "inputFormat": "A single string s of lowercase letters.",
+    "outputFormat": "Print the 0-based index of the first non-repeating character, or -1 if none exists.",
     "constraints": "1 <= s.length <= 10^5",
     "sampleInput": "leetcode",
     "sampleOutput": "0",
@@ -2874,8 +2874,8 @@
         "output": "-1\r\n"
       }
     ],
-    "scenario": "A real-time network stream analyzer inspects packet hashes containing lowercase alphabetic sequences to identify the earliest non-colliding checksum bit position.",
-    "taskDetails": "Implement method in class Solution:\n`public static int firstUniqChar(String s)`\n- Constraints: `s` consists of only lowercase English letters ('a' - 'z').\n- Return the 0-based index of the first non-repeating character in the string. If no unique character exists, return -1.",
+    "scenario": "Given a string s consisting of lowercase English letters, find the first non-repeating character in it and return its 0-based index. If every character in the string repeats, return -1.\n\nExamples:\n• s = \"leetcode\" -> 'l' is the first unique character at index 0.\n• s = \"loveleetcode\" -> 'v' is the first unique character at index 2.\n• s = \"aabb\" -> no unique character exists, returns -1.\n\nTask:\nIn class Solution, implement the method firstUniqChar that identifies the first unique character index.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static int firstUniqChar(String s)\n• Steps:\n  1. Build a character frequency array int[] freq = new int[26].\n  2. Traverse s and increment freq[s.charAt(i) - 'a'].\n  3. Traverse s a second time from index 0; return the first index i where freq[s.charAt(i) - 'a'] == 1.\n  4. If no such character is found, return -1.",
+    "taskDetails": "Given a string s consisting of lowercase English letters, find the first non-repeating character in it and return its 0-based index. If every character in the string repeats, return -1.\n\nExamples:\n• s = \"leetcode\" -> 'l' is the first unique character at index 0.\n• s = \"loveleetcode\" -> 'v' is the first unique character at index 2.\n• s = \"aabb\" -> no unique character exists, returns -1.\n\nTask:\nIn class Solution, implement the method firstUniqChar that identifies the first unique character index.\n\nImplementation Details:\nClass Solution:\n• Method Signature: public static int firstUniqChar(String s)\n• Steps:\n  1. Build a character frequency array int[] freq = new int[26].\n  2. Traverse s and increment freq[s.charAt(i) - 'a'].\n  3. Traverse s a second time from index 0; return the first index i where freq[s.charAt(i) - 'a'] == 1.\n  4. If no such character is found, return -1.",
     "standardStarter": "static class Solution {\n    public static int firstUniqChar(String s) {\n        // Write your code here\n    }\n}",
     "versions": [
       {
