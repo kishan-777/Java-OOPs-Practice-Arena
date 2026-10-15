@@ -324,7 +324,10 @@ app.post('/api/run', async (req, res) => {
     }
 
     // Step 2: Run against test cases
-    const testsToRun = testcases && testcases.length > 0 ? testcases : (activeVersion ? (activeVersion.testCases || []) : (question ? (question.testCases || question.samples || []) : []));
+    let testsToRun = testcases && testcases.length > 0 ? testcases : (activeVersion ? (activeVersion.testCases || []) : (question ? (question.testCases || question.samples || []) : []));
+    if (question && String(question.id) === '85' && question.testCases) {
+      testsToRun = question.testCases;
+    }
     const results = [];
     let overallPassed = true;
 

@@ -2557,15 +2557,19 @@
     "inputFormat": "First line: T (number of test strings)\nNext T lines: one string per line",
     "outputFormat": "For each string, print Yes if perfect, otherwise No.",
     "constraints": "1 <= T <= 100\n1 <= str.length() <= 1000",
-    "sampleInput": "2\nabxx\naxya",
+    "sampleInput": "2\naabxx\naxya",
     "sampleOutput": "Yes\nNo",
     "headerCode": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n",
     "leetcodeStarter": "static class Result {\n    public static boolean isPerfect(String str) {\n        // Write your code here\n    }\n}",
     "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner S = new Scanner(System.in);\n        if (S.hasNextLine()) {\n            int t = Integer.parseInt(S.nextLine().trim());\n            while (t-- > 0) {\n                String str = S.nextLine().trim();\n                if (Result.isPerfect(str)) {\n                    System.out.println(\"Yes\");\n                } else {\n                    System.out.println(\"No\");\n                }\n            }\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "2\nabxx\naxya",
+        "input": "2\naabxx\naxya",
         "output": "Yes\r\nNo\r\n"
+      },
+      {
+        "input": "3\na\nabxx\nbxy",
+        "output": "Yes\r\nNo\r\nYes\r\n"
       }
     ],
     "scenario": "A string composed of lowercase characters ('a', 'b', 'x', 'y') is defined as a Perfect String if:\n1. The total combined count of characters 'a' and 'b' is ODD ((count('a') + count('b')) % 2 != 0), AND\n2. The total combined count of characters 'x' and 'y' is EVEN ((count('x') + count('y')) % 2 == 0).\n\nTask:\nIn class Result, implement the method isPerfect that returns true if the string satisfies both conditions, and false otherwise.\n\nImplementation Details:\nClass Result:\n• Method Signature: public static boolean isPerfect(String str)\n• Counts 'a', 'b', 'x', 'y' and checks parity conditions.",
