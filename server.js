@@ -117,6 +117,73 @@ function normalizeOutput(str) {
   return str.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim();
 }
 
+// Helper to extract balanced main method
+function findMainMethod(code) {
+  const match = /public\s+static\s+void\s+main\s*\([^)]*\)\s*\{/.exec(code);
+  if (!match) return null;
+  const startIndex = match.index;
+  const braceIndex = code.indexOf('{', startIndex);
+  let depth = 0;
+  let inString = false;
+  let inChar = false;
+  let inLineComment = false;
+  let inBlockComment = false;
+  
+  for (let i = braceIndex; i < code.length; i++) {
+    const ch = code[i];
+    const prev = i > 0 ? code[i - 1] : '';
+    
+    if (inLineComment) {
+      if (ch === '\n') inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (prev === '*' && ch === '/') inBlockComment = false;
+      continue;
+    }
+    if (inString) {
+      if (ch === '"' && prev !== '\\') inString = false;
+      continue;
+    }
+    if (inChar) {
+      if (ch === '\'' && prev !== '\\') inChar = false;
+      continue;
+    }
+    
+    if (ch === '/' && code[i + 1] === '/') {
+      inLineComment = true;
+      continue;
+    }
+    if (ch === '/' && code[i + 1] === '*') {
+      inBlockComment = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      continue;
+    }
+    if (ch === '\'') {
+      inChar = true;
+      continue;
+    }
+    
+    if (ch === '{') {
+      depth++;
+    } else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        return {
+          start: startIndex,
+          end: i + 1,
+          body: code.substring(braceIndex + 1, i),
+          full: code.substring(startIndex, i + 1)
+        };
+      }
+    }
+  }
+  return null;
+}
+
 // Execute Java Test Suite
 app.post('/api/run', async (req, res) => {
   const questionId = req.body.questionId;
@@ -149,62 +216,82 @@ app.post('/api/run', async (req, res) => {
       } else {
         fullCode = `import java.util.*;\n\npublic class Main {\n${code}\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        solve(sc);\n    }\n}`;
       }
-    } else if (/public\s+static\s+void\s+main/.test(code)) {
-      // Student wrote main method!
-      fullCode = code.includes('class Main') ? code : `import java.util.*;\n\n${code}`;
     } else {
       const header = req.body.headerCode || (activeVersion ? (activeVersion.headerCode || '') : (question.headerCode || ''));
       const footer = req.body.footerCode || (activeVersion ? (activeVersion.footerCode || '') : (question.footerCode || ''));
-      const isInnerClass = /class\s+Main\s*\{/.test(header);
 
-      let processedCode = code;
-      if (isInnerClass) {
-        processedCode = code.replace(/^(\s*)class\s+([A-Za-z_]\w*)/gm, (match, indent, className) => {
-          if (className === 'Main') return match;
-          return `${indent}static class ${className}`;
-        });
-      }
-
-      let effectiveHeader = header;
-      // Strip comments before detecting actual user-defined classes so comments like "// Do not rewrite class Shape" don't falsely match
-      const codeWithoutComments = processedCode
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\/\/.*/g, '');
-      const userClasses = [...codeWithoutComments.matchAll(/\bclass\s+([A-Za-z_]\w*)/g)].map(m => m[1]);
-      for (const cls of userClasses) {
-        if (cls !== 'Main') {
-          const classRegex = new RegExp(`class\\s+${cls}\\s*\\{[\\s\\S]*?\\n\\}`, 'g');
-          effectiveHeader = effectiveHeader.replace(classRegex, '');
+      // Check if student wrote a real main method that actually prints or executes logic, or just an empty/starter stub
+      const mainInfo = findMainMethod(code);
+      let isStudentRealMain = false;
+      if (mainInfo) {
+        const bodyClean = mainInfo.body
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/\/\/.*/g, '')
+          .replace(/Scanner\s+\w+\s*=\s*new\s+Scanner\([^)]*\)\s*;?/g, '')
+          .trim();
+        if (bodyClean.length > 0 && (!footer || /System\s*\.\s*out\s*\./.test(bodyClean))) {
+          isStudentRealMain = true;
         }
       }
 
-      // If user code defines class Main without main method, and footer provides main method
-      if (/class\s+Main\b/.test(code) && !/public\s+static\s+void\s+main/.test(code) && footer) {
-        let footerBody = footer.trim();
-        if (/public\s+class\s+Main\s*\{/.test(footerBody)) {
-          footerBody = footerBody.replace(/public\s+class\s+Main\s*\{/, '').trim();
-        }
-        if (footerBody.endsWith('}')) {
-          footerBody = footerBody.substring(0, footerBody.lastIndexOf('}')).trim();
-        }
-        const lastBrace = processedCode.lastIndexOf('}');
-        if (lastBrace !== -1) {
-          fullCode = `${effectiveHeader}\n${processedCode.substring(0, lastBrace)}\n${footerBody}\n}\n`;
-        } else {
-          fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
-        }
+      if (isStudentRealMain) {
+        fullCode = code.includes('class Main') ? code : `import java.util.*;\n\n${code}`;
       } else {
-        let finalFooter = footer;
+        let processedCode = code;
+        if (!isStudentRealMain && footer && mainInfo) {
+          processedCode = code.substring(0, mainInfo.start) + code.substring(mainInfo.end);
+        }
+
+        const isInnerClass = /class\s+Main\s*\{/.test(header);
+
         if (isInnerClass) {
-          if (/public\s+class\s+Main\s*\{/.test(finalFooter)) {
-            finalFooter = finalFooter.replace(/public\s+class\s+Main\s*\{/, '');
-          }
-        } else {
-          if (/public\s+static\s+void\s+main/.test(finalFooter) && !/class\s+Main\b/.test(finalFooter)) {
-            finalFooter = `public class Main {\n${finalFooter}`;
+          processedCode = processedCode.replace(/^(\s*)class\s+([A-Za-z_]\w*)/gm, (match, indent, className) => {
+            if (className === 'Main') return match;
+            return `${indent}static class ${className}`;
+          });
+        }
+
+        let effectiveHeader = header;
+        // Strip comments before detecting actual user-defined classes so comments like "// Do not rewrite class Shape" don't falsely match
+        const codeWithoutComments = processedCode
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/\/\/.*/g, '');
+        const userClasses = [...codeWithoutComments.matchAll(/\bclass\s+([A-Za-z_]\w*)/g)].map(m => m[1]);
+        for (const cls of userClasses) {
+          if (cls !== 'Main') {
+            const classRegex = new RegExp(`class\\s+${cls}\\s*\\{[\\s\\S]*?\\n\\}`, 'g');
+            effectiveHeader = effectiveHeader.replace(classRegex, '');
           }
         }
-        fullCode = `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
+
+        // If user code defines class Main without main method, and footer provides main method
+        if (/class\s+Main\b/.test(processedCode) && !/public\s+static\s+void\s+main/.test(processedCode) && footer) {
+          let footerBody = footer.trim();
+          if (/public\s+class\s+Main\s*\{/.test(footerBody)) {
+            footerBody = footerBody.replace(/public\s+class\s+Main\s*\{/, '').trim();
+          }
+          if (footerBody.endsWith('}')) {
+            footerBody = footerBody.substring(0, footerBody.lastIndexOf('}')).trim();
+          }
+          const lastBrace = processedCode.lastIndexOf('}');
+          if (lastBrace !== -1) {
+            fullCode = `${effectiveHeader}\n${processedCode.substring(0, lastBrace)}\n${footerBody}\n}\n`;
+          } else {
+            fullCode = `${effectiveHeader}\n${processedCode}\n${footer}`;
+          }
+        } else {
+          let finalFooter = footer;
+          if (isInnerClass) {
+            if (/public\s+class\s+Main\s*\{/.test(finalFooter)) {
+              finalFooter = finalFooter.replace(/public\s+class\s+Main\s*\{/, '');
+            }
+          } else {
+            if (/public\s+static\s+void\s+main/.test(finalFooter) && !/class\s+Main\b/.test(finalFooter)) {
+              finalFooter = `public class Main {\n${finalFooter}`;
+            }
+          }
+          fullCode = `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
+        }
       }
     }
   }
