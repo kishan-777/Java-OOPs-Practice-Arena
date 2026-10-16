@@ -33,6 +33,13 @@ import {
 
 import mcqsData from './data/mcqs.json';
 
+export const IMPORTANT_QUESTION_IDS = new Set([
+  2, 3, 5, 7, 12, 13, 20, 24, 27, 29, 30, 33,
+  37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
+  52, 57, 58, 59, 63, 65, 68, 71, 73, 75,
+  76, 79, 82, 84, 91, 93
+]);
+
 export default function App() {
   // Persisted Active Section ('coding' or 'mcq')
   const [activeSection, setActiveSection] = useState(() => {
@@ -306,8 +313,12 @@ export default function App() {
     }
   }, [currentQIndex, mode, currentQuestion, activeVersionId]);
 
-  const topics = ['ALL', ...Array.from(new Set(questions.map(q => q.category)))];
-  const filteredQuestions = selectedTopic === 'ALL' ? questions : questions.filter(q => q.category === selectedTopic);
+  const topics = ['ALL', '⭐ Important (Exam POV)', ...Array.from(new Set(questions.map(q => q.category)))];
+  const filteredQuestions = selectedTopic === 'ALL'
+    ? questions
+    : selectedTopic === '⭐ Important (Exam POV)'
+      ? questions.filter(q => IMPORTANT_QUESTION_IDS.has(Number(q.id)))
+      : questions.filter(q => q.category === selectedTopic);
 
   const mcqTopics = ['ALL', ...Array.from(new Set(mcqsData.map(m => m.topic)))];
   const filteredMcqs = selectedMcqTopic === 'ALL' ? mcqsData : mcqsData.filter(m => m.topic === selectedMcqTopic);
@@ -934,11 +945,14 @@ export default function App() {
                   onChange={e => setCurrentQIndex(Number(e.target.value))}
                   className="select-dropdown"
                 >
-                  {filteredQuestions.map((q, idx) => (
-                    <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
-                      Q{q.id}. {q.title} {solvedQuestions.has(Number(q.id)) ? '✓' : ''}
-                    </option>
-                  ))}
+                  {filteredQuestions.map((q, idx) => {
+                    const isImp = IMPORTANT_QUESTION_IDS.has(Number(q.id));
+                    return (
+                      <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
+                        {isImp ? '★ ' : ''}Q{q.id}. {q.title} {solvedQuestions.has(Number(q.id)) ? '✓' : ''}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
@@ -1001,10 +1015,27 @@ export default function App() {
               {currentQuestion && activeTab === 'problem' && (
                 <div>
                   <div className="question-heading">
-                    <h2 className="question-title">
-                      Q{currentQuestion.id}. {currentQuestion.title}
+                    <h2 className="question-title" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      {IMPORTANT_QUESTION_IDS.has(Number(currentQuestion.id)) && (
+                        <span style={{ color: '#ef4444', fontSize: '22px', lineHeight: 1 }} title="Important Exam Question">★</span>
+                      )}
+                      <span>Q{currentQuestion.id}. {currentQuestion.title}</span>
+                      {IMPORTANT_QUESTION_IDS.has(Number(currentQuestion.id)) && (
+                        <span style={{
+                          backgroundColor: 'rgba(239, 68, 68, 0.18)',
+                          color: '#f87171',
+                          border: '1px solid rgba(239, 68, 68, 0.4)',
+                          borderRadius: '6px',
+                          fontSize: '11px',
+                          padding: '2px 8px',
+                          fontWeight: 700,
+                          letterSpacing: '0.5px'
+                        }}>
+                          ★ IMPORTANT (EXAM POV)
+                        </span>
+                      )}
                       {solvedQuestions.has(Number(currentQuestion.id)) && (
-                        <span style={{ color: '#10b981', marginLeft: '8px', fontSize: '16px' }}>✓ SOLVED</span>
+                        <span style={{ color: '#10b981', marginLeft: '4px', fontSize: '15px', fontWeight: 600 }}>✓ SOLVED</span>
                       )}
                     </h2>
                     <span className={`badge ${currentQuestion.difficulty ? currentQuestion.difficulty.toLowerCase() : 'medium'}`}>
