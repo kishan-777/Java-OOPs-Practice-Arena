@@ -779,18 +779,7 @@ function PracticeArena({ currentUser, onLogout }) {
                     bgColor = 'rgba(59, 130, 246, 0.2)';
                     textColor = '#60a5fa';
                   }
-
-                  useEffect(() => {
-    if (!currentUser) return;
-    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
-    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
-    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
-    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
-    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
-    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
-  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  return (
+return (
                     <button
                       key={oIdx}
                       disabled={isSubmitted}
@@ -955,18 +944,7 @@ function PracticeArena({ currentUser, onLogout }) {
                 if (isCurrent) {
                   border = '#3b82f6';
                 }
-
-                useEffect(() => {
-    if (!currentUser) return;
-    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
-    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
-    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
-    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
-    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
-    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
-  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  return (
+return (
                   <button
                     key={m.id}
                     onClick={() => setCurrentMcqIndex(idx)}
@@ -1016,17 +994,7 @@ function PracticeArena({ currentUser, onLogout }) {
                 >
                   {filteredQuestions.map((q, idx) => {
                     const isImp = IMPORTANT_QUESTION_IDS.has(Number(q.id));
-                    useEffect(() => {
-    if (!currentUser) return;
-    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
-    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
-    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
-    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
-    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
-    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
-  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  return (
+return (
                       <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
                         {isImp ? '★ ' : ''}Q{q.id}. {q.title} {solvedQuestions.has(Number(q.id)) ? '✓' : ''}
                       </option>
@@ -1333,18 +1301,7 @@ function PracticeArena({ currentUser, onLogout }) {
               const errMsg = testResults && (testResults.compileError || testResults.error);
               const allPassed = resList.length > 0 && resList.every(r => r && r.passed);
               const selectedRes = resList[selectedTestCaseIdx] || resList[0];
-
-              useEffect(() => {
-    if (!currentUser) return;
-    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
-    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
-    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
-    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
-    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
-    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
-  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  return (
+return (
                 <div className="terminal-panel">
                   <div className="terminal-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 700, color: '#38bdf8' }}>
