@@ -84,7 +84,7 @@ export default function App() {
     } catch (e) { return 'coding'; }
   });
 
-  const [questions, setQuestions] = useState([]);
+  const [questions, setQuestions] = useState(questionsData);
 
   // Persisted Coding Question Index
   const [currentQIndex, setCurrentQIndex] = useState(() => {
