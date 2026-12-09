@@ -1,1072 +1,39 @@
 [
   {
     "id": "mcq_1",
-    "topic": "Control Flow & Flags",
-    "question": "What is the output of the following code snippet?",
-    "code": "boolean flag = true;\nif(flag)\n{System.out.print(\"welcome\");}",
+    "topic": "Assignment 11",
+    "title": "Abstract Class Instantiation",
+    "question": "Can an abstract class be directly instantiated using the 'new' operator in Java?",
+    "code": "",
     "options": [
-      "welcome",
-      "compilation error",
-      "run time error",
-      "none of the above"
+      "No, abstract classes cannot be directly instantiated and can only be subclassed",
+      "Yes, provided it has no abstract methods",
+      "Yes, but only if all its fields are public",
+      "Yes, inside the main method only"
     ],
     "answerIndex": 0,
-    "explanation": "The boolean variable 'flag' is true, so the if-condition succeeds and prints 'welcome'."
+    "explanation": "Verified TestPad Answer: No, abstract classes cannot be directly instantiated and can only be subclassed"
   },
   {
     "id": "mcq_2",
-    "topic": "Strings & Methods",
-    "question": "Which method is used to get a substring from a string in Java?",
+    "topic": "Assignment 11",
+    "title": "final Keyword Applied to Classes",
+    "question": "What is the effect of declaring a class with the 'final' modifier (e.g., final class Vehicle)?",
     "code": "",
     "options": [
-      "subString()",
-      "substring()",
-      "substr()",
-      "getSubString()"
+      "The class cannot be extended (cannot be subclassed)",
+      "The class cannot have any constructors",
+      "The class cannot contain static variables",
+      "All methods in the class become abstract"
     ],
-    "answerIndex": 1,
-    "explanation": "Java's String class uses camelCase method 'substring(int beginIndex, int endIndex)'."
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: The class cannot be extended (cannot be subclassed)"
   },
   {
     "id": "mcq_3",
-    "topic": "Constructors & OOPs",
-    "question": "Is there any compiler error in the below Java program?",
-    "code": "import java.util.Scanner;\nclass Main {\n    int m_x, m_y;\n    public Main(int x, int y) {\n        m_x = x;\n        m_y = y;\n    }\n    public static void main(String[] args) {\n        Main m = new Main();\n    }\n}",
-    "options": [
-      "Code will be giving Compiler Error",
-      "Code will Run successfully but with warning",
-      "Code will run and give no output",
-      "Code will run and Print values of m_x and m_y"
-    ],
-    "answerIndex": 0,
-    "explanation": "Defining a parameterized constructor Main(int, int) suppresses the default no-argument constructor. Calling 'new Main()' causes a compiler error."
-  },
-  {
-    "id": "mcq_4",
-    "topic": "Java Architecture",
-    "question": "What is the primary function of the Java Virtual Machine (JVM)?",
-    "code": "",
-    "options": [
-      "Compile Java code into bytecode",
-      "Execute Java bytecode",
-      "Provide tools for Java development",
-      "Manage network connections in Java"
-    ],
-    "answerIndex": 1,
-    "explanation": "The JVM interprets or JIT-compiles compiled .class bytecode into target machine code and executes it."
-  },
-  {
-    "id": "mcq_5",
-    "topic": "Arrays & Indexing",
-    "question": "What will happen if you access an array index out of bounds in Java?",
-    "code": "int[] arr = new int[5];\nSystem.out.println(arr[5]);",
-    "options": [
-      "Prints 0",
-      "Prints garbage value",
-      "Throws ArrayIndexOutOfBoundsException",
-      "Compilation error"
-    ],
-    "answerIndex": 2,
-    "explanation": "Java performs automatic runtime boundary checking and throws ArrayIndexOutOfBoundsException for out-of-range indices."
-  },
-  {
-    "id": "mcq_6",
-    "topic": "Strings & Immutability",
-    "question": "Why are String objects immutable in Java?",
-    "code": "",
-    "options": [
-      "Security, String pool caching, and thread safety",
-      "To prevent subclassing",
-      "Because Java lacks pointer syntax",
-      "To improve garbage collection speed"
-    ],
-    "answerIndex": 0,
-    "explanation": "String immutability enables String Pool caching, thread-safe sharing across threads, and secure parameter handling in APIs."
-  },
-  {
-    "id": "mcq_7",
-    "topic": "Operators & Precedence",
-    "question": "What is the result of 5 + 3 * 2 in Java?",
-    "code": "int res = 5 + 3 * 2;",
-    "options": [
-      "16",
-      "11",
-      "10",
-      "15"
-    ],
-    "answerIndex": 1,
-    "explanation": "Multiplication (*) has higher precedence than addition (+), so 3 * 2 = 6, and 5 + 6 = 11."
-  },
-  {
-    "id": "mcq_8",
-    "topic": "this Keyword",
-    "question": "What is the purpose of the 'this' keyword in Java constructors?",
-    "code": "public Box(double width) {\n    this.width = width;\n}",
-    "options": [
-      "To call static methods",
-      "To refer to the current object's instance variable",
-      "To create a new object",
-      "To access parent class methods"
-    ],
-    "answerIndex": 1,
-    "explanation": "'this' refers to the current instance object, disambiguating instance variables from method parameter names."
-  },
-  {
-    "id": "mcq_9",
-    "topic": "Control Flow & Flags",
-    "question": "What will be the output if the condition in a while loop evaluates to false initially?",
-    "code": "boolean done = false;\nwhile(done) {\n    System.out.print(\"Running\");\n}",
-    "options": [
-      "Prints Running once",
-      "Prints Running infinitely",
-      "Executes zero times",
-      "Compilation error"
-    ],
-    "answerIndex": 2,
-    "explanation": "A while loop tests its condition before entering the body. Since 'done' is false, the loop body never executes."
-  },
-  {
-    "id": "mcq_10",
-    "topic": "Strings & Methods",
-    "question": "Which method is used to compare two strings for content equality in Java?",
-    "code": "String a = \"test\"; String b = new String(\"test\");",
-    "options": [
-      "a == b",
-      "a.equals(b)",
-      "a.isEqual(b)",
-      "a.same(b)"
-    ],
-    "answerIndex": 1,
-    "explanation": "equals() checks character-by-character content equality, whereas '==' compares object memory references."
-  },
-  {
-    "id": "mcq_11",
-    "topic": "Constructors & OOPs",
-    "question": "Can a class have multiple constructors in Java?",
-    "code": "",
-    "options": [
-      "No, only one constructor per class",
-      "Yes, through Constructor Overloading",
-      "Yes, but only if they have different return types",
-      "Only if the class is abstract"
-    ],
-    "answerIndex": 1,
-    "explanation": "Constructor Overloading allows multiple constructors with different parameter lists within the same class."
-  },
-  {
-    "id": "mcq_12",
-    "topic": "Java Architecture",
-    "question": "What is the full form of JRE in Java?",
-    "code": "",
-    "options": [
-      "Java Runtime Engine",
-      "Java Real-time Execution",
-      "Java Runtime Environment",
-      "Java Resource Engine"
-    ],
-    "answerIndex": 2,
-    "explanation": "JRE stands for Java Runtime Environment, which provides the JVM, core libraries, and components to run Java programs."
-  },
-  {
-    "id": "mcq_13",
-    "topic": "Strings & StringBuilder",
-    "question": "What will be the result of comparing two String objects initialized with identical literal values using the '==' operator in Java?",
-    "code": "String s1 = \"Java\";\nString s2 = \"Java\";\nSystem.out.println(s1 == s2);",
-    "options": [
-      "true (due to String Constant Pool caching)",
-      "false (because they are distinct objects)",
-      "Compilation Error",
-      "Runtime Exception"
-    ],
-    "answerIndex": 0,
-    "explanation": "String literals with identical values share the exact same memory reference in the String Constant Pool, so s1 == s2 evaluates to true."
-  },
-  {
-    "id": "mcq_14",
-    "topic": "Strings & StringBuilder",
-    "question": "Which of the following methods of StringBuilder modifies the original object in-place without creating a new object instance?",
-    "code": "StringBuilder sb = new StringBuilder(\"Hello\");\nsb.append(\" World\");",
-    "options": [
-      "concat()",
-      "append()",
-      "substring()",
-      "toUpperCase()"
-    ],
-    "answerIndex": 1,
-    "explanation": "StringBuilder is mutable, so methods like append(), insert(), and reverse() modify the internal character array directly."
-  },
-  {
-    "id": "mcq_15",
-    "topic": "Strings & StringBuilder",
-    "question": "What is the output of the following Java code snippet?",
-    "code": "String s = \"Java\";\ns.concat(\" SE\");\nSystem.out.println(s);",
-    "options": [
-      "Java SE",
-      "Java",
-      "NullPointerException",
-      "Compiler error"
-    ],
-    "answerIndex": 1,
-    "explanation": "String objects in Java are immutable. s.concat(' SE') returns a new String instance, leaving original string 's' unchanged as 'Java'."
-  },
-  {
-    "id": "mcq_16",
-    "topic": "Multidimensional Arrays",
-    "question": "How is a 2D jagged array (varying row lengths) instantiated in Java?",
-    "code": "",
-    "options": [
-      "int[][] arr = new int[3][3];",
-      "int[][] arr = new int[3][];",
-      "int[][] arr = new int[][3];",
-      "int[] arr = new int[3][3];"
-    ],
-    "answerIndex": 1,
-    "explanation": "Jagged arrays specify only the row dimension during initial declaration: int[][] arr = new int[3][]; and allocate column sizes individually per row."
-  },
-  {
-    "id": "mcq_17",
-    "topic": "Packages & Access Modifiers",
-    "question": "Which access modifier permits access to a class member within the same package AND in derived subclasses located in different packages?",
-    "code": "",
-    "options": [
-      "public",
-      "protected",
-      "default (package-private)",
-      "private"
-    ],
-    "answerIndex": 1,
-    "explanation": "'protected' members are accessible within the defining package and by any subclass extending the parent class in another package."
-  },
-  {
-    "id": "mcq_18",
-    "topic": "Exceptions & Custom Exceptions",
-    "question": "Which class forms the superclass of all Exception and Error types in Java's Exception Hierarchy?",
-    "code": "",
-    "options": [
-      "java.lang.Object",
-      "java.lang.Throwable",
-      "java.lang.RuntimeException",
-      "java.lang.Exception"
-    ],
-    "answerIndex": 1,
-    "explanation": "java.lang.Throwable is the root of the Java Exception Hierarchy, directly inherited by Exception and Error."
-  },
-  {
-    "id": "mcq_19",
-    "topic": "Exceptions & Custom Exceptions",
-    "question": "What happens if a try block executes System.exit(0) before reaching the finally block?",
-    "code": "try {\n    System.exit(0);\n} finally {\n    System.out.println(\"Finally\");\n}",
-    "options": [
-      "The finally block executes normally",
-      "The finally block is skipped because JVM terminates immediately",
-      "A SecurityException is thrown",
-      "Infinite loop occurs"
-    ],
-    "answerIndex": 1,
-    "explanation": "System.exit(0) immediately terminates the running JVM process, preventing the finally block from executing."
-  },
-  {
-    "id": "mcq_20",
-    "topic": "Exceptions & Custom Exceptions",
-    "question": "What is the key difference between 'throw' and 'throws' keywords in Java?",
-    "code": "",
-    "options": [
-      "'throw' declares checked exceptions in method signatures; 'throws' raises an exception instance",
-      "'throw' explicitly throws an exception object inside code; 'throws' declares checked exceptions in method signatures",
-      "Both keywords are identical synonyms",
-      "'throw' works only with unchecked exceptions; 'throws' works only with custom exceptions"
-    ],
-    "answerIndex": 1,
-    "explanation": "'throw' raises an exception object inside a method body; 'throws' specifies checked exception types in method headers."
-  },
-  {
-    "id": "mcq_21",
-    "topic": "Wrapper Classes & Serialization",
-    "question": "What is 'Autoboxing' in Java?",
-    "code": "Integer val = 100; // int 100 to Integer object",
-    "options": [
-      "Automatic conversion of a Wrapper object to its primitive type",
-      "Automatic conversion of a primitive data type into its corresponding Wrapper class object",
-      "Casting a subclass to a parent class",
-      "Converting objects to byte arrays"
-    ],
-    "answerIndex": 1,
-    "explanation": "Autoboxing is the automatic compiler conversion of a primitive data type (like int) into its corresponding wrapper object (like Integer)."
-  },
-  {
-    "id": "mcq_22",
-    "topic": "Wrapper Classes & Serialization",
-    "question": "Which modifier prevents a non-static instance variable from being serialized during ObjectOutputStream operations?",
-    "code": "public class User implements Serializable {\n    private transient String password;\n}",
-    "options": [
-      "volatile",
-      "static",
-      "transient",
-      "final"
-    ],
-    "answerIndex": 2,
-    "explanation": "The 'transient' keyword marks a field to be ignored by Java Serialization, keeping sensitive data out of byte streams."
-  },
-  {
-    "id": "mcq_23",
-    "topic": "Collections Framework",
-    "question": "Which Collection implementation guarantees unique elements stored in natural ascending sorted order?",
-    "code": "",
-    "options": [
-      "ArrayList",
-      "HashSet",
-      "TreeSet",
-      "LinkedList"
-    ],
-    "answerIndex": 2,
-    "explanation": "TreeSet implements NavigableSet and stores unique elements in sorted order based on natural ordering or a Comparator."
-  },
-  {
-    "id": "mcq_24",
-    "topic": "Collections Framework",
-    "question": "What is the structural difference between ArrayList and LinkedList in Java?",
-    "code": "",
-    "options": [
-      "ArrayList uses a doubly-linked list; LinkedList uses a dynamic array",
-      "ArrayList uses a dynamic resizable array; LinkedList uses a doubly-linked node list",
-      "ArrayList permits duplicates while LinkedList rejects duplicates",
-      "ArrayList is synchronized while LinkedList is async"
-    ],
-    "answerIndex": 1,
-    "explanation": "ArrayList provides O(1) random index access via a contiguous array; LinkedList provides fast node insertions via doubly-linked links."
-  },
-  {
-    "id": "mcq_25",
-    "topic": "Strings & StringBuilder",
-    "question": "What is the return value of 'Apple'.compareTo('Banana') in Java?",
-    "code": "int result = \"Apple\".compareTo(\"Banana\");",
-    "options": [
-      "A negative integer",
-      "Zero",
-      "A positive integer",
-      "boolean false"
-    ],
-    "answerIndex": 0,
-    "explanation": "'Apple' comes before 'Banana' alphabetically, so compareTo() returns a negative integer (character ASCII difference)."
-  },
-  {
-    "id": "mcq_26",
-    "topic": "Exceptions & Custom Exceptions",
-    "question": "Which exception is thrown when attempting to parse non-numeric text with Integer.parseInt('123abc')?",
-    "code": "int num = Integer.parseInt(\"123abc\");",
-    "options": [
-      "NullPointerException",
-      "NumberFormatException",
-      "ClassCastException",
-      "IllegalArgumentException"
-    ],
-    "answerIndex": 1,
-    "explanation": "Integer.parseInt() throws NumberFormatException when string input contains non-digit characters."
-  },
-  {
-    "id": "mcq_27",
-    "topic": "Exceptions & Custom Exceptions",
-    "question": "Can a custom exception class extend RuntimeException directly?",
-    "code": "class InvalidAgeException extends RuntimeException {\n    public InvalidAgeException(String msg) { super(msg); }\n}",
-    "options": [
-      "Yes, creating an Unchecked custom exception",
-      "No, custom exceptions must extend Exception",
-      "Yes, but requires throws clause in constructor",
-      "No, RuntimeException is a final class"
-    ],
-    "answerIndex": 0,
-    "explanation": "Inheriting from RuntimeException creates an Unchecked custom exception that does not require mandatory try-catch or throws declarations."
-  },
-  {
-    "id": "mcq_28",
-    "topic": "Wrapper Classes & Serialization",
-    "question": "Which stream class is designed for writing character data (text) to files efficiently in Java?",
-    "code": "",
-    "options": [
-      "FileOutputStream",
-      "PrintWriter / BufferedWriter",
-      "DataOutputStream",
-      "ObjectOutputStream"
-    ],
-    "answerIndex": 1,
-    "explanation": "PrintWriter and BufferedWriter are character-based output streams tailored for writing text lines to files."
-  },
-  {
-    "id": "mcq_29",
-    "topic": "Wrapper Classes & Serialization",
-    "question": "What interface must a Java class implement to make its objects serializable?",
-    "code": "",
-    "options": [
-      "java.io.Cloneable",
-      "java.io.Serializable",
-      "java.lang.Runnable",
-      "java.util.Comparable"
-    ],
-    "answerIndex": 1,
-    "explanation": "java.io.Serializable is a marker interface that enables JVM object serialization."
-  },
-  {
-    "id": "mcq_30",
-    "topic": "Collections Framework",
-    "question": "Which of the following Collection classes automatically rejects duplicate elements?",
-    "code": "",
-    "options": [
-      "ArrayList",
-      "LinkedList",
-      "HashSet",
-      "Vector"
-    ],
-    "answerIndex": 2,
-    "explanation": "HashSet implements the Set interface, which permits unique elements only and rejects duplicates."
-  },
-  {
-    "id": "mcq_31",
-    "topic": "Collections Framework",
-    "question": "What is the initial default capacity of an ArrayList when instantiated with no arguments?",
-    "code": "List<String> list = new ArrayList<>();",
-    "options": [
-      "0",
-      "10",
-      "16",
-      "100"
-    ],
-    "answerIndex": 1,
-    "explanation": "An ArrayList instantiated without custom initial capacity creates an internal buffer initialized to default capacity 10."
-  },
-  {
-    "id": "mcq_32",
-    "topic": "Strings & StringBuilder",
-    "question": "What is the output of System.out.println('JavaPlatform'.substring(4, 8))?",
-    "code": "System.out.println(\"JavaPlatform\".substring(4, 8));",
-    "options": [
-      "Plat",
-      "Platf",
-      "latf",
-      "Platform"
-    ],
-    "answerIndex": 0,
-    "explanation": "substring(4, 8) extracts characters from index 4 ('P') up to index 7 ('t'), yielding 'Plat'."
-  },
-  {
-    "id": "mcq_33",
-    "topic": "Strings & StringBuilder",
-    "question": "What is the primary architectural difference between StringBuffer and StringBuilder in Java?",
-    "code": "",
-    "options": [
-      "StringBuffer is thread-safe (synchronized); StringBuilder is not synchronized and faster",
-      "StringBuilder is immutable; StringBuffer is mutable",
-      "StringBuffer cannot be converted to String",
-      "StringBuilder uses byte arrays; StringBuffer uses char arrays"
-    ],
-    "answerIndex": 0,
-    "explanation": "StringBuffer methods are synchronized for thread-safety in multi-threaded environments, whereas StringBuilder is unsynchronized and offers higher performance in single-threaded code."
-  },
-  {
-    "id": "mcq_34",
-    "topic": "File & Stream I/O",
-    "question": "Why is BufferedReader preferred over Scanner for reading large text files in Java?",
-    "code": "",
-    "options": [
-      "BufferedReader uses an internal 8KB character buffer, making file reading much faster than Scanner's regex parsing",
-      "Scanner cannot read multi-line text files",
-      "BufferedReader automatically closes file handles",
-      "Scanner does not support UTF-8 encoding"
-    ],
-    "answerIndex": 0,
-    "explanation": "BufferedReader reads large chunks into an 8KB memory buffer without parsing regex, making it significantly faster than Scanner for large file I/O."
-  },
-  {
-    "id": "mcq_35",
-    "topic": "Exceptions & Error Handling",
-    "question": "Which runtime exception is thrown when attempting to access an invalid index of a String using str.charAt(10)?",
-    "code": "String s = \"Java\";\nchar c = s.charAt(10);",
-    "options": [
-      "ArrayIndexOutOfBoundsException",
-      "StringIndexOutOfBoundsException",
-      "IndexOutOfBoundsException",
-      "NullPointerException"
-    ],
-    "answerIndex": 1,
-    "explanation": "str.charAt(idx) throws StringIndexOutOfBoundsException (a subclass of IndexOutOfBoundsException) when idx is outside [0, str.length() - 1]."
-  },
-  {
-    "id": "mcq_36",
-    "topic": "Collections (ArrayList)",
-    "question": "What happens to the internal array capacity of an ArrayList when elements exceed its current capacity?",
-    "code": "",
-    "options": [
-      "It grows dynamically by 50% (newCapacity = oldCapacity + (oldCapacity >> 1))",
-      "It doubles its size (2x)",
-      "It throws an OutOfMemoryError immediately",
-      "It remains fixed and rejects new elements"
-    ],
-    "answerIndex": 0,
-    "explanation": "In Java's ArrayList implementation, when the capacity threshold is reached, the array automatically expands by 50% (1.5x)."
-  },
-  {
-    "id": "mcq_37",
-    "topic": "Collections (HashSet)",
-    "question": "How does a HashSet determine whether two custom objects are duplicates?",
-    "code": "",
-    "options": [
-      "By comparing memory references using '=='",
-      "By invoking hashCode() first to find the bucket, then equals() to confirm equality",
-      "By sorting objects using Comparable interface",
-      "HashSet permits duplicates if fields differ"
-    ],
-    "answerIndex": 1,
-    "explanation": "HashSet uses hashCode() to locate the hash bucket and equals() to check for exact value equality between objects."
-  },
-  {
-    "id": "mcq_38",
-    "topic": "Collections (TreeSet)",
-    "question": "What happens if you attempt to add 'null' to a TreeSet that uses natural ordering in Java 8+?",
-    "code": "TreeSet<String> set = new TreeSet<>();\nset.add(null);",
-    "options": [
-      "It adds null as the first element",
-      "It throws NullPointerException when trying to invoke compareTo() on null",
-      "It ignores the null value silently",
-      "Compilation Error"
-    ],
-    "answerIndex": 1,
-    "explanation": "TreeSet relies on compareTo() or Comparator to order elements. Calling compareTo() on null throws NullPointerException."
-  },
-  {
-    "id": "mcq_39",
-    "topic": "File & Stream I/O",
-    "question": "Which class is used to wrap a FileOutputStream to write formatted text representations of objects (like System.out)?",
-    "code": "",
-    "options": [
-      "PrintWriter",
-      "DataInputStream",
-      "BufferedInputStream",
-      "SequenceInputStream"
-    ],
-    "answerIndex": 0,
-    "explanation": "PrintWriter wraps underlying byte or character streams to format and print text representations like print() and println()."
-  },
-  {
-    "id": "mcq_40",
-    "topic": "Exceptions & Error Handling",
-    "question": "Can a single try block be followed by multiple catch blocks in Java?",
-    "code": "try {\n    // code\n} catch (ArrayIndexOutOfBoundsException e) {\n} catch (Exception e) { }",
-    "options": [
-      "Yes, provided more specific subclass exceptions are caught BEFORE superclass exceptions",
-      "No, only one catch block per try block is allowed",
-      "Yes, but the order of catch blocks does not matter",
-      "Only if finally block is omitted"
-    ],
-    "answerIndex": 0,
-    "explanation": "Java allows multiple catch blocks, but more specific child exceptions (like ArrayIndexOutOfBoundsException) MUST come before general parent exceptions (like Exception) to avoid unreachable code errors."
-  },
-  {
-    "id": "mcq_41",
-    "topic": "Strings & StringBuilder",
-    "question": "What is the initial default capacity of a StringBuffer created with StringBuffer sb = new StringBuffer()?",
-    "code": "StringBuffer sb = new StringBuffer();",
-    "options": [
-      "0",
-      "16 characters",
-      "10 characters",
-      "32 characters"
-    ],
-    "answerIndex": 1,
-    "explanation": "The default no-argument constructor of StringBuffer allocates an internal buffer of 16 characters."
-  },
-  {
-    "id": "mcq_42",
-    "topic": "Collections (TreeSet)",
-    "question": "Which TreeSet method retrieves and removes the first (lowest) element from the set?",
-    "code": "TreeSet<Integer> set = new TreeSet<>(Arrays.asList(10, 20, 30));",
-    "options": [
-      "pollFirst()",
-      "removeFirst()",
-      "pop()",
-      "first()"
-    ],
-    "answerIndex": 0,
-    "explanation": "pollFirst() retrieves and removes the lowest element in the TreeSet, or returns null if the set is empty."
-  },
-  {
-    "id": "mcq_43",
-    "topic": "File & Stream I/O",
-    "question": "Which FileReader method reads characters into a buffer array and returns the number of characters read, or -1 at EOF?",
-    "code": "char[] buf = new char[100];\nint bytesRead = reader.read(buf);",
-    "options": [
-      "read(char[] cbuf)",
-      "readLine()",
-      "getChars()",
-      "parseChars()"
-    ],
-    "answerIndex": 0,
-    "explanation": "reader.read(char[] cbuf) reads characters into a buffer array and returns the count of read characters, or -1 when end-of-file is reached."
-  },
-  {
-    "id": "mcq_44",
-    "topic": "Exceptions & Error Handling",
-    "question": "What is the output of accessing an uninitialized array reference element?",
-    "code": "int[] arr = null;\nSystem.out.println(arr[0]);",
-    "options": [
-      "0",
-      "NullPointerException",
-      "ArrayIndexOutOfBoundsException",
-      "Compilation error"
-    ],
-    "answerIndex": 1,
-    "explanation": "Attempting to dereference or access index 0 of a null array reference throws NullPointerException before any index bounds check occurs."
-  },
-  {
-    "id": "mcq_45",
-    "topic": "Collections (ArrayList)",
-    "question": "Which method convert an ArrayList into a standard fixed-size Object[] array in Java?",
-    "code": "List<String> list = new ArrayList<>();\nObject[] arr = list.toArray();",
-    "options": [
-      "toArray()",
-      "getArray()",
-      "convertArray()",
-      "asArray()"
-    ],
-    "answerIndex": 0,
-    "explanation": "list.toArray() returns an Object[] array containing all elements of the ArrayList in proper sequence."
-  },
-  {
-    "id": "mcq_46",
-    "topic": "File & Stream I/O",
-    "question": "What method of java.io.File checks if a specified file path actually exists on the disk?",
-    "code": "File file = new File(\"data.txt\");",
-    "options": [
-      "file.exists()",
-      "file.isFound()",
-      "file.checkFile()",
-      "file.canOpen()"
-    ],
-    "answerIndex": 0,
-    "explanation": "File.exists() returns a boolean indicating whether the file or directory denoted by the abstract pathname exists on disk."
-  },
-  {
-    "id": "mcq_47",
-    "topic": "Strings & StringBuilder",
-    "question": "What does the method sb.trimToSize() do in StringBuffer / StringBuilder?",
-    "code": "StringBuilder sb = new StringBuilder(100);\nsb.append(\"Java\");\nsb.trimToSize();",
-    "options": [
-      "Trims leading and trailing whitespaces",
-      "Reduces the internal character array capacity to match the current character length",
-      "Truncates the text to 16 characters",
-      "Clears the contents of the buffer"
-    ],
-    "answerIndex": 1,
-    "explanation": "trimToSize() reduces the internal buffer capacity down to the actual character count (e.g. from 100 capacity down to 4 for 'Java')."
-  },
-  {
-    "id": "mcq_48",
-    "topic": "Exceptions & Error Handling",
-    "question": "What is a 'try-with-resources' statement introduced in Java 7?",
-    "code": "try (FileReader fr = new FileReader(\"test.txt\")) {\n    // read\n}",
-    "options": [
-      "A try statement that automatically closes AutoCloseable resources at the end of the block",
-      "A try statement that catches memory errors",
-      "A try statement that ignores all checked exceptions",
-      "A loop mechanism for reading stream files"
-    ],
-    "answerIndex": 0,
-    "explanation": "try-with-resources automatically closes any resource implementing AutoCloseable or Closeable at the end of the block, preventing resource leaks."
-  },
-  {
-    "id": "mcq_49",
-    "topic": "Collections (HashSet)",
-    "question": "What is the time complexity of add(), remove(), and contains() operations in a HashSet under ideal hash conditions?",
-    "code": "",
-    "options": [
-      "O(1) Constant Time",
-      "O(N) Linear Time",
-      "O(log N) Logarithmic Time",
-      "O(N^2) Quadratic Time"
-    ],
-    "answerIndex": 0,
-    "explanation": "HashSet provides O(1) constant time performance for basic operations (add, remove, contains) assuming proper hash code distribution."
-  },
-  {
-    "id": "mcq_50",
-    "topic": "Collections (TreeSet)",
-    "question": "Which sub-interface of Set does TreeSet implement to provide navigation methods like lower(), floor(), ceiling(), and higher()?",
-    "code": "",
-    "options": [
-      "NavigableSet",
-      "SortedList",
-      "OrderedSet",
-      "CollectionSet"
-    ],
-    "answerIndex": 0,
-    "explanation": "TreeSet implements NavigableSet (which extends SortedSet) to provide powerful element search and navigation methods."
-  },
-  {
-    "id": "mcq_51",
-    "topic": "Strings & StringBuilder",
-    "question": "Which of the following statements is true regarding string immutability in Java?",
-    "code": "String s1 = \"Hello\";\ns1.concat(\" World\");\nSystem.out.println(s1);",
-    "options": [
-      "Prints 'Hello World'",
-      "Prints 'Hello' because String objects are immutable and concat returns a new string",
-      "Compilation Error",
-      "NullPointerException"
-    ],
-    "answerIndex": 1,
-    "explanation": "String objects in Java are immutable. s1.concat() creates a new string but does not modify s1."
-  },
-  {
-    "id": "mcq_52",
-    "topic": "Exceptions & Error Handling",
-    "question": "What is the output of accessing an out-of-bounds array element inside a try-catch block?",
-    "code": "try {\n    int[] arr = {1, 2, 3};\n    System.out.println(arr[5]);\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println(\"Caught\");\n}",
-    "options": [
-      "Prints 0",
-      "Prints 'Caught'",
-      "Program crashes with unhandled exception",
-      "Prints 5"
-    ],
-    "answerIndex": 1,
-    "explanation": "Accessing index 5 of a length-3 array throws ArrayIndexOutOfBoundsException, which is caught by the catch block printing 'Caught'."
-  },
-  {
-    "id": "mcq_53",
-    "topic": "Collections (ArrayList)",
-    "question": "Which ArrayList method removes all elements from the list?",
-    "code": "",
-    "options": [
-      "removeAll()",
-      "clear()",
-      "delete()",
-      "reset()"
-    ],
-    "answerIndex": 1,
-    "explanation": "list.clear() removes all elements from an ArrayList, resetting its size to 0."
-  },
-  {
-    "id": "mcq_54",
-    "topic": "Collections (HashSet)",
-    "question": "What is the result of adding duplicate elements to a HashSet?",
-    "code": "Set<String> set = new HashSet<>();\nset.add(\"A\");\nboolean b = set.add(\"A\");",
-    "options": [
-      "b is true and set size is 2",
-      "b is false and set ignores the duplicate 'A'",
-      "Throws DuplicateElementException",
-      "Compilation Error"
-    ],
-    "answerIndex": 1,
-    "explanation": "HashSet rejects duplicates. set.add() returns false when adding an element already present in the set."
-  },
-  {
-    "id": "mcq_55",
-    "topic": "Collections (TreeSet)",
-    "question": "In what order does a TreeSet store integer elements by default?",
-    "code": "",
-    "options": [
-      "Insertion order",
-      "Ascending natural sorted order",
-      "Descending sorted order",
-      "Random hash order"
-    ],
-    "answerIndex": 1,
-    "explanation": "TreeSet stores elements in ascending natural sorted order using Comparable or Red-Black Tree implementation."
-  },
-  {
-    "id": "mcq_56",
-    "topic": "File & Stream I/O",
-    "question": "Which method of BufferedReader reads an entire line of text until '\\n'?",
-    "code": "",
-    "options": [
-      "read()",
-      "readLine()",
-      "getNextLine()",
-      "readString()"
-    ],
-    "answerIndex": 1,
-    "explanation": "readLine() reads a line of text terminated by a linefeed '\\n' or carriage return."
-  },
-  {
-    "id": "mcq_57",
-    "topic": "Strings & Buffer",
-    "question": "What does sb.reverse() do on a StringBuffer object?",
-    "code": "StringBuffer sb = new StringBuffer(\"Java\");\nsb.reverse();",
-    "options": [
-      "Reverses the character sequence in-place in the StringBuffer",
-      "Returns a reversed String without modifying sb",
-      "Throws UnsupportedOperationException",
-      "Creates a copy of sb"
-    ],
-    "answerIndex": 0,
-    "explanation": "StringBuffer.reverse() mutates the buffer in-place, reversing the order of characters."
-  },
-  {
-    "id": "mcq_58",
-    "topic": "Exceptions & Error Handling",
-    "question": "Which keyword is used in a method signature to declare that the method might throw a checked exception?",
-    "code": "",
-    "options": [
-      "throw",
-      "throws",
-      "catch",
-      "try"
-    ],
-    "answerIndex": 1,
-    "explanation": "The 'throws' keyword is used in method signatures to declare checked exceptions."
-  },
-  {
-    "id": "mcq_59",
-    "topic": "Collections (HashMap)",
-    "question": "What value does map.get(key) return if the key is not present in the HashMap?",
-    "code": "",
-    "options": [
-      "0",
-      "null",
-      "KeyNotFoundException",
-      "false"
-    ],
-    "answerIndex": 1,
-    "explanation": "HashMap.get(key) returns null if the map contains no mapping for the key."
-  },
-  {
-    "id": "mcq_60",
-    "topic": "Collections (LinkedList)",
-    "question": "Which interface does LinkedList implement that allows it to function as a FIFO queue?",
-    "code": "",
-    "options": [
-      "Queue / Deque",
-      "SortedSet",
-      "Map",
-      "Tree"
-    ],
-    "answerIndex": 0,
-    "explanation": "LinkedList implements Deque (and Queue), allowing it to offer push/pop/poll FIFO operations."
-  },
-  {
-    "id": "mcq_61",
-    "topic": "Exceptions & Error Handling",
-    "question": "What is the base superclass of all Exception and Error classes in Java?",
-    "code": "",
-    "options": [
-      "Exception",
-      "Throwable",
-      "Object",
-      "RuntimeException"
-    ],
-    "answerIndex": 1,
-    "explanation": "java.lang.Throwable is the superclass of all errors and exceptions in the Java language."
-  },
-  {
-    "id": "mcq_62",
-    "topic": "Strings & StringBuilder",
-    "question": "Why is StringBuilder faster than StringBuffer?",
-    "code": "",
-    "options": [
-      "StringBuilder methods are not synchronized",
-      "StringBuilder uses native C++ code",
-      "StringBuffer is immutable",
-      "StringBuilder allocates 1MB of memory"
-    ],
-    "answerIndex": 0,
-    "explanation": "StringBuilder omits thread synchronization, making it significantly faster for single-threaded tasks."
-  },
-  {
-    "id": "mcq_63",
-    "topic": "File & Stream I/O",
-    "question": "Which class is used for reading raw byte streams from a file in Java?",
-    "code": "",
-    "options": [
-      "FileInputStream",
-      "FileReader",
-      "BufferedReader",
-      "PrintWriter"
-    ],
-    "answerIndex": 0,
-    "explanation": "FileInputStream reads streams of raw bytes (like images, binary data, or text files)."
-  },
-  {
-    "id": "mcq_64",
-    "topic": "Collections (ArrayList)",
-    "question": "What is the time complexity of searching an element by value in an unsorted ArrayList?",
-    "code": "",
-    "options": [
-      "O(1)",
-      "O(N)",
-      "O(log N)",
-      "O(N^2)"
-    ],
-    "answerIndex": 1,
-    "explanation": "Searching by value requires traversing the array elements linearly, giving O(N) complexity."
-  },
-  {
-    "id": "mcq_65",
-    "topic": "Collections (TreeSet)",
-    "question": "Which method returns the portion of a TreeSet whose elements are strictly less than K?",
-    "code": "",
-    "options": [
-      "headSet(K)",
-      "tailSet(K)",
-      "subSet(K)",
-      "lowerSet(K)"
-    ],
-    "answerIndex": 0,
-    "explanation": "treeSet.headSet(K) returns a view of the portion of this set whose elements are strictly less than K."
-  },
-  {
-    "id": "mcq_66",
-    "topic": "Exceptions & Error Handling",
-    "question": "What happens if a try block executes successfully without throwing any exception?",
-    "code": "",
-    "options": [
-      "Catch blocks are skipped, and the finally block (if present) executes",
-      "Catch blocks execute after finally block",
-      "Compilation Error",
-      "Program halts"
-    ],
-    "answerIndex": 0,
-    "explanation": "If no exception occurs in try, catch blocks are skipped, and control proceeds to the finally block."
-  },
-  {
-    "id": "mcq_67",
-    "topic": "Strings & Buffer",
-    "question": "What is the output of sb.append(\"Java\").append(17) on a StringBuilder?",
-    "code": "StringBuilder sb = new StringBuilder();\nsb.append(\"Java\").append(17);",
-    "options": [
-      "Java17",
-      "Java 17",
-      "Java+17",
-      "Compilation Error"
-    ],
-    "answerIndex": 0,
-    "explanation": "StringBuilder.append() method chaining concatenates strings and primitive types to produce 'Java17'."
-  },
-  {
-    "id": "mcq_68",
-    "topic": "Collections (HashSet)",
-    "question": "Can a HashSet store a 'null' element?",
-    "code": "",
-    "options": [
-      "Yes, a HashSet permits a single null element",
-      "No, adding null throws NullPointerException",
-      "Yes, up to 16 null elements",
-      "Only if instantiated with a Comparator"
-    ],
-    "answerIndex": 0,
-    "explanation": "HashSet permits at most one null element because it uses hash buckets."
-  },
-  {
-    "id": "mcq_69",
-    "topic": "Exceptions & Error Handling",
-    "question": "Which of the following is an unchecked (RuntimeException) exception in Java?",
-    "code": "",
-    "options": [
-      "NullPointerException",
-      "IOException",
-      "SQLException",
-      "FileNotFoundException"
-    ],
-    "answerIndex": 0,
-    "explanation": "NullPointerException is a subclass of RuntimeException (unchecked), whereas IOException and SQLException are checked exceptions."
-  },
-  {
-    "id": "mcq_70",
-    "topic": "File & Stream I/O",
-    "question": "Which method flushes the output stream buffer to write any buffered bytes to the underlying file?",
-    "code": "",
-    "options": [
-      "flush()",
-      "close()",
-      "sync()",
-      "writeBuffer()"
-    ],
-    "answerIndex": 0,
-    "explanation": "flush() forces any buffered output bytes to be written out to the underlying stream."
-  },
-  {
-    "id": "mcq_71",
-    "topic": "Collections (ArrayList)",
-    "question": "Which method replaces the element at a specific index in an ArrayList?",
-    "code": "List<String> list = new ArrayList<>(Arrays.asList(\"A\", \"B\", \"C\"));\nlist.set(1, \"X\");",
-    "options": [
-      "set(1, \"X\")",
-      "replace(1, \"X\")",
-      "add(1, \"X\")",
-      "put(1, \"X\")"
-    ],
-    "answerIndex": 0,
-    "explanation": "list.set(index, element) replaces the element at the specified position with the new element."
-  },
-  {
-    "id": "mcq_72",
-    "topic": "Collections (TreeSet)",
-    "question": "What is the time complexity of add() and contains() in a TreeSet?",
-    "code": "",
-    "options": [
-      "O(log N)",
-      "O(1)",
-      "O(N)",
-      "O(N log N)"
-    ],
-    "answerIndex": 0,
-    "explanation": "TreeSet is backed by a Red-Black Tree, guaranteeing O(log N) time for basic operations."
-  },
-  {
-    "id": "mcq_73",
-    "topic": "Exceptions & Error Handling",
-    "question": "What is the purpose of custom exception classes in Java?",
-    "code": "class InvalidBalanceException extends Exception { ... }",
-    "options": [
-      "To represent application-specific error scenarios with custom messages and handling",
-      "To improve JVM runtime execution speed",
-      "To bypass try-catch blocks",
-      "To replace standard Java data structures"
-    ],
-    "answerIndex": 0,
-    "explanation": "Custom exceptions allow developers to define domain-specific error conditions clearly."
-  },
-  {
-    "id": "mcq_74",
-    "topic": "Strings & Buffer",
-    "question": "Which method of String converts all characters to lowercase?",
-    "code": "",
-    "options": [
-      "toLowerCase()",
-      "toLower()",
-      "convertLower()",
-      "caseLower()"
-    ],
-    "answerIndex": 0,
-    "explanation": "str.toLowerCase() returns a new String with all characters converted to lower case."
-  },
-  {
-    "id": "mcq_75",
-    "topic": "Collections (HashMap)",
-    "question": "What happens when two distinct keys produce the exact same hashCode() in a HashMap?",
-    "code": "",
-    "options": [
-      "A hash collision occurs; keys are stored in a linked list or red-black tree node within the bucket",
-      "The second key overwrites the first key immediately",
-      "Throws HashCollisionException",
-      "The HashMap crashes"
-    ],
-    "answerIndex": 0,
-    "explanation": "HashMap handles hash collisions by chaining entries in a linked list (or tree bin if bucket size exceeds threshold)."
-  },
-  {
-    "id": "mcq_76",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which of the following is NOT a fundamental principle of OOP?",
-    "code": "",
-    "options": [
-      "Encapsulation",
-      "Inheritance",
-      "Polymorphism",
-      "Compilation"
-    ],
-    "answerIndex": 3,
-    "explanation": "Correct answer is option (D): Compilation."
-  },
-  {
-    "id": "mcq_77",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which keyword is used to inherit a class in Java?",
+    "topic": "Assignment 11",
+    "title": "Inheritance Keyword in Java",
+    "question": "Which keyword does a subclass use to inherit fields and methods from a superclass in Java?",
     "code": "",
     "options": [
       "implements",
@@ -1075,818 +42,1176 @@
       "super"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): extends."
+    "explanation": "Verified TestPad Answer: extends"
   },
   {
-    "id": "mcq_78",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which keyword is used to implement an interface?",
+    "id": "mcq_4",
+    "topic": "Assignment 11",
+    "title": "Invoking Superclass Constructor",
+    "question": "Which statement is used inside a subclass constructor to explicitly invoke a constructor of its immediate superclass?",
     "code": "",
     "options": [
-      "extends",
-      "interface",
-      "implements",
-      "inherit"
+      "super();",
+      "this();",
+      "parent();",
+      "base();"
     ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): implements."
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: super();"
   },
   {
-    "id": "mcq_79",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which concept allows the same method name to have different parameters?",
+    "id": "mcq_5",
+    "topic": "Assignment 11",
+    "title": "Method Overriding Principle",
+    "question": "What is required for a subclass method to successfully override a method of its superclass?",
     "code": "",
     "options": [
-      "Method overriding",
-      "Method overloading",
-      "Encapsulation",
-      "Abstraction"
+      "It must have the exact same method name, return type (or covariant), and parameter list",
+      "It must have a different parameter count",
+      "It must be declared with the private access modifier",
+      "It must be declared as static in the subclass"
     ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): Method overloading."
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: It must have the exact same method name, return type (or covariant), and parameter list"
   },
   {
-    "id": "mcq_80",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which of the following is an example of runtime polymorphism?",
-    "code": "",
-    "options": [
-      "Method overloading",
-      "Constructor overloading",
-      "Method overriding",
-      "Variable declaration"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Method overriding."
-  },
-  {
-    "id": "mcq_81",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which keyword is used to refer to the current object?",
-    "code": "",
-    "options": [
-      "super",
-      "this",
-      "current",
-      "self"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): this."
-  },
-  {
-    "id": "mcq_82",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which keyword is used to access members of the parent class?",
-    "code": "",
-    "options": [
-      "parent",
-      "base",
-      "super",
-      "this"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): super."
-  },
-  {
-    "id": "mcq_83",
-    "topic": "OOPs Principles & Basics",
-    "question": "What happens when a class is declared as final?",
-    "code": "",
-    "options": [
-      "It cannot have objects",
-      "It cannot be inherited",
-      "It cannot have methods",
-      "It cannot have variables"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): It cannot be inherited."
-  },
-  {
-    "id": "mcq_84",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which access modifier provides the highest level of restriction?",
+    "id": "mcq_6",
+    "topic": "Assignment 11",
+    "title": "Most Restrictive Access Modifier",
+    "question": "Which access modifier provides the highest level of restriction, making members accessible only within the declared class?",
     "code": "",
     "options": [
       "public",
       "protected",
-      "Default",
+      "default (package-private)",
       "private"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer is option (D): private."
+    "explanation": "Verified TestPad Answer: private"
   },
   {
-    "id": "mcq_85",
-    "topic": "OOPs Principles & Basics",
-    "question": "Which OOP concept hides internal implementation details from the user?",
+    "id": "mcq_7",
+    "topic": "Assignment 11",
+    "title": "Multiple Inheritance with Classes in Java",
+    "question": "Why does Java not support multiple inheritance with classes (a class extending multiple classes)?",
     "code": "",
     "options": [
-      "Inheritance",
-      "Polymorphism",
-      "Abstraction",
-      "Overloading"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Abstraction."
-  },
-  {
-    "id": "mcq_86",
-    "topic": "Constructors & Methods",
-    "question": "Which statement about constructors is TRUE?",
-    "code": "",
-    "options": [
-      "A constructor must have a return type",
-      "A constructor has the same name as the class",
-      "A constructor must be static",
-      "A constructor can be inherited"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): A constructor has the same name as the class."
-  },
-  {
-    "id": "mcq_87",
-    "topic": "Constructors & Methods",
-    "question": "What is the return type of a constructor?",
-    "code": "",
-    "options": [
-      "void",
-      "int",
-      "Class type",
-      "No return type"
-    ],
-    "answerIndex": 3,
-    "explanation": "Correct answer is option (D): No return type."
-  },
-  {
-    "id": "mcq_88",
-    "topic": "Constructors & Methods",
-    "question": "If no constructor is explicitly defined, Java provides:",
-    "code": "",
-    "options": [
-      "Parameterized constructor",
-      "Copy constructor",
-      "Default constructor",
-      "Static constructor"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Default constructor."
-  },
-  {
-    "id": "mcq_89",
-    "topic": "Constructors & Methods",
-    "question": "Can constructors be overloaded in Java?",
-    "code": "",
-    "options": [
-      "Yes",
-      "No",
-      "Only in abstract classes",
-      "Only in interfaces"
+      "To avoid method collision ambiguity, commonly known as the Diamond Problem",
+      "Because Java does not allow more than one constructor in a class",
+      "Because subclasses cannot have instance variables",
+      "Because Java compilers cannot process multiple source files"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): Yes."
+    "explanation": "Verified TestPad Answer: To avoid method collision ambiguity, commonly known as the Diamond Problem"
   },
   {
-    "id": "mcq_90",
-    "topic": "Constructors & Methods",
-    "question": "Which keyword prevents a method from being overridden?",
-    "code": "",
-    "options": [
-      "static",
-      "private",
-      "final",
-      "protected"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): final."
-  },
-  {
-    "id": "mcq_91",
-    "topic": "Constructors & Methods",
-    "question": "Which of the following supports multiple inheritance of type in Java?",
-    "code": "",
-    "options": [
-      "Classes",
-      "Abstract classes",
-      "Interfaces",
-      "Constructors"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Interfaces."
-  },
-  {
-    "id": "mcq_92",
-    "topic": "Constructors & Methods",
-    "question": "Which keyword is used to create an object in Java?",
+    "id": "mcq_8",
+    "topic": "Assignment 11",
+    "title": "Object Instantiation in Java",
+    "question": "Which keyword is used to create and allocate memory for a new object of a class in Java?",
     "code": "",
     "options": [
       "class",
-      "object",
       "new",
+      "malloc",
       "create"
     ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): new."
-  },
-  {
-    "id": "mcq_93",
-    "topic": "Constructors & Methods",
-    "question": "Which statement is TRUE about an abstract class?",
-    "code": "",
-    "options": [
-      "It cannot contain concrete methods",
-      "It cannot have constructors",
-      "It can contain abstract and non-abstract methods",
-      "It must be final"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): It can contain abstract and non-abstract methods."
-  },
-  {
-    "id": "mcq_94",
-    "topic": "Constructors & Methods",
-    "question": "Can an abstract class be instantiated directly?",
-    "code": "",
-    "options": [
-      "Yes",
-      "No",
-      "Only using new",
-      "Only if it has a constructor"
-    ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): No."
+    "explanation": "Verified TestPad Answer: new"
   },
   {
-    "id": "mcq_95",
-    "topic": "Constructors & Methods",
-    "question": "Which concept combines data and methods into a single unit?",
+    "id": "mcq_9",
+    "topic": "Assignment 11",
+    "title": "Role of the this Keyword",
+    "question": "What is the primary role of the 'this' keyword inside an instance method in Java?",
     "code": "",
     "options": [
-      "Abstraction",
-      "Encapsulation",
-      "Inheritance",
-      "Polymorphism"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): Encapsulation."
-  },
-  {
-    "id": "mcq_96",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which keyword is used to handle an exception?",
-    "code": "",
-    "options": [
-      "catch",
-      "throw",
-      "throws",
-      "error"
+      "It refers to the current invoking object instance",
+      "It refers to the parent superclass instance",
+      "It terminates the current method execution",
+      "It creates a new thread for the class"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): catch."
+    "explanation": "Verified TestPad Answer: It refers to the current invoking object instance"
   },
   {
-    "id": "mcq_97",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which block is always executed whether an exception occurs or not?",
+    "id": "mcq_10",
+    "topic": "Assignment 11",
+    "title": "Root Class of Java Hierarchy",
+    "question": "Which class sits at the root of the Java class hierarchy as the ultimate superclass of every class?",
     "code": "",
     "options": [
-      "try",
-      "catch",
-      "finally",
-      "throw"
+      "java.lang.System",
+      "java.lang.Class",
+      "java.lang.Object",
+      "java.lang.Root"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer is option (C): finally."
+    "explanation": "Verified TestPad Answer: java.lang.Object"
   },
   {
-    "id": "mcq_98",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which keyword is used to explicitly throw an exception?",
+    "id": "mcq_11",
+    "topic": "Assignment 12",
+    "title": "Array Declaration and Instantiation",
+    "question": "Which of the following is the correct syntax to declare and instantiate an integer array of 5 elements in Java?",
     "code": "",
     "options": [
-      "throws",
-      "throw",
-      "catch",
-      "exception"
+      "int arr = new int[5];",
+      "int[] arr = new int[5];",
+      "int arr[] = new array(5);",
+      "Array<int> arr = new Array<>(5);"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): throw."
+    "explanation": "Verified TestPad Answer: int[] arr = new int[5];"
   },
   {
-    "id": "mcq_99",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which keyword is used to declare exceptions that a method may throw?",
+    "id": "mcq_12",
+    "topic": "Assignment 12",
+    "title": "Array Size Property in Java",
+    "question": "How do you find the total number of elements in an array named 'scores' in Java?",
     "code": "",
     "options": [
-      "throw",
-      "throws",
-      "catch",
-      "finally"
+      "scores.length()",
+      "scores.size()",
+      "scores.length",
+      "scores.count"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: scores.length"
+  },
+  {
+    "id": "mcq_13",
+    "topic": "Assignment 12",
+    "title": "charAt Method of String",
+    "question": "Given String str = \"PROGRAM\"; what is the return value of str.charAt(2)?",
+    "code": "",
+    "options": [
+      "P'",
+      "R'",
+      "O'",
+      "G'"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: O'"
+  },
+  {
+    "id": "mcq_14",
+    "topic": "Assignment 12",
+    "title": "Enhanced for-loop with Arrays",
+    "question": "Which statement correctly demonstrates the enhanced for-loop (for-each) to iterate through an int[] array named 'data'?",
+    "code": "",
+    "options": [
+      "for (int x in data) { }",
+      "for (int x : data) { }",
+      "foreach (int x of data) { }",
+      "for (data : int x) { }"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): throws."
+    "explanation": "Verified TestPad Answer: for (int x : data) { }"
   },
   {
-    "id": "mcq_100",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which of the following is a checked exception?",
+    "id": "mcq_15",
+    "topic": "Assignment 12",
+    "title": "Invalid Array Index Access",
+    "question": "What exception is thrown at runtime when a program attempts to access 'arr[10]' on an array of size 10?",
     "code": "",
     "options": [
-      "ArithmeticException",
+      "ArrayOverflowException",
+      "ArrayIndexOutOfBoundsException",
       "NullPointerException",
-      "IOException",
-      "ArrayIndexOutOfBoundsException"
+      "IndexInvalidException"
     ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): IOException."
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: ArrayIndexOutOfBoundsException"
   },
   {
-    "id": "mcq_101",
-    "topic": "Inheritance & Polymorphism",
-    "question": "Which of the following is an unchecked exception?",
+    "id": "mcq_16",
+    "topic": "Assignment 12",
+    "title": "String Constant Pool (SCP)",
+    "question": "Where are string literals (e.g., String s = \"Hello\";) stored to optimize memory by reusing common strings in Java?",
     "code": "",
     "options": [
-      "IOException",
-      "SQLException",
-      "ClassNotFoundException",
+      "Call Stack",
+      "String Constant Pool (SCP) in the heap",
+      "CPU registers",
+      "Permanent disk storage"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: String Constant Pool (SCP) in the heap"
+  },
+  {
+    "id": "mcq_17",
+    "topic": "Assignment 12",
+    "title": "String Immutability Concept",
+    "question": "What does the concept of 'String immutability' mean in Java?",
+    "code": "",
+    "options": [
+      "A String object cannot be assigned to another reference",
+      "Once a String object is created in memory, its character contents cannot be altered",
+      "Strings cannot be concatenated with numbers",
+      "Strings cannot be stored in arrays"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: Once a String object is created in memory, its character contents cannot be altered"
+  },
+  {
+    "id": "mcq_18",
+    "topic": "Assignment 12",
+    "title": "StringBuilder vs StringBuffer",
+    "question": "What is the primary difference between StringBuilder and StringBuffer in Java?",
+    "code": "",
+    "options": [
+      "StringBuilder is non-synchronized and faster, while StringBuffer is synchronized and thread-safe",
+      "StringBuilder is immutable, while StringBuffer is mutable",
+      "StringBuffer cannot store characters",
+      "StringBuilder is only supported in Java 1.0"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: StringBuilder is non-synchronized and faster, while StringBuffer is synchronized and thread-safe"
+  },
+  {
+    "id": "mcq_19",
+    "topic": "Assignment 12",
+    "title": "substring Method Behavior",
+    "question": "Given String s = \"Computer\"; what is the output of s.substring(3, 7)?",
+    "code": "",
+    "options": [
+      "\"pute\"",
+      "\"puter\"",
+      "\"mpu\"",
+      "\"mpute\""
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: \"pute\""
+  },
+  {
+    "id": "mcq_20",
+    "topic": "Assignment 13",
+    "title": "ArithmeticException Example",
+    "question": "What exception is thrown by the JVM when evaluating the integer expression 'int result = 25 / 0;'?",
+    "code": "",
+    "options": [
+      "IllegalArgumentException",
+      "NullPointerException",
+      "NumberFormatException",
       "ArithmeticException"
     ],
     "answerIndex": 3,
-    "explanation": "Correct answer is option (D): ArithmeticException."
+    "explanation": "Verified TestPad Answer: ArithmeticException"
   },
   {
-    "id": "mcq_102",
-    "topic": "Inheritance & Polymorphism",
-    "question": "What exception occurs when an integer is divided by zero?",
+    "id": "mcq_21",
+    "topic": "Assignment 13",
+    "title": "Checked vs Unchecked Exceptions",
+    "question": "Which of the following statements accurately describes a 'checked exception' in Java?",
     "code": "",
     "options": [
-      "IOException",
-      "ArithmeticException",
-      "NumberFormatException",
-      "NullPointerException"
+      "An exception that can only occur on 32-bit JVMs",
+      "An exception derived from Error that cannot be caught",
+      "An exception that occurs only during mathematical operations",
+      "An exception checked at compile-time that must be either caught or declared in the method signature with throws"
     ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): ArithmeticException."
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: An exception checked at compile-time that must be either caught or declared in the method signature with throws"
   },
   {
-    "id": "mcq_103",
-    "topic": "Inheritance & Polymorphism",
-    "question": "What exception occurs when accessing an invalid array index?",
+    "id": "mcq_22",
+    "topic": "Assignment 13",
+    "title": "Custom User-Defined Exception",
+    "question": "How do you create a custom checked exception class named 'InvalidAgeException' in Java?",
     "code": "",
     "options": [
-      "IndexException",
-      "ArrayException",
-      "ArrayIndexOutOfBoundsException",
-      "InvalidIndexException"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): ArrayIndexOutOfBoundsException."
-  },
-  {
-    "id": "mcq_104",
-    "topic": "Inheritance & Polymorphism",
-    "question": "What exception can occur when calling a method using a null object reference?",
-    "code": "",
-    "options": [
-      "NullPointerException",
-      "ArithmeticException",
-      "IOException",
-      "ClassCastException"
+      "By creating a class that extends java.lang.Exception",
+      "By extending java.lang.Thread",
+      "By implementing the Throwable interface directly",
+      "By declaring a class with the keyword 'exception'"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): NullPointerException."
+    "explanation": "Verified TestPad Answer: By creating a class that extends java.lang.Exception"
   },
   {
-    "id": "mcq_105",
-    "topic": "Inheritance & Polymorphism",
-    "question": "What is the superclass of both Exception and Error?",
+    "id": "mcq_23",
+    "topic": "Assignment 13",
+    "title": "NullPointerException Cause",
+    "question": "Under what condition is a NullPointerException thrown in Java?",
     "code": "",
     "options": [
-      "Object",
-      "Throwable",
-      "RuntimeException",
-      "System"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): Throwable."
-  },
-  {
-    "id": "mcq_106",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which statement about Java String objects is correct?",
-    "code": "",
-    "options": [
-      "Strings are mutable",
-      "Strings are immutable",
-      "Strings cannot be compared",
-      "Strings are primitive data types"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): Strings are immutable."
-  },
-  {
-    "id": "mcq_107",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which method is used to compare the contents of two strings?",
-    "code": "",
-    "options": [
-      "==",
-      "compare()",
-      "equals()",
-      "same()"
+      "When dividing an integer by zero",
+      "When an array index exceeds its bounds",
+      "When an application attempts to invoke a method or access an instance variable on a reference that points to null",
+      "When a file does not exist on disk"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer is option (C): equals()."
+    "explanation": "Verified TestPad Answer: When an application attempts to invoke a method or access an instance variable on a reference that points to null"
   },
   {
-    "id": "mcq_108",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "What does == generally compare when used with String objects?",
+    "id": "mcq_24",
+    "topic": "Assignment 13",
+    "title": "Order of Multiple catch Blocks",
+    "question": "When handling multiple exceptions with multiple catch blocks, what rule must be observed regarding inheritance hierarchy?",
     "code": "",
     "options": [
-      "String contents",
-      "String length",
-      "Object references",
-      "Alphabetical order"
+      "Superclass exception types must always appear first",
+      "The order of catch blocks does not matter to the compiler",
+      "Subclass (more specific) exception types must appear before superclass (more general) exception types",
+      "Only one catch block is ever allowed per try block"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Object references."
+    "explanation": "Verified TestPad Answer: Subclass (more specific) exception types must appear before superclass (more general) exception types"
   },
   {
-    "id": "mcq_109",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "What is the output?\nString s = \"Java\";\nSystem.out.println(s.length());",
+    "id": "mcq_25",
+    "topic": "Assignment 13",
+    "title": "Purpose of the finally Block",
+    "question": "What is the primary characteristic of the 'finally' block in a try-catch-finally structure?",
     "code": "",
     "options": [
-      "3",
-      "4",
-      "5",
-      "0"
+      "It executes always, whether an exception is thrown, caught, or not thrown at all",
+      "It executes only if an exception is successfully caught",
+      "It executes only when no exception occurs in the try block",
+      "It executes only once during the entire program run"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: It executes always, whether an exception is thrown, caught, or not thrown at all"
+  },
+  {
+    "id": "mcq_26",
+    "topic": "Assignment 13",
+    "title": "Root Class of Java Exceptions",
+    "question": "Which class is the root superclass of all errors and exceptions in the Java language hierarchy?",
+    "code": "",
+    "options": [
+      "java.lang.Exception",
+      "java.lang.RuntimeException",
+      "java.lang.Throwable",
+      "java.lang.Error"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: java.lang.Throwable"
+  },
+  {
+    "id": "mcq_27",
+    "topic": "Assignment 13",
+    "title": "throw Keyword Usage",
+    "question": "Which keyword is used inside a method body to explicitly create and throw an exception object?",
+    "code": "",
+    "options": [
+      "catch",
+      "throws",
+      "raise",
+      "throw"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: throw"
+  },
+  {
+    "id": "mcq_28",
+    "topic": "Assignment 13",
+    "title": "throws Clause in Method Signature",
+    "question": "Where and how is the 'throws' keyword used in Java?",
+    "code": "",
+    "options": [
+      "Inside the finally block to suppress errors",
+      "In the method declaration signature to indicate that the method may pass an exception to its caller",
+      "Inside the catch block to rethrow an exception",
+      "In the class declaration to import exception libraries"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): 4."
+    "explanation": "Verified TestPad Answer: In the method declaration signature to indicate that the method may pass an exception to its caller"
   },
   {
-    "id": "mcq_110",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which method converts a String to lowercase?",
+    "id": "mcq_29",
+    "topic": "Assignment 13",
+    "title": "Try-with-Resources Feature",
+    "question": "What is the primary benefit of the try-with-resources statement introduced in Java 7?",
     "code": "",
     "options": [
-      "lower()",
-      "toLowerCase()",
-      "lowerCase()",
-      "convertLower()"
+      "It eliminates all runtime exceptions in the program",
+      "It automatically closes resources (that implement java.lang.AutoCloseable) without needing an explicit finally block",
+      "It allows try blocks to be written without parentheses",
+      "It executes catch blocks asynchronously in background threads"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): toLowerCase()."
+    "explanation": "Verified TestPad Answer: It automatically closes resources (that implement java.lang.AutoCloseable) without needing an explicit finally block"
   },
   {
-    "id": "mcq_111",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which method is used to find the character at a particular index?",
+    "id": "mcq_30",
+    "topic": "Assignment 14",
+    "title": "ArrayList vs LinkedList Performance",
+    "question": "Why is ArrayList generally preferred over LinkedList when frequent random read operations (get by index) are performed?",
     "code": "",
     "options": [
-      "getChar()",
-      "charAt()",
-      "characterAt()",
-      "get()"
+      "ArrayList is automatically synchronized across threads",
+      "ArrayList is backed by a contiguous dynamic array, offering constant time O(1) random access",
+      "LinkedList does not allow storing objects",
+      "ArrayList uses less memory than primitive arrays"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): charAt()."
+    "explanation": "Verified TestPad Answer: ArrayList is backed by a contiguous dynamic array, offering constant time O(1) random access"
   },
   {
-    "id": "mcq_112",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "What is the index of the first character in a Java String?",
+    "id": "mcq_31",
+    "topic": "Assignment 14",
+    "title": "Autoboxing in Java Collections",
+    "question": "What is 'autoboxing' when adding a primitive 'int' to a collection like 'List<Integer> list'?",
     "code": "",
     "options": [
-      "0",
-      "1",
+      "Converting a List into an array automatically",
+      "Converting strings into integer numbers",
+      "The automatic conversion of a primitive data type (like int) into its corresponding wrapper object (like Integer) by the compiler",
+      "Packaging multiple collections into a single archive"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: The automatic conversion of a primitive data type (like int) into its corresponding wrapper object (like Integer) by the compiler"
+  },
+  {
+    "id": "mcq_32",
+    "topic": "Assignment 14",
+    "title": "Collection Framework Root Interface",
+    "question": "Which interface serves as the primary root of the collection hierarchy (subdivided into List, Set, and Queue)?",
+    "code": "",
+    "options": [
+      "java.util.Collections",
+      "java.util.Map",
+      "java.util.Collection",
+      "java.util.Array"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: java.util.Collection"
+  },
+  {
+    "id": "mcq_33",
+    "topic": "Assignment 14",
+    "title": "Collections Utility Class Sorting",
+    "question": "Which utility method is used to sort a List of comparable elements in ascending order?",
+    "code": "",
+    "options": [
+      "Arrays.sortList(myList);",
+      "Collections.sort(myList);",
+      "myList.sortCollection();",
+      "Collection.order(myList);"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: Collections.sort(myList);"
+  },
+  {
+    "id": "mcq_34",
+    "topic": "Assignment 14",
+    "title": "HashMap Null Handling",
+    "question": "How does a standard java.util.HashMap handle null keys and null values?",
+    "code": "",
+    "options": [
+      "It throws a NullPointerException if any null key or value is inserted",
+      "It allows multiple null keys but zero null values",
+      "It ignores null entries silently without inserting",
+      "It permits at most one null key and multiple null values"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: It permits at most one null key and multiple null values"
+  },
+  {
+    "id": "mcq_35",
+    "topic": "Assignment 14",
+    "title": "Iterator Interface Methods",
+    "question": "Which method of the java.util.Iterator interface checks if there are more elements left in the collection during iteration?",
+    "code": "",
+    "options": [
+      "hasNext()",
+      "hasMore()",
+      "next()",
+      "isAvailable()"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: hasNext()"
+  },
+  {
+    "id": "mcq_36",
+    "topic": "Assignment 14",
+    "title": "List Interface Characteristics",
+    "question": "Which of the following is a key characteristic of collections implementing the List interface?",
+    "code": "",
+    "options": [
+      "They prohibit duplicate elements entirely",
+      "They sort elements in alphabetical order automatically",
+      "They store data as key-value pairs",
+      "They maintain insertion order and permit duplicate elements"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: They maintain insertion order and permit duplicate elements"
+  },
+  {
+    "id": "mcq_37",
+    "topic": "Assignment 14",
+    "title": "Map Interface Nature",
+    "question": "Why does the Map interface (such as HashMap) not extend java.util.Collection?",
+    "code": "",
+    "options": [
+      "Because Map is an abstract class, not an interface",
+      "Because Map models key-value pair associations rather than a collection of individual elements",
+      "Because Map only stores primitive numbers",
+      "Because Map belongs to java.lang instead of java.util"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: Because Map models key-value pair associations rather than a collection of individual elements"
+  },
+  {
+    "id": "mcq_38",
+    "topic": "Assignment 14",
+    "title": "Set Interface Behavior",
+    "question": "What happens when an attempt is made to add a duplicate element to a HashSet in Java?",
+    "code": "",
+    "options": [
+      "The add() method returns false and the duplicate element is not added",
+      "The existing element is overwritten and array size doubles",
+      "A DuplicateElementException is thrown",
+      "The program halts immediately with a fatal error"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: The add() method returns false and the duplicate element is not added"
+  },
+  {
+    "id": "mcq_39",
+    "topic": "Assignment 14",
+    "title": "TreeSet Sorted Ordering",
+    "question": "How does the TreeSet collection store its unique elements in Java?",
+    "code": "",
+    "options": [
+      "In the exact order elements were inserted",
+      "In reverse order of insertion",
+      "In natural ascending sorted order or according to a custom specified Comparator",
+      "In random order based on thread priority"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: In natural ascending sorted order or according to a custom specified Comparator"
+  },
+  {
+    "id": "mcq_40",
+    "topic": "Assignment 15",
+    "title": "Definition of a Thread",
+    "question": "What is a thread in the Java programming language?",
+    "code": "",
+    "options": [
+      "A compiled class file stored on disk",
+      "A separate physical computer chip on the motherboard",
+      "A lightweight sub-process representing an independent path of execution within a program",
+      "A communication cable used for networking"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: A lightweight sub-process representing an independent path of execution within a program"
+  },
+  {
+    "id": "mcq_41",
+    "topic": "Assignment 15",
+    "title": "Thread Creation by Extending Thread Class",
+    "question": "When creating a thread by extending the java.lang.Thread class, which method must be overridden to define the thread's task?",
+    "code": "",
+    "options": [
+      "execute()",
+      "start()",
+      "init()",
+      "run()"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: run()"
+  },
+  {
+    "id": "mcq_42",
+    "topic": "Assignment 15",
+    "title": "Thread Creation via Runnable Interface",
+    "question": "Why is implementing the java.lang.Runnable interface generally preferred over extending the Thread class?",
+    "code": "",
+    "options": [
+      "Because Runnable threads run twice as fast as Thread objects",
+      "Because Java does not support multiple class inheritance, so implementing Runnable leaves the class free to extend another class",
+      "Because classes implementing Runnable cannot throw exceptions",
+      "Because Runnable does not require memory allocation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: Because Java does not support multiple class inheritance, so implementing Runnable leaves the class free to extend another class"
+  },
+  {
+    "id": "mcq_43",
+    "topic": "Assignment 15",
+    "title": "Thread Priority Range in Java",
+    "question": "What is the valid numerical range of thread priorities in Java, and what is the default normal priority?",
+    "code": "",
+    "options": [
+      "Priority range is 0 to 100, with default 50",
+      "Priority range is -5 to +5, with default 0",
+      "Priority range is 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY), with default 5 (NORM_PRIORITY)",
+      "Priority range is 1 to 5, with default 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: Priority range is 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY), with default 5 (NORM_PRIORITY)"
+  },
+  {
+    "id": "mcq_44",
+    "topic": "Assignment 15",
+    "title": "Thread.sleep() Method Behavior",
+    "question": "What does the 'Thread.sleep(1000);' method call do, and which checked exception must be handled?",
+    "code": "",
+    "options": [
+      "It pauses the execution of the current thread for 1000 milliseconds and requires handling InterruptedException",
+      "It permanently stops the thread and throws ThreadDeathError",
+      "It restarts the computer after 1 second",
+      "It puts all background threads into hibernation without throwing any exception"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: It pauses the execution of the current thread for 1000 milliseconds and requires handling InterruptedException"
+  },
+  {
+    "id": "mcq_45",
+    "topic": "Assignment 16",
+    "title": "Bounded Wildcards in Generics",
+    "question": "What types are accepted by the upper-bounded wildcard 'List<? extends Number>'?",
+    "code": "",
+    "options": [
+      "Only objects of type Object",
+      "Any type that is a superclass of Number",
+      "List of Number or any subclass of Number (such as Integer, Double, Float)",
+      "Only String and Character objects"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: List of Number or any subclass of Number (such as Integer, Double, Float)"
+  },
+  {
+    "id": "mcq_46",
+    "topic": "Assignment 16",
+    "title": "BufferedReader readLine() Method",
+    "question": "What does the 'readLine()' method of java.io.BufferedReader return when it reaches the end of the file (EOF)?",
+    "code": "",
+    "options": [
       "-1",
-      "Depends on the String"
+      "An empty string (\"\")",
+      "null",
+      "EOFException"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: null"
+  },
+  {
+    "id": "mcq_47",
+    "topic": "Assignment 16",
+    "title": "Byte Streams vs Character Streams",
+    "question": "What is the key distinction between Byte Streams and Character Streams in Java I/O?",
+    "code": "",
+    "options": [
+      "Character streams are deprecated and replaced by Byte streams",
+      "Byte streams only work on network sockets, while Character streams only work on hard drives",
+      "Byte streams cannot read binary data like images or audio",
+      "Byte streams (InputStream/OutputStream) process raw 8-bit bytes, while Character streams (Reader/Writer) process 16-bit Unicode characters"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: Byte streams (InputStream/OutputStream) process raw 8-bit bytes, while Character streams (Reader/Writer) process 16-bit Unicode characters"
+  },
+  {
+    "id": "mcq_48",
+    "topic": "Assignment 16",
+    "title": "Closing I/O Streams Importance",
+    "question": "Why is it essential to close I/O streams after completing read or write operations?",
+    "code": "",
+    "options": [
+      "To delete the source file from the hard disk",
+      "To flush buffered data and release underlying operating system file handles and resources",
+      "To reset JVM heap memory back to zero",
+      "Because the compiler deletes the code if not closed"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: To flush buffered data and release underlying operating system file handles and resources"
+  },
+  {
+    "id": "mcq_49",
+    "topic": "Assignment 16",
+    "title": "Diamond Operator in Java 7+",
+    "question": "What does the diamond operator '<>' represent in 'List<String> list = new ArrayList<>();'?",
+    "code": "",
+    "options": [
+      "A pointer dereferencing operator",
+      "An empty generic list that cannot hold items",
+      "A syntax error in Java 7 and later",
+      "Type inference, allowing the compiler to automatically infer the type arguments from the context"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: Type inference, allowing the compiler to automatically infer the type arguments from the context"
+  },
+  {
+    "id": "mcq_50",
+    "topic": "Assignment 16",
+    "title": "FileWriter Append Mode",
+    "question": "How do you open an existing file named 'log.txt' to append new data rather than overwriting it using FileWriter?",
+    "code": "",
+    "options": [
+      "new FileWriter(\"log.txt\", true);",
+      "new FileWriter(\"log.txt\", \"append\");",
+      "new FileWriter(\"log.txt\", false);",
+      "new FileWriter(\"log.txt\").appendOnly();"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): 0."
+    "explanation": "Verified TestPad Answer: new FileWriter(\"log.txt\", true);"
   },
   {
-    "id": "mcq_113",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which method is used to check whether a String contains a particular sequence?",
+    "id": "mcq_51",
+    "topic": "Assignment 16",
+    "title": "Generic Class Declaration Syntax",
+    "question": "Which of the following is the correct syntax for declaring a generic class named 'Container' with a type parameter 'T'?",
     "code": "",
     "options": [
-      "contains()",
-      "has()",
-      "search()",
-      "exists()"
+      "public class Container(T) { }",
+      "public class Container<T> { }",
+      "public generic class Container<T> { }",
+      "public class Container[T] { }"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: public class Container<T> { }"
+  },
+  {
+    "id": "mcq_52",
+    "topic": "Assignment 16",
+    "title": "java.io.File Class Purpose",
+    "question": "What does an instance of the java.io.File class represent in Java?",
+    "code": "",
+    "options": [
+      "The actual character content stream inside a file",
+      "An abstract representation of file and directory pathnames on the filesystem",
+      "A temporary RAM buffer only",
+      "A compiled byte code executor"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: An abstract representation of file and directory pathnames on the filesystem"
+  },
+  {
+    "id": "mcq_53",
+    "topic": "Assignment 16",
+    "title": "Primary Purpose of Generics",
+    "question": "What is the primary motivation for introducing Generics in Java?",
+    "code": "",
+    "options": [
+      "To allow programs to run without an installed JVM",
+      "To compress class files to reduce hard disk usage",
+      "To enforce compile-time type safety and eliminate the need for explicit type casting",
+      "To enable multiple inheritance for abstract classes"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: To enforce compile-time type safety and eliminate the need for explicit type casting"
+  },
+  {
+    "id": "mcq_54",
+    "topic": "Assignment 16",
+    "title": "Type Erasure Concept",
+    "question": "What is 'Type Erasure' in Java Generics?",
+    "code": "",
+    "options": [
+      "The process where the Java compiler removes all generic type metadata during compilation to maintain backwards compatibility with older JVMs",
+      "A runtime error when converting strings to integers",
+      "Deleting unused class files from memory during garbage collection",
+      "A security feature that hides source code from users"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): contains()."
+    "explanation": "Verified TestPad Answer: The process where the Java compiler removes all generic type metadata during compilation to maintain backwards compatibility with older JVMs"
   },
   {
-    "id": "mcq_114",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which of the following is mutable?",
+    "id": "mcq_55",
+    "topic": "Assignment 17",
+    "title": "Establishing Connection with DriverManager",
+    "question": "Which method of java.sql.DriverManager is used to establish a physical connection to a database?",
     "code": "",
     "options": [
-      "String",
-      "StringBuffer",
-      "Both String and StringBuffer",
-      "None"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): StringBuffer."
-  },
-  {
-    "id": "mcq_115",
-    "topic": "Abstract Classes & Interfaces",
-    "question": "Which class is generally preferred when thread safety is NOT required and frequent String modifications are performed?",
-    "code": "",
-    "options": [
-      "String",
-      "StringBuffer",
-      "StringBuilder",
-      "Character"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): StringBuilder."
-  },
-  {
-    "id": "mcq_116",
-    "topic": "Packages & Exception Handling",
-    "question": "Which is synchronized and therefore generally thread-safe?",
-    "code": "",
-    "options": [
-      "String",
-      "StringBuilder",
-      "StringBuffer",
-      "StringTokenizer"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): StringBuffer."
-  },
-  {
-    "id": "mcq_117",
-    "topic": "Packages & Exception Handling",
-    "question": "Which method is commonly used to add data at the end of a StringBuilder?",
-    "code": "",
-    "options": [
-      "add()",
-      "append()",
-      "insert()",
-      "concat()"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): append()."
-  },
-  {
-    "id": "mcq_118",
-    "topic": "Packages & Exception Handling",
-    "question": "What is the main difference between String and StringBuilder?",
-    "code": "",
-    "options": [
-      "String is mutable, StringBuilder is immutable",
-      "String is immutable, StringBuilder is mutable",
-      "Both are immutable",
-      "Both are primitive"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): String is immutable, StringBuilder is mutable."
-  },
-  {
-    "id": "mcq_119",
-    "topic": "Packages & Exception Handling",
-    "question": "Which interface represents an ordered collection that can contain duplicate elements?",
-    "code": "",
-    "options": [
-      "Set",
-      "List",
-      "Map",
-      "Queue"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): List."
-  },
-  {
-    "id": "mcq_120",
-    "topic": "Packages & Exception Handling",
-    "question": "Which collection does NOT allow duplicate elements?",
-    "code": "",
-    "options": [
-      "ArrayList",
-      "LinkedList",
-      "HashSet",
-      "Vector"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): HashSet."
-  },
-  {
-    "id": "mcq_121",
-    "topic": "Packages & Exception Handling",
-    "question": "Which collection stores elements in key-value pairs?",
-    "code": "",
-    "options": [
-      "List",
-      "Set",
-      "Map",
-      "Queue"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Map."
-  },
-  {
-    "id": "mcq_122",
-    "topic": "Packages & Exception Handling",
-    "question": "Which collection generally maintains insertion order while allowing duplicates?",
-    "code": "",
-    "options": [
-      "HashSet",
-      "ArrayList",
-      "TreeSet",
-      "HashMap"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): ArrayList."
-  },
-  {
-    "id": "mcq_123",
-    "topic": "Packages & Exception Handling",
-    "question": "Which collection stores unique elements in sorted order?",
-    "code": "",
-    "options": [
-      "HashSet",
-      "ArrayList",
-      "TreeSet",
-      "LinkedList"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): TreeSet."
-  },
-  {
-    "id": "mcq_124",
-    "topic": "Packages & Exception Handling",
-    "question": "Which method is used to add an element to an ArrayList?",
-    "code": "",
-    "options": [
-      "insert()",
-      "add()",
-      "put()",
-      "push()"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): add()."
-  },
-  {
-    "id": "mcq_125",
-    "topic": "Packages & Exception Handling",
-    "question": "Which statement about HashMap is TRUE?",
-    "code": "",
-    "options": [
-      "It stores only values",
-      "It stores key-value pairs",
-      "It does not allow any null values",
-      "It automatically sorts keys"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): It stores key-value pairs."
-  },
-  {
-    "id": "mcq_126",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which package contains classes for file handling in Java?",
-    "code": "",
-    "options": [
-      "java.util",
-      "java.io",
-      "java.file",
-      "java.system"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): java.io."
-  },
-  {
-    "id": "mcq_127",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which class is used to represent a file or directory path in Java?",
-    "code": "",
-    "options": [
-      "File",
-      "FileReader",
-      "FileWriter",
-      "PathReader"
+      "DriverManager.getConnection(url, username, password);",
+      "DriverManager.openSession(url, username, password);",
+      "DriverManager.connect(url);",
+      "DriverManager.createConnection(url);"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): File."
+    "explanation": "Verified TestPad Answer: DriverManager.getConnection(url, username, password);"
   },
   {
-    "id": "mcq_128",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which class is commonly used to read character data from a file?",
+    "id": "mcq_56",
+    "topic": "Assignment 17",
+    "title": "Loading Database Driver Class",
+    "question": "Which method is conventionally used to dynamically load and register a JDBC driver class into memory?",
     "code": "",
     "options": [
-      "FileWriter",
-      "FileReader",
-      "FileInputStream",
-      "BufferedWriter"
+      "DriverManager.loadDriver(\"driver.class.name\");",
+      "Class.forName(\"driver.class.name\");",
+      "Driver.register(\"driver.class.name\");",
+      "System.load(\"driver.class.name\");"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): FileReader."
+    "explanation": "Verified TestPad Answer: Class.forName(\"driver.class.name\");"
   },
   {
-    "id": "mcq_129",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which class is used to write character data to a file?",
+    "id": "mcq_57",
+    "topic": "Assignment 17",
+    "title": "Navigating ResultSet with next()",
+    "question": "What is the function of the 'rs.next()' method when processing a java.sql.ResultSet?",
     "code": "",
     "options": [
-      "FileReader",
-      "FileWriter",
-      "FileInputStream",
-      "ScannerReader"
+      "Deletes the current row from the database",
+      "Moves the cursor forward one row from its current position and returns true if a valid row exists",
+      "Sorts the result set by the first column",
+      "Closes the current database result set"
     ],
     "answerIndex": 1,
-    "explanation": "Correct answer is option (B): FileWriter."
+    "explanation": "Verified TestPad Answer: Moves the cursor forward one row from its current position and returns true if a valid row exists"
   },
   {
-    "id": "mcq_130",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which exception is commonly associated with file input/output operations?",
+    "id": "mcq_58",
+    "topic": "Assignment 17",
+    "title": "Parameter Placeholder in PreparedStatement",
+    "question": "Which symbol is used as a placeholder for parameter values in a PreparedStatement query (e.g., SELECT * FROM users WHERE id = ?)?",
     "code": "",
     "options": [
-      "ArithmeticException",
-      "IOException",
+      ":param",
+      "? (Question mark)",
+      "# (Hash symbol)",
+      "% (Percent sign)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: ? (Question mark)"
+  },
+  {
+    "id": "mcq_59",
+    "topic": "Assignment 17",
+    "title": "PreparedStatement over Statement Advantage",
+    "question": "Why is PreparedStatement preferred over Statement when executing parameterized SQL queries?",
+    "code": "",
+    "options": [
+      "PreparedStatement does not require a database connection",
+      "PreparedStatement executes exclusively in offline mode",
+      "PreparedStatement can only be used for table creation",
+      "PreparedStatement pre-compiles the query and protects against SQL Injection attacks"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: PreparedStatement pre-compiles the query and protects against SQL Injection attacks"
+  },
+  {
+    "id": "mcq_60",
+    "topic": "Assignment 17",
+    "title": "Standard JDBC URL Syntax",
+    "question": "All standard JDBC connection URLs must start with which protocol prefix?",
+    "code": "",
+    "options": [
+      "http://<subprotocol>:<port>",
+      "sql:<subprotocol>:<database>",
+      "jdbc:<subprotocol>:<subname>",
+      "dbconnect:<subprotocol>:<url>"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: jdbc:<subprotocol>:<subname>"
+  },
+  {
+    "id": "mcq_61",
+    "topic": "Assignment 17",
+    "title": "Standard Steps in JDBC Execution",
+    "question": "What is the standard chronological sequence of steps to query a database using JDBC?",
+    "code": "",
+    "options": [
+      "Execute Query -> Load Driver -> Establish Connection -> Close Connection",
+      "Process ResultSet -> Create Statement -> Load Driver -> Establish Connection",
+      "Establish Connection -> Close Connection -> Load Driver -> Execute Query",
+      "Load Driver -> Establish Connection -> Create Statement -> Execute Query -> Process ResultSet -> Close Connection"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: Load Driver -> Establish Connection -> Create Statement -> Execute Query -> Process ResultSet -> Close Connection"
+  },
+  {
+    "id": "mcq_62",
+    "topic": "Assignment 17",
+    "title": "What is JDBC",
+    "question": "What does the acronym JDBC stand for in Java enterprise programming?",
+    "code": "",
+    "options": [
+      "Java Data Binding Connector",
+      "Java Distributed Bytecode Compiler",
+      "Java Database Connectivity",
+      "Java Direct Binary Control"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: Java Database Connectivity"
+  },
+  {
+    "id": "mcq_63",
+    "topic": "Assignment 18",
+    "title": "Daemon Thread Concept",
+    "question": "What is a 'Daemon Thread' in Java?",
+    "code": "",
+    "options": [
+      "A high-priority thread that cannot be preempted",
+      "A background service thread (like Garbage Collector) that does not prevent the JVM from exiting when all user threads finish",
+      "A thread that cannot use memory",
+      "A thread that causes deliberate security exceptions"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: A background service thread (like Garbage Collector) that does not prevent the JVM from exiting when all user threads finish"
+  },
+  {
+    "id": "mcq_64",
+    "topic": "Assignment 18",
+    "title": "NEW State of a Thread",
+    "question": "In what state is a thread immediately after its Thread object is instantiated using 'new', before start() is called?",
+    "code": "",
+    "options": [
+      "RUNNABLE",
+      "BLOCKED",
+      "WAITING",
+      "NEW"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: NEW"
+  },
+  {
+    "id": "mcq_65",
+    "topic": "Assignment 18",
+    "title": "Role of the join() Method",
+    "question": "What is the purpose of invoking 't1.join();' from within the main thread?",
+    "code": "",
+    "options": [
+      "It links thread t1 with the main thread to run as a single process",
+      "It immediately terminates thread t1",
+      "It increases the priority of thread t1 to maximum",
+      "It causes the main thread to pause and wait until thread t1 completes its execution"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: It causes the main thread to pause and wait until thread t1 completes its execution"
+  },
+  {
+    "id": "mcq_66",
+    "topic": "Assignment 18",
+    "title": "Role of Thread.yield()",
+    "question": "What does invoking 'Thread.yield()' communicate to the thread scheduler?",
+    "code": "",
+    "options": [
+      "It puts the thread into the TERMINATED state",
+      "It terminates the thread immediately",
+      "It provides a hint to the scheduler that the current thread is willing to yield its current use of a processor",
+      "It locks the current processor exclusively for 10 seconds"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: It provides a hint to the scheduler that the current thread is willing to yield its current use of a processor"
+  },
+  {
+    "id": "mcq_67",
+    "topic": "Assignment 18",
+    "title": "RUNNABLE State Meaning",
+    "question": "What does the 'RUNNABLE' state of a thread mean in the Java Virtual Machine?",
+    "code": "",
+    "options": [
+      "The thread has finished its execution and is terminated",
+      "The thread is executing in the JVM or is ready and waiting for CPU operating system allocation",
+      "The thread is suspended due to an unhandled exception",
+      "The thread is waiting indefinitely for an object lock"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: The thread is executing in the JVM or is ready and waiting for CPU operating system allocation"
+  },
+  {
+    "id": "mcq_68",
+    "topic": "Assignment 18",
+    "title": "Setting a Thread as Daemon",
+    "question": "When must the method 'setDaemon(true)' be called on a Thread object?",
+    "code": "",
+    "options": [
+      "Before calling start() on the thread object",
+      "Inside the catch block of an exception",
+      "After the thread has completed its run() method",
+      "At any point during the thread's execution"
+    ],
+    "answerIndex": 0,
+    "explanation": "Verified TestPad Answer: Before calling start() on the thread object"
+  },
+  {
+    "id": "mcq_69",
+    "topic": "Assignment 18",
+    "title": "TERMINATED State Transition",
+    "question": "When does a thread transition into the 'TERMINATED' (dead) state in Java?",
+    "code": "",
+    "options": [
+      "When Thread.sleep() is invoked",
+      "When its run() method finishes naturally or exits abruptly due to an uncaught exception",
+      "When the thread encounters a synchronized block",
+      "When the thread calls wait()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: When its run() method finishes naturally or exits abruptly due to an uncaught exception"
+  },
+  {
+    "id": "mcq_70",
+    "topic": "Assignment 18",
+    "title": "Thread isAlive() Method",
+    "question": "What does the method 'myThread.isAlive()' test in Java?",
+    "code": "",
+    "options": [
+      "Whether the thread has valid CPU clock cycles",
+      "Whether the thread is a daemon thread",
+      "Whether the thread has been started and has not yet completed/terminated",
+      "Whether the thread has thrown a NullPointerException"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: Whether the thread has been started and has not yet completed/terminated"
+  },
+  {
+    "id": "mcq_71",
+    "topic": "Assignment 18",
+    "title": "Thread States in Java",
+    "question": "How many distinct lifecycle states are defined in the java.lang.Thread.State enumeration?",
+    "code": "",
+    "options": [
+      "4 states (READY, RUNNING, SLEEPING, DEAD)",
+      "8 states",
+      "6 states (NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED)",
+      "3 states (START, RUN, STOP)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: 6 states (NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED)"
+  },
+  {
+    "id": "mcq_72",
+    "topic": "Assignment 19",
+    "title": "Critical Section Definition",
+    "question": "What is a 'critical section' in a multithreaded program?",
+    "code": "",
+    "options": [
+      "The main method where execution begins",
+      "A method that contains syntax errors",
+      "The memory area where the JVM binary resides",
+      "A section of code that accesses shared mutable resources and must not be concurrently executed by more than one thread"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: A section of code that accesses shared mutable resources and must not be concurrently executed by more than one thread"
+  },
+  {
+    "id": "mcq_73",
+    "topic": "Assignment 19",
+    "title": "Deadlock Definition",
+    "question": "What is a 'deadlock' in a multithreaded Java application?",
+    "code": "",
+    "options": [
+      "A condition where a thread executes indefinitely in an infinite loop",
+      "A crash caused by memory exhaustion",
+      "A thread that terminates before the main thread starts",
+      "A condition where two or more threads are permanently blocked, each waiting for a lock held by the other"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: A condition where two or more threads are permanently blocked, each waiting for a lock held by the other"
+  },
+  {
+    "id": "mcq_74",
+    "topic": "Assignment 19",
+    "title": "Intrinsic Lock (Monitor) Concept",
+    "question": "In Java, which entities possess an intrinsic lock (also known as a monitor)?",
+    "code": "",
+    "options": [
+      "Only primitive integer variables",
+      "Every object in Java",
+      "Only classes that implement the Serializable interface",
+      "Only objects of type java.lang.Thread"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: Every object in Java"
+  },
+  {
+    "id": "mcq_75",
+    "topic": "Assignment 19",
+    "title": "Origin of wait() and notify() Methods",
+    "question": "Why are wait(), notify(), and notifyAll() defined in java.lang.Object rather than java.lang.Thread?",
+    "code": "",
+    "options": [
+      "Because Thread is a final class that cannot contain methods",
+      "To prevent threads from calling them",
+      "Because locks (monitors) are associated with individual objects, not threads",
+      "Because Object has fewer methods than Thread"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: Because locks (monitors) are associated with individual objects, not threads"
+  },
+  {
+    "id": "mcq_76",
+    "topic": "Assignment 19",
+    "title": "Race Condition Concept",
+    "question": "What is a 'race condition' in concurrent multithreaded programming?",
+    "code": "",
+    "options": [
+      "An algorithm that determines which thread finishes first",
+      "A flaw where multiple threads access and modify shared data concurrently, causing unpredictable results depending on execution timing",
+      "A competition between threads to increase CPU fan speed",
+      "A network bandwidth optimization technique"
+    ],
+    "answerIndex": 1,
+    "explanation": "Verified TestPad Answer: A flaw where multiple threads access and modify shared data concurrently, causing unpredictable results depending on execution timing"
+  },
+  {
+    "id": "mcq_77",
+    "topic": "Assignment 19",
+    "title": "Requirement for Invoking wait()",
+    "question": "What exception is thrown if a thread calls 'wait()' or 'notify()' on an object without holding that object's monitor lock?",
+    "code": "",
+    "options": [
+      "IllegalMonitorStateException",
       "NullPointerException",
-      "ClassCastException"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): IOException."
-  },
-  {
-    "id": "mcq_131",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which method can be used to check whether a file exists?",
-    "code": "",
-    "options": [
-      "isAvailable()",
-      "checkFile()",
-      "exists()",
-      "fileExists()"
-    ],
-    "answerIndex": 2,
-    "explanation": "Correct answer is option (C): exists()."
-  },
-  {
-    "id": "mcq_132",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which class provides buffering for efficient character input?",
-    "code": "",
-    "options": [
-      "BufferedReader",
-      "FileWriter",
-      "File",
-      "PrintStream"
+      "IllegalThreadStateException",
+      "InterruptedException"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): BufferedReader."
+    "explanation": "Verified TestPad Answer: IllegalMonitorStateException"
   },
   {
-    "id": "mcq_133",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which method of BufferedReader is commonly used to read a complete line?",
+    "id": "mcq_78",
+    "topic": "Assignment 19",
+    "title": "Role of the volatile Keyword",
+    "question": "What guarantee does the 'volatile' keyword provide for a shared field in Java?",
     "code": "",
     "options": [
-      "read()",
-      "readLine()",
-      "readText()",
-      "getLine()"
-    ],
-    "answerIndex": 1,
-    "explanation": "Correct answer is option (B): readLine()."
-  },
-  {
-    "id": "mcq_134",
-    "topic": "File Handling & I/O Streams",
-    "question": "What is the purpose of the close() method when working with files?",
-    "code": "",
-    "options": [
-      "Deletes the file",
-      "Renames the file",
-      "Releases the file/resource connection",
-      "Creates a new file"
+      "It prevents more than one thread from accessing the variable concurrently",
+      "It makes the variable immutable like a constant",
+      "It ensures that reads and writes are made directly to main memory, guaranteeing visibility of updates across threads",
+      "It saves the variable's value to the hard drive on exit"
     ],
     "answerIndex": 2,
-    "explanation": "Correct answer is option (C): Releases the file/resource connection."
+    "explanation": "Verified TestPad Answer: It ensures that reads and writes are made directly to main memory, guaranteeing visibility of updates across threads"
   },
   {
-    "id": "mcq_135",
-    "topic": "File Handling & I/O Streams",
-    "question": "Which class is suitable for writing data efficiently using a character buffer?",
+    "id": "mcq_79",
+    "topic": "Assignment 19",
+    "title": "Static Synchronized Method Lock",
+    "question": "On what entity does a thread acquire a lock when executing a static synchronized method (e.g., public static synchronized void update())?",
     "code": "",
     "options": [
-      "BufferedWriter",
-      "BufferedReader",
-      "FileReader",
-      "File"
+      "The individual instance calling the method",
+      "The calling thread's local stack",
+      "The system console",
+      "The Class object associated with the class (ClassName.class)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Verified TestPad Answer: The Class object associated with the class (ClassName.class)"
+  },
+  {
+    "id": "mcq_80",
+    "topic": "Assignment 19",
+    "title": "Synchronized Block Advantage",
+    "question": "Why is a synchronized block (synchronized(lock) { ... }) often preferred over synchronizing an entire method?",
+    "code": "",
+    "options": [
+      "It allows threads to run without holding any locks",
+      "It automatically creates background worker threads",
+      "It allows fine-grained locking, reducing thread contention and improving performance by only locking critical lines",
+      "It eliminates the need for try-catch blocks"
+    ],
+    "answerIndex": 2,
+    "explanation": "Verified TestPad Answer: It allows fine-grained locking, reducing thread contention and improving performance by only locking critical lines"
+  },
+  {
+    "id": "mcq_81",
+    "topic": "Assignment 19",
+    "title": "synchronized Keyword on Instance Method",
+    "question": "When an instance method is declared with the 'synchronized' keyword, on which object does the executing thread acquire a lock?",
+    "code": "",
+    "options": [
+      "The current object instance ('this')",
+      "The java.lang.Class object of that class",
+      "The operating system root process",
+      "The Thread object executing the code"
     ],
     "answerIndex": 0,
-    "explanation": "Correct answer is option (A): BufferedWriter."
+    "explanation": "Verified TestPad Answer: The current object instance ('this')"
   }
 ]

@@ -32,19 +32,55 @@ import {
 } from 'lucide-react';
 
 import mcqsData from './data/mcqs.json';
+import questionsData from './data/questions.json';
+import LoginScreen from './LoginScreen';
 
-export const IMPORTANT_QUESTION_IDS = new Set([
-  2, 3, 5, 7, 12, 13, 20, 24, 27, 29, 30, 33,
-  37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
-  52, 57, 58, 59, 63, 65, 68, 71, 73, 75,
-  76, 79, 82, 84, 91, 93
-]);
+export const IMPORTANT_QUESTION_IDS = new Set();
+
+const IS_LOCALHOST = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const RUN_API_URL = IS_LOCALHOST ? 'http://localhost:3001/api/run' : '/api/run';
+const SYNC_API_URL = IS_LOCALHOST ? 'http://localhost:3001/api/sync-user-code' : null;
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('java_ce2_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch (e) { return null; }
+  });
+
+  const userPrefix = currentUser ? `java_ce2_${currentUser.email}_` : 'java_ce2_';
+
+  const handleLogin = (userObj) => {
+    localStorage.setItem('java_ce2_user', JSON.stringify(userObj));
+    setCurrentUser(userObj);
+    // Load this user's saved data
+    const p = `java_ce2_${userObj.email}_`;
+    try {
+      const d = JSON.parse(localStorage.getItem(`${p}drafts`) || '{}');
+      const s = JSON.parse(localStorage.getItem(`${p}submissions`) || '{}');
+      const n = JSON.parse(localStorage.getItem(`${p}notes`) || '{}');
+      const m = JSON.parse(localStorage.getItem(`${p}mcq_submitted`) || '{}');
+      const r = JSON.parse(localStorage.getItem(`${p}mcq_reviewed`) || '[]');
+      const sv = JSON.parse(localStorage.getItem(`${p}solved`) || '[]');
+      setDraftsMap(d);
+      setSubmissionsMap(s);
+      setNotesMap(n);
+      setSubmittedMcqs(m);
+      setReviewedMcqs(new Set(r));
+      setSolvedQuestions(new Set(sv));
+    } catch (e) {}
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('java_ce2_user');
+    setCurrentUser(null);
+  };
+
   // Persisted Active Section ('coding' or 'mcq')
   const [activeSection, setActiveSection] = useState(() => {
     try {
-      return localStorage.getItem('java_oops_active_section') || 'coding';
+      return localStorage.getItem('java_ce2_active_section') || 'coding';
     } catch (e) { return 'coding'; }
   });
 
@@ -53,7 +89,7 @@ export default function App() {
   // Persisted Coding Question Index
   const [currentQIndex, setCurrentQIndex] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_current_q_index');
+      const saved = localStorage.getItem('java_ce2_current_q_index');
       return saved !== null ? Number(saved) : 0;
     } catch (e) { return 0; }
   });
@@ -61,7 +97,7 @@ export default function App() {
   // Persisted Left Panel Active Tab ('problem', 'driver', 'submissions', 'notes')
   const [activeTab, setActiveTab] = useState(() => {
     try {
-      return localStorage.getItem('java_oops_active_tab') || 'problem';
+      return localStorage.getItem('java_ce2_active_tab') || 'problem';
     } catch (e) { return 'problem'; }
   });
 
@@ -78,7 +114,7 @@ export default function App() {
   // MCQ Exam State with Persistence
   const [currentMcqIndex, setCurrentMcqIndex] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_current_mcq_index');
+      const saved = localStorage.getItem('java_ce2_current_mcq_index');
       return saved !== null ? Number(saved) : 0;
     } catch (e) { return 0; }
   });
@@ -88,21 +124,21 @@ export default function App() {
   
   const [unsubmittedSelections, setUnsubmittedSelections] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_mcq_unsubmitted');
+      const saved = localStorage.getItem('java_ce2_mcq_unsubmitted');
       return saved ? JSON.parse(saved) : {};
     } catch (e) { return {}; }
   });
 
   const [submittedMcqs, setSubmittedMcqs] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_mcq_submitted');
+      const saved = localStorage.getItem('java_ce2_mcq_submitted');
       return saved ? JSON.parse(saved) : {};
     } catch (e) { return {}; }
   });
 
   const [reviewedMcqs, setReviewedMcqs] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_mcq_reviewed');
+      const saved = localStorage.getItem('java_ce2_mcq_reviewed');
       return saved ? new Set(JSON.parse(saved)) : new Set();
     } catch (e) { return new Set(); }
   });
@@ -110,7 +146,7 @@ export default function App() {
   // Drafts Map per question ID
   const [draftsMap, setDraftsMap] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_drafts');
+      const saved = localStorage.getItem('java_ce2_drafts');
       return saved ? JSON.parse(saved) : {};
     } catch (e) { return {}; }
   });
@@ -118,7 +154,7 @@ export default function App() {
   // Notes
   const [notesMap, setNotesMap] = useState(() => {
     try {
-      const savedNotes = localStorage.getItem('java_oops_notes');
+      const savedNotes = localStorage.getItem('java_ce2_notes');
       return savedNotes ? JSON.parse(savedNotes) : {};
     } catch (e) { return {}; }
   });
@@ -129,7 +165,7 @@ export default function App() {
   // Submissions Map per question ID
   const [submissionsMap, setSubmissionsMap] = useState(() => {
     try {
-      const saved = localStorage.getItem('java_oops_submissions');
+      const saved = localStorage.getItem('java_ce2_submissions');
       return saved ? JSON.parse(saved) : {};
     } catch (e) { return {}; }
   });
@@ -137,7 +173,7 @@ export default function App() {
   // Solved Questions Set - Restores solved checkmarks for passed submissions
   const [solvedQuestions, setSolvedQuestions] = useState(() => {
     try {
-      const savedSubs = localStorage.getItem('java_oops_submissions');
+      const savedSubs = localStorage.getItem('java_ce2_submissions');
       if (savedSubs) {
         const subsMap = JSON.parse(savedSubs);
         const passedIds = Object.keys(subsMap).filter(qId => {
@@ -153,9 +189,13 @@ export default function App() {
   const isSyncInitialized = useRef(false);
 
   useEffect(() => {
+    const loadProgress = SYNC_API_URL
+      ? fetch(SYNC_API_URL).then(res => res.json()).catch(() => null)
+      : Promise.resolve(null);
+
     Promise.all([
-      fetch('/src/data/questions.json').then(res => res.json()),
-      fetch('http://localhost:3001/api/sync-user-code').then(res => res.json()).catch(() => null)
+      Promise.resolve(questionsData),
+      loadProgress
     ])
       .then(([data, serverProgress]) => {
         setQuestions(data);
@@ -167,10 +207,10 @@ export default function App() {
         let localNotes = {};
         let localMcqs = {};
         try {
-          localDrafts = JSON.parse(localStorage.getItem('java_oops_drafts') || '{}');
-          localSubs = JSON.parse(localStorage.getItem('java_oops_submissions') || '{}');
-          localNotes = JSON.parse(localStorage.getItem('java_oops_notes') || '{}');
-          localMcqs = JSON.parse(localStorage.getItem('java_oops_mcq_submitted') || '{}');
+          localDrafts = JSON.parse(localStorage.getItem('java_ce2_drafts') || '{}');
+          localSubs = JSON.parse(localStorage.getItem('java_ce2_submissions') || '{}');
+          localNotes = JSON.parse(localStorage.getItem('java_ce2_notes') || '{}');
+          localMcqs = JSON.parse(localStorage.getItem('java_ce2_mcq_submitted') || '{}');
         } catch (e) {}
 
         const serverDrafts = serverProgress?.drafts || {};
@@ -192,10 +232,10 @@ export default function App() {
         }
 
         try {
-          localStorage.setItem('java_oops_drafts', JSON.stringify(mergedDrafts));
-          localStorage.setItem('java_oops_submissions', JSON.stringify(mergedSubs));
-          localStorage.setItem('java_oops_notes', JSON.stringify(mergedNotes));
-          localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(mergedMcqs));
+          localStorage.setItem('java_ce2_drafts', JSON.stringify(mergedDrafts));
+          localStorage.setItem('java_ce2_submissions', JSON.stringify(mergedSubs));
+          localStorage.setItem('java_ce2_notes', JSON.stringify(mergedNotes));
+          localStorage.setItem('java_ce2_mcq_submitted', JSON.stringify(mergedMcqs));
         } catch (e) {}
 
         // Restore solved checkmarks for questions with passed submissions
@@ -209,7 +249,7 @@ export default function App() {
         const restoredSet = new Set(passedIds);
         setSolvedQuestions(restoredSet);
         try {
-          localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(restoredSet)));
+          localStorage.setItem('java_ce2_solved', JSON.stringify(Array.from(restoredSet)));
         } catch (e) {}
 
         if (data.length > 0) {
@@ -226,43 +266,45 @@ export default function App() {
 
   // Save session states to localStorage
   useEffect(() => {
-    localStorage.setItem('java_oops_active_section', activeSection);
+    localStorage.setItem('java_ce2_active_section', activeSection);
   }, [activeSection]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_current_q_index', currentQIndex.toString());
+    localStorage.setItem('java_ce2_current_q_index', currentQIndex.toString());
   }, [currentQIndex]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_current_mcq_index', currentMcqIndex.toString());
+    localStorage.setItem('java_ce2_current_mcq_index', currentMcqIndex.toString());
   }, [currentMcqIndex]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_active_tab', activeTab);
+    localStorage.setItem('java_ce2_active_tab', activeTab);
   }, [activeTab]);
 
   useEffect(() => {
     if (!isSyncInitialized.current) return;
-    localStorage.setItem('java_oops_drafts', JSON.stringify(draftsMap));
-    try {
-      fetch('http://localhost:3001/api/sync-user-code', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          drafts: draftsMap,
-          submissions: submissionsMap,
-          notes: notesMap,
-          mcqs: submittedMcqs
-        })
-      }).catch(() => {});
-    } catch(e) {}
+    localStorage.setItem('java_ce2_drafts', JSON.stringify(draftsMap));
+    if (SYNC_API_URL) {
+      try {
+        fetch(SYNC_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            drafts: draftsMap,
+            submissions: submissionsMap,
+            notes: notesMap,
+            mcqs: submittedMcqs
+          })
+        }).catch(() => {});
+      } catch(e) {}
+    }
   }, [draftsMap, submissionsMap, notesMap, submittedMcqs]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(submittedMcqs));
-    if (Object.keys(submittedMcqs).length > 0) {
+    localStorage.setItem('java_ce2_mcq_submitted', JSON.stringify(submittedMcqs));
+    if (SYNC_API_URL && Object.keys(submittedMcqs).length > 0) {
       try {
-        fetch('http://localhost:3001/api/sync-user-code', {
+        fetch(SYNC_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -274,19 +316,19 @@ export default function App() {
   }, [submittedMcqs]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_mcq_reviewed', JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem('java_ce2_mcq_reviewed', JSON.stringify(Array.from(reviewedMcqs)));
   }, [reviewedMcqs]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_notes', JSON.stringify(notesMap));
+    localStorage.setItem('java_ce2_notes', JSON.stringify(notesMap));
   }, [notesMap]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_submissions', JSON.stringify(submissionsMap));
+    localStorage.setItem('java_ce2_submissions', JSON.stringify(submissionsMap));
   }, [submissionsMap]);
 
   useEffect(() => {
-    localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(solvedQuestions)));
+    localStorage.setItem('java_ce2_solved', JSON.stringify(Array.from(solvedQuestions)));
   }, [solvedQuestions]);
 
   const currentQuestion = questions[currentQIndex];
@@ -313,7 +355,7 @@ export default function App() {
     }
   }, [currentQIndex, mode, currentQuestion, activeVersionId]);
 
-  const topics = ['ALL', '⭐ Important (Exam POV)', ...Array.from(new Set(questions.map(q => q.category)))];
+  const topics = ['ALL', ...Array.from(new Set(questions.map(q => q.category)))];
   const filteredQuestions = selectedTopic === 'ALL'
     ? questions
     : selectedTopic === '⭐ Important (Exam POV)'
@@ -344,7 +386,7 @@ export default function App() {
     const newUnsub = { ...unsubmittedSelections, [currentMcq.id]: optIdx };
     setUnsubmittedSelections(newUnsub);
     try {
-      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+      localStorage.setItem('java_ce2_mcq_unsubmitted', JSON.stringify(newUnsub));
     } catch (e) {}
   };
 
@@ -355,7 +397,7 @@ export default function App() {
     delete newUnsub[currentMcq.id];
     setUnsubmittedSelections(newUnsub);
     try {
-      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+      localStorage.setItem('java_ce2_mcq_unsubmitted', JSON.stringify(newUnsub));
     } catch (e) {}
   };
 
@@ -384,8 +426,8 @@ export default function App() {
     setUnsubmittedSelections(newUnsub);
 
     try {
-      localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(newSubmissions));
-      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+      localStorage.setItem('java_ce2_mcq_submitted', JSON.stringify(newSubmissions));
+      localStorage.setItem('java_ce2_mcq_unsubmitted', JSON.stringify(newUnsub));
     } catch (e) {}
   };
 
@@ -394,8 +436,8 @@ export default function App() {
     setSolvedQuestions(new Set());
     setSubmissionsMap({});
     try {
-      localStorage.removeItem('java_oops_solved');
-      localStorage.removeItem('java_oops_submissions');
+      localStorage.removeItem('java_ce2_solved');
+      localStorage.removeItem('java_ce2_submissions');
     } catch (e) {}
   };
 
@@ -405,9 +447,9 @@ export default function App() {
     setUnsubmittedSelections({});
     setSelectedMcqOption(null);
     try {
-      localStorage.removeItem('java_oops_mcq_submitted');
-      localStorage.removeItem('java_oops_mcq_reviewed');
-      localStorage.removeItem('java_oops_mcq_unsubmitted');
+      localStorage.removeItem('java_ce2_mcq_submitted');
+      localStorage.removeItem('java_ce2_mcq_reviewed');
+      localStorage.removeItem('java_ce2_mcq_unsubmitted');
     } catch (e) {}
   };
 
@@ -423,8 +465,8 @@ export default function App() {
     setSelectedMcqOption(null);
 
     try {
-      localStorage.setItem('java_oops_mcq_submitted', JSON.stringify(newSubmissions));
-      localStorage.setItem('java_oops_mcq_unsubmitted', JSON.stringify(newUnsub));
+      localStorage.setItem('java_ce2_mcq_submitted', JSON.stringify(newSubmissions));
+      localStorage.setItem('java_ce2_mcq_unsubmitted', JSON.stringify(newUnsub));
     } catch (e) {}
   };
 
@@ -492,7 +534,7 @@ export default function App() {
     setTestResults(null);
 
     try {
-      const response = await fetch('http://localhost:3001/api/run', {
+      const response = await fetch(RUN_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -512,7 +554,7 @@ export default function App() {
       setSelectedTestCaseIdx(0);
     } catch (error) {
       setTestResults({
-        error: 'Failed to execute code on local server. Ensure server.js daemon is running on port 3001.'
+        error: 'Failed to execute code. Please try again or check server connection.'
       });
     } finally {
       setIsRunning(false);
@@ -525,7 +567,7 @@ export default function App() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:3001/api/run', {
+      const response = await fetch(RUN_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -551,7 +593,7 @@ export default function App() {
         setSolvedQuestions(prev => {
           const updated = new Set(prev).add(Number(currentQuestion.id));
           try {
-            localStorage.setItem('java_oops_solved', JSON.stringify(Array.from(updated)));
+            localStorage.setItem('java_ce2_solved', JSON.stringify(Array.from(updated)));
           } catch (e) {}
           return updated;
         });
@@ -583,7 +625,7 @@ export default function App() {
 
     } catch (error) {
       setTestResults({
-        error: 'Failed to execute code on local server. Ensure server.js daemon is running on port 3001.'
+        error: 'Failed to execute code. Please try again or check server connection.'
       });
     } finally {
       setIsSubmitting(false);
@@ -591,6 +633,20 @@ export default function App() {
   };
 
   const currentSubmissions = currentQuestion ? (submissionsMap[currentQuestion.id] || []) : [];
+
+  useEffect(() => {
+    if (!currentUser) return;
+    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
+    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
+    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
+    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
+    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
+  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
+
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
 
   return (
     <div className="app-container">
@@ -635,6 +691,16 @@ export default function App() {
           <div className="stat-chip">
             <CheckCircle2 size={16} color="#3b82f6" />
             <span>MCQ Score:</span> {calculateMcqScore()} / {mcqsData.length}
+          </div>
+          <div className="stat-chip" style={{ gap: '8px', background: '#0f172a', border: '1px solid #334155' }}>
+            <span style={{ color: '#38bdf8', fontWeight: 600 }}>{currentUser.name}</span>
+            <button
+              onClick={handleLogout}
+              style={{ background: '#1e293b', border: 'none', color: '#f87171', cursor: 'pointer', padding: '3px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 600 }}
+              title={`Signed in as ${currentUser.email}`}
+            >
+              Sign Out
+            </button>
           </div>
         </div>
       </header>
@@ -731,7 +797,21 @@ export default function App() {
                     textColor = '#60a5fa';
                   }
 
-                  return (
+                  useEffect(() => {
+    if (!currentUser) return;
+    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
+    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
+    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
+    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
+    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
+  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
+
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
+  return (
                     <button
                       key={oIdx}
                       disabled={isSubmitted}
@@ -897,7 +977,21 @@ export default function App() {
                   border = '#3b82f6';
                 }
 
-                return (
+                useEffect(() => {
+    if (!currentUser) return;
+    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
+    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
+    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
+    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
+    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
+  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
+
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
+  return (
                   <button
                     key={m.id}
                     onClick={() => setCurrentMcqIndex(idx)}
@@ -947,7 +1041,21 @@ export default function App() {
                 >
                   {filteredQuestions.map((q, idx) => {
                     const isImp = IMPORTANT_QUESTION_IDS.has(Number(q.id));
-                    return (
+                    useEffect(() => {
+    if (!currentUser) return;
+    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
+    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
+    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
+    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
+    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
+  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
+
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
+  return (
                       <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
                         {isImp ? '★ ' : ''}Q{q.id}. {q.title} {solvedQuestions.has(Number(q.id)) ? '✓' : ''}
                       </option>
@@ -1255,7 +1363,21 @@ export default function App() {
               const allPassed = resList.length > 0 && resList.every(r => r && r.passed);
               const selectedRes = resList[selectedTestCaseIdx] || resList[0];
 
-              return (
+              useEffect(() => {
+    if (!currentUser) return;
+    localStorage.setItem(`${userPrefix}drafts`, JSON.stringify(draftsMap));
+    localStorage.setItem(`${userPrefix}submissions`, JSON.stringify(submissionsMap));
+    localStorage.setItem(`${userPrefix}notes`, JSON.stringify(notesMap));
+    localStorage.setItem(`${userPrefix}mcq_submitted`, JSON.stringify(submittedMcqs));
+    localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
+    localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
+  }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
+
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
+  return (
                 <div className="terminal-panel">
                   <div className="terminal-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 700, color: '#38bdf8' }}>

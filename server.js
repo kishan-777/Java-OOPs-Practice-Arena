@@ -310,7 +310,7 @@ app.post('/api/run', async (req, res) => {
 
   // Step 1: Compile with javac (UTF-8 encoding)
   exec(`javac -encoding UTF-8 "${javaFilePath}"`, { cwd: runFolder, timeout: 10000 }, async (compileErr, stdout, stderr) => {
-    if (compileErr || stderr) {
+    if (compileErr) {
       // Clean up directory
       fs.rmSync(runFolder, { recursive: true, force: true });
       return res.json({
