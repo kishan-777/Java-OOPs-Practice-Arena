@@ -49,27 +49,9 @@ export default function App() {
     } catch (e) { return null; }
   });
 
-  const userPrefix = currentUser ? `java_ce2_${currentUser.email}_` : 'java_ce2_';
-
   const handleLogin = (userObj) => {
     localStorage.setItem('java_ce2_user', JSON.stringify(userObj));
     setCurrentUser(userObj);
-    // Load this user's saved data
-    const p = `java_ce2_${userObj.email}_`;
-    try {
-      const d = JSON.parse(localStorage.getItem(`${p}drafts`) || '{}');
-      const s = JSON.parse(localStorage.getItem(`${p}submissions`) || '{}');
-      const n = JSON.parse(localStorage.getItem(`${p}notes`) || '{}');
-      const m = JSON.parse(localStorage.getItem(`${p}mcq_submitted`) || '{}');
-      const r = JSON.parse(localStorage.getItem(`${p}mcq_reviewed`) || '[]');
-      const sv = JSON.parse(localStorage.getItem(`${p}solved`) || '[]');
-      setDraftsMap(d);
-      setSubmissionsMap(s);
-      setNotesMap(n);
-      setSubmittedMcqs(m);
-      setReviewedMcqs(new Set(r));
-      setSolvedQuestions(new Set(sv));
-    } catch (e) {}
   };
 
   const handleLogout = () => {
@@ -77,6 +59,11 @@ export default function App() {
     setCurrentUser(null);
   };
 
+  return <PracticeArena key={currentUser.email} currentUser={currentUser} onLogout={handleLogout} />;
+}
+
+function PracticeArena({ currentUser, onLogout }) {
+  const userPrefix = 'java_ce2_' + currentUser.email + '_';
   // Persisted Active Section ('coding' or 'mcq')
   const [activeSection, setActiveSection] = useState(() => {
     try {
@@ -644,10 +631,6 @@ export default function App() {
     localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
   }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
 
-  if (!currentUser) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
-
   return (
     <div className="app-container">
       {/* Top Header */}
@@ -695,7 +678,7 @@ export default function App() {
           <div className="stat-chip" style={{ gap: '8px', background: '#0f172a', border: '1px solid #334155' }}>
             <span style={{ color: '#38bdf8', fontWeight: 600 }}>{currentUser.name}</span>
             <button
-              onClick={handleLogout}
+              onClick={onLogout}
               style={{ background: '#1e293b', border: 'none', color: '#f87171', cursor: 'pointer', padding: '3px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 600 }}
               title={`Signed in as ${currentUser.email}`}
             >
@@ -806,10 +789,6 @@ export default function App() {
     localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
     localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
   }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  if (!currentUser) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
 
   return (
                     <button
@@ -987,10 +966,6 @@ export default function App() {
     localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
   }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
 
-  if (!currentUser) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
-
   return (
                   <button
                     key={m.id}
@@ -1050,10 +1025,6 @@ export default function App() {
     localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
     localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
   }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  if (!currentUser) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
 
   return (
                       <option key={q.id} value={questions.findIndex(item => item.id === q.id)}>
@@ -1372,10 +1343,6 @@ export default function App() {
     localStorage.setItem(`${userPrefix}mcq_reviewed`, JSON.stringify(Array.from(reviewedMcqs)));
     localStorage.setItem(`${userPrefix}solved`, JSON.stringify(Array.from(solvedQuestions)));
   }, [currentUser, userPrefix, draftsMap, submissionsMap, notesMap, submittedMcqs, reviewedMcqs, solvedQuestions]);
-
-  if (!currentUser) {
-    return <LoginScreen onLogin={handleLogin} />;
-  }
 
   return (
                 <div className="terminal-panel">
