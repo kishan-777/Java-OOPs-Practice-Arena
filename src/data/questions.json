@@ -1158,16 +1158,16 @@
     "inputFormat": "See problem description.",
     "outputFormat": "See problem description.",
     "constraints": "1 <= T <= 10\n1 <= list.size() <= 10000\n-10000 <= list[i] <= 10000",
-    "sampleInput": "2\n6\n1 2 2 3 4 4\n4\n1 1 2 2",
-    "sampleOutput": "1 3\n",
+    "sampleInput": "2\n6\n1 2 2 3 4 4\n5\n5 5 5 5 5",
+    "sampleOutput": "1 2 3 4\n5",
     "headerCode": "import java.util.*;",
     "leetcodeStarter": "class Solution {\n    public ArrayList<Integer> extractUnique(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
     "standardStarter": "class Solution {\n    public ArrayList<Integer> extractUnique(ArrayList<Integer> list) {\n        // Write your code here\n    }\n}",
     "footerCode": "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int T = sc.nextInt();\n        while (T-- > 0) {\n            int n = sc.nextInt();\n            ArrayList<Integer> list = new ArrayList<>();\n            for (int i = 0; i < n; i++) list.add(sc.nextInt());\n            ArrayList<Integer> res = new Solution().extractUnique(list);\n            for (int i = 0; i < res.size(); i++) {\n                if (i > 0) System.out.print(\" \");\n                System.out.print(res.get(i));\n            }\n            System.out.println();\n        }\n    }\n}",
     "testCases": [
       {
-        "input": "2\n6\n1 2 2 3 4 4\n4\n1 1 2 2",
-        "output": "1 3\n"
+        "input": "2\n6\n1 2 2 3 4 4\n5\n5 5 5 5 5",
+        "output": "1 2 3 4\n5"
       }
     ],
     "solCode": "class Solution {\n    public ArrayList<Integer> extractUnique(ArrayList<Integer> list) {\n        Map<Integer, Integer> freq = new LinkedHashMap<>();\n        for (int x : list) freq.put(x, freq.getOrDefault(x, 0) + 1);\n        ArrayList<Integer> res = new ArrayList<>();\n        for (Map.Entry<Integer, Integer> e : freq.entrySet()) {\n            if (e.getValue() == 1) res.add(e.getKey());\n        }\n        return res;\n    }\n}"
