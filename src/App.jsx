@@ -59,11 +59,15 @@ export default function App() {
     setCurrentUser(null);
   };
 
+  if (!currentUser || !currentUser.email) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
   return <PracticeArena key={currentUser.email} currentUser={currentUser} onLogout={handleLogout} />;
 }
 
 function PracticeArena({ currentUser, onLogout }) {
-  const userPrefix = 'java_ce2_' + currentUser.email + '_';
+  const userPrefix = 'java_ce2_' + (currentUser?.email || 'guest') + '_';
   // Persisted Active Section ('coding' or 'mcq')
   const [activeSection, setActiveSection] = useState(() => {
     try {
