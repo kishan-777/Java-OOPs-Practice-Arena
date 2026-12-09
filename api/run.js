@@ -1,5 +1,5 @@
 // Vercel Serverless Function: /api/run
-// Wraps user Java code with question headerCode/footerCode and executes via Wandbox public Java compiler API
+// Wraps user Java code with question headerCode/footerCode and executes via Judge0 CE
 
 function findMainMethod(src) {
   const regex = /\bpublic\s+static\s+void\s+main\s*\(\s*String\s*(?:\[\s*\]\s*\w+|\w+\s*\[\s*\])\s*\)/g;
@@ -73,9 +73,7 @@ function buildFullJavaCode(code, header = '', footer = '') {
   } else if (!isInnerClass && /public\s+static\s+void\s+main/.test(finalFooter) && !/class\s+Main\b/.test(finalFooter)) {
     finalFooter = `public class Main {\n${finalFooter}`;
   }
-  // Wandbox uses prog.java; non-public Main or public class Main works if we remove 'public' on class Main
-  const combined = `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
-  return combined.replace(/\bpublic\s+class\s+Main\b/g, 'class Main');
+  return `${effectiveHeader}\n${processedCode}\n${finalFooter}`;
 }
 
 function normalizeOutput(str) {
@@ -102,30 +100,31 @@ export default async function handler(req, res) {
     const tc = casesToRun[idx];
     const startMs = Date.now();
     try {
-      const wbRes = await fetch('https://wandbox.org/api/compile.json', {
+      const jRes = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          compiler: 'openjdk-head',
-          code: fullCode,
+          source_code: fullCode,
+          language_id: 62,
           stdin: tc.input || ''
         })
       });
-      const wbData = await wbRes.json();
+      const jData = await jRes.json();
       const elapsed = Date.now() - startMs;
 
-      if (wbData.compiler_error) {
+      if (jData.status?.id === 6 || jData.compile_output) {
         return res.json({
           success: false,
           isCompileError: true,
-          compileError: wbData.compiler_error,
+          compileError: jData.compile_output || 'Compilation Error',
           results: []
         });
       }
 
-      const actualOutput = wbData.program_output || '';
-      const stderr = wbData.program_error || '';
-      const passed = wbData.status === '0' && normalizeOutput(actualOutput) === normalizeOutput(tc.output);
+      const actualOutput = jData.stdout || '';
+      const stderr = jData.stderr || jData.message || '';
+      const ok = jData.status?.id === 3;
+      const passed = ok && normalizeOutput(actualOutput) === normalizeOutput(tc.output);
 
       results.push({
         id: idx + 1,
@@ -135,7 +134,7 @@ export default async function handler(req, res) {
         stderr,
         passed,
         executionTimeMs: elapsed,
-        error: wbData.status !== '0' ? (stderr || `Exited with code ${wbData.status}`) : null
+        error: !ok ? (stderr || jData.status?.description || 'Runtime Error') : null
       });
     } catch (err) {
       return res.status(500).json({
